@@ -1,0 +1,2733 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pollería PÍO PÍO | Frescura y Calidad Todos los Días</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (cartoon/amigable) & Plus Jakarta Sans (limpia y seria) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Fredoka"', 'cursive', 'sans-serif'],
+          },
+          colors: {
+            pio: {
+              red: '#E61C24',
+              darkred: '#B91219',
+              yellow: '#FFD200',
+              gold: '#F5B800',
+              black: '#141414',
+              cream: '#FFFDF7',
+            }
+          },
+          boxShadow: {
+            'cartoon': '0 6px 0 #141414',
+            'cartoon-sm': '0 4px 0 #141414',
+            'cartoon-red': '0 5px 0 #990F15',
+            'card': '0 10px 25px -5px rgba(20, 20, 20, 0.08), 0 4px 10px -2px rgba(20, 20, 20, 0.04)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados mínimos complementarios a Tailwind */
+    body {
+      background-color: #FFFDF7;
+      color: #141414;
+      overflow-x: hidden;
+    }
+
+    .font-cartoon {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Botón efecto caricatura 3D */
+    .btn-cartoon {
+      border: 2.5px solid #141414;
+      box-shadow: 0 4px 0 #141414;
+      transition: all 0.12s ease;
+    }
+    .btn-cartoon:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 5px 0 #141414;
+    }
+    .btn-cartoon:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #141414;
+    }
+
+    /* Ocultar scrollbar en barra de categorías manteniendo scroll táctil */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Patrón sutil de fondo en hero */
+    .bg-polka {
+      background-image: radial-gradient(rgba(20, 20, 20, 0.07) 2px, transparent 2px);
+      background-size: 22px 22px;
+    }
+
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bounce-slow {
+      animation: bounceSlow 2.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-pio-yellow selection:text-pio-black">
+
+  <!-- ==================== NOTIFICACIÓN TOAST FLOTANTE ==================== -->
+  <div id="toast-container" class="fixed top-20 right-4 z-[90] flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- ==================== HEADER STICKY ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b-4 border-pio-black shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+      <!-- Marca y Logo -->
+      <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group shrink-0">
+        <div id="header-logo-wrapper" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full overflow-hidden flex items-center justify-center bg-white transition-transform duration-200 group-hover:scale-105">
+          <!-- El SVG o imagen personalizada se inyecta desde JS -->
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-cartoon font-bold text-2xl sm:text-3xl tracking-tight text-pio-red drop-shadow-[1px_1px_0_#141414]">PÍO PÍO</span>
+            <span class="hidden sm:inline-block bg-pio-yellow text-pio-black text-[11px] font-extrabold px-2 py-0.5 rounded-full border-2 border-pio-black uppercase">Pollería</span>
+          </div>
+          <p class="text-xs sm:text-sm font-semibold text-gray-600 leading-tight">Calidad fresca y precios directos</p>
+        </div>
+      </a>
+
+      <!-- Buscador Desktop -->
+      <div class="hidden md:flex flex-1 max-w-md mx-4">
+        <div class="relative w-full">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"></i>
+          <input
+            type="text"
+            id="search-input-desktop"
+            oninput="handleSearch(this.value)"
+            placeholder="Buscar pata muslo, pechuga, huevos, cajón..."
+            class="w-full pl-11 pr-9 py-2.5 rounded-2xl border-2 border-pio-black bg-pio-cream focus:bg-white focus:outline-none focus:ring-2 focus:ring-pio-yellow text-sm font-medium transition"
+          />
+          <button onclick="clearSearch()" id="clear-search-desktop" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-pio-red">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Acciones Derecha: WhatsApp directo, Admin, Carrito -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Teléfono / WhatsApp Info -->
+        <a id="header-wa-link" href="https://wa.me/543813330961" target="_blank" rel="noopener"
+           class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-xl bg-green-50 hover:bg-green-100 border-2 border-green-600 text-green-800 text-xs font-bold transition">
+          <i class="fa-brands fa-whatsapp text-lg text-green-600"></i>
+          <div class="leading-tight">
+            <span class="block text-[10px] uppercase text-green-700">Pedidos / Consultas</span>
+            <span id="header-phone-text">+54 381 333-0961</span>
+          </div>
+        </a>
+
+        <!-- Botón Admin -->
+        <button onclick="openAdminModal()" title="Panel de Administración"
+          class="p-2.5 sm:px-3.5 sm:py-2.5 rounded-2xl bg-gray-100 hover:bg-pio-yellow text-pio-black border-2 border-pio-black font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+          <i class="fa-solid fa-user-shield"></i>
+          <span class="hidden sm:inline">Admin</span>
+        </button>
+
+        <!-- Botón Carrito -->
+        <button onclick="toggleCartDrawer(true)"
+          class="btn-cartoon relative bg-pio-red hover:bg-pio-darkred text-white px-3.5 sm:px-5 py-2.5 rounded-2xl font-cartoon font-bold text-sm sm:text-base flex items-center gap-2.5 cursor-pointer">
+          <i class="fa-solid fa-basket-shopping text-pio-yellow text-lg"></i>
+          <span class="hidden sm:inline">Mi Pedido</span>
+          <span id="header-cart-total" class="font-sans font-extrabold bg-pio-black text-pio-yellow px-2 py-0.5 rounded-xl text-xs sm:text-sm">$0</span>
+          <span id="header-cart-badge" class="absolute -top-2.5 -right-2 bg-pio-yellow text-pio-black border-2 border-pio-black text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center shadow">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Buscador Mobile -->
+    <div class="md:hidden px-3 pb-3 pt-1 bg-white">
+      <div class="relative w-full">
+        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
+        <input
+          type="text"
+          id="search-input-mobile"
+          oninput="handleSearch(this.value)"
+          placeholder="¿Qué estás buscando hoy? Ej: Pata muslo..."
+          class="w-full pl-10 pr-8 py-2 rounded-xl border-2 border-pio-black bg-pio-cream focus:bg-white focus:outline-none text-sm font-medium"
+        />
+        <button onclick="clearSearch()" id="clear-search-mobile" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-pio-red">
+          <i class="fa-solid fa-circle-xmark"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO BANNER CON IDENTIDAD PÍO PÍO ==================== -->
+  <section class="bg-pio-yellow bg-polka border-b-4 border-pio-black relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
+      <div class="bg-white rounded-3xl border-4 border-pio-black shadow-cartoon p-5 sm:p-8 flex flex-col lg:flex-row items-center justify-between gap-6">
+        <!-- Texto Principal -->
+        <div class="flex-1 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 bg-pio-red text-white font-bold text-xs sm:text-sm px-3.5 py-1 rounded-full border-2 border-pio-black mb-3 shadow-cartoon-sm">
+            <i class="fa-solid fa-fire-flame-curved text-pio-yellow"></i>
+            <span>¡PROMOS IMPERDIBLES POR KILO Y POR CAJÓN!</span>
+          </div>
+          <h1 class="font-cartoon text-3xl sm:text-4xl lg:text-5xl font-bold text-pio-black leading-tight mb-3">
+            El mejor pollo fresco directo a tu mesa en <span class="text-pio-red underline decoration-pio-yellow decoration-4">PÍO PÍO</span>
+          </h1>
+          <p class="text-gray-700 font-medium text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 mb-5">
+            Armá tu pedido online con cálculo automático de promociones por cantidad. Pagá en efectivo o por transferencia y recibilo en tu casa o retiralo sin espera.
+          </p>
+
+          <!-- Píldoras informativas -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs sm:text-sm font-bold">
+            <div class="flex items-center gap-2 bg-green-100 text-green-900 border-2 border-pio-black px-3.5 py-2 rounded-2xl">
+              <i class="fa-solid fa-truck-fast text-green-700 text-base"></i>
+              <span id="hero-free-shipping-text">¡Envío GRATIS superando los $10.000!</span>
+            </div>
+            <div class="flex items-center gap-2 bg-amber-100 text-amber-950 border-2 border-pio-black px-3.5 py-2 rounded-2xl">
+              <i class="fa-solid fa-tags text-pio-red text-base"></i>
+              <span>Descuentos automáticos por 2, 3 o 5 unidades/kg</span>
+            </div>
+            <div class="flex items-center gap-2 bg-gray-100 text-pio-black border-2 border-pio-black px-3.5 py-2 rounded-2xl">
+              <i class="fa-solid fa-building-columns text-blue-700 text-base"></i>
+              <span>Alias: <strong id="hero-alias-text" class="select-all">2124piopio</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Logo Grande Destacado -->
+        <div class="shrink-0 flex flex-col items-center">
+          <div id="hero-logo-wrapper" class="w-40 h-40 sm:w-48 sm:h-48 animate-bounce-slow flex items-center justify-center">
+            <!-- Inyectado dinámicamente -->
+          </div>
+          <span class="mt-2 bg-pio-black text-pio-yellow font-cartoon text-xs px-3 py-1 rounded-full tracking-wide">
+            ★ CALIDAD GARANTIZADA ★
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BARRA DE CATEGORÍAS Y FILTROS ==================== -->
+  <nav class="sticky top-[124px] md:top-20 z-30 bg-pio-cream/95 backdrop-blur-md border-b-2 border-gray-200 py-3">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+        <!-- Se renderizan dinámicamente -->
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== CATÁLOGO PRINCIPAL DE PRODUCTOS ==================== -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <!-- Barra de estado de resultados -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <div>
+        <h2 id="catalog-section-title" class="font-cartoon text-2xl sm:text-3xl font-bold text-pio-black flex items-center gap-2">
+          <span>Todos los Productos</span>
+        </h2>
+        <p id="catalog-count-subtitle" class="text-xs sm:text-sm text-gray-600 font-medium">Mostrando catálogo completo con precios actualizados</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button onclick="filterByCategory('Ofertas')" class="px-3.5 py-2 rounded-xl bg-pio-red text-white font-bold text-xs sm:text-sm border-2 border-pio-black shadow-cartoon-sm hover:bg-pio-darkred transition flex items-center gap-1.5">
+          <i class="fa-solid fa-percent text-pio-yellow"></i>
+          <span>Ver Solo Ofertas y Promos</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Grilla de Productos -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+      <!-- Tarjetas generadas por JS -->
+    </div>
+
+    <!-- Estado vacío si no hay resultados de búsqueda -->
+    <div id="empty-search-state" class="hidden text-center py-16 bg-white rounded-3xl border-3 border-dashed border-gray-300 my-4">
+      <div class="text-5xl mb-3">🐔🔍</div>
+      <h3 class="font-cartoon text-2xl font-bold text-pio-black mb-1">No encontramos ese producto</h3>
+      <p class="text-gray-500 text-sm mb-4">Probá buscando con otra palabra o mirá todas las categorías disponibles.</p>
+      <button onclick="resetFilters()" class="btn-cartoon bg-pio-yellow text-pio-black font-bold px-5 py-2.5 rounded-2xl text-sm">
+        Mostrar todo el catálogo
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== BANNER INFERIOR DE CONTACTO ==================== -->
+  <footer class="bg-pio-black text-white border-t-4 border-pio-red mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+        <div class="flex items-center gap-4">
+          <div id="footer-logo-wrapper" class="w-16 h-16 shrink-0 bg-white rounded-full p-0.5 flex items-center justify-center overflow-hidden"></div>
+          <div>
+            <h3 class="font-cartoon text-2xl font-bold text-pio-yellow">Pollería PÍO PÍO</h3>
+            <p class="text-gray-300 text-sm">Venta minorista y mayorista. Pollo fresco, rebozados, huevos de granja y cajones cerrados.</p>
+          </div>
+        </div>
+
+        <div class="bg-white/10 rounded-2xl p-4 border border-white/15">
+          <h4 class="font-cartoon text-pio-yellow text-lg mb-2 flex items-center gap-2">
+            <i class="fa-solid fa-truck"></i> Envíos y Medios de Pago
+          </h4>
+          <ul class="text-xs sm:text-sm text-gray-200 space-y-1.5">
+            <li>• Envío a domicilio: <strong id="footer-shipping-cost">$500</strong> (¡GRATIS en compras mayores a <strong id="footer-free-threshold">$10.000</strong>!).</li>
+            <li>• Retiro en el local sin cargo.</li>
+            <li>• Pago en <strong>Efectivo</strong> o <strong>Transferencia</strong> (Alias: <span id="footer-alias" class="text-pio-yellow font-bold">2124piopio</span>).</li>
+          </ul>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end justify-between gap-3">
+          <a id="footer-wa-btn" href="https://wa.me/543813330961" target="_blank" rel="noopener"
+             class="btn-cartoon bg-green-500 hover:bg-green-600 text-white font-bold px-5 py-3 rounded-2xl flex items-center gap-2.5 text-sm">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+            <span id="footer-phone-display">+54 381 333-0961</span>
+          </a>
+          <button onclick="openAdminModal()" class="text-xs text-gray-400 hover:text-pio-yellow underline flex items-center gap-1.5 mt-1">
+            <i class="fa-solid fa-lock"></i> Acceso Administrador
+          </button>
+        </div>
+      </div>
+
+      <div class="border-t border-white/10 mt-8 pt-5 text-center text-xs text-gray-400">
+        © <span id="current-year">2026</span> Pollería PÍO PÍO — Todos los derechos reservados. Precios sujetos a actualización.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÓN FLOTANTE INFERIOR (MOBILE) ==================== -->
+  <div id="mobile-floating-bar" class="fixed bottom-4 left-3 right-3 z-30 md:hidden transition-transform duration-300 translate-y-28">
+    <button onclick="toggleCartDrawer(true)"
+      class="w-full btn-cartoon bg-pio-red text-white py-3.5 px-5 rounded-2xl flex items-center justify-between font-bold shadow-2xl">
+      <div class="flex items-center gap-2.5">
+        <span id="mobile-bar-count" class="bg-pio-yellow text-pio-black border-2 border-pio-black w-7 h-7 rounded-full flex items-center justify-center text-xs font-extrabold">0</span>
+        <span class="font-cartoon text-base">Ver Mi Pedido</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span id="mobile-bar-total" class="font-extrabold text-lg text-pio-yellow">$0</span>
+        <i class="fa-solid fa-chevron-right text-sm"></i>
+      </div>
+    </button>
+  </div>
+
+  <!-- ==================== DRAWER LATERAL DEL CARRITO Y CHECKOUT ==================== -->
+  <div id="cart-drawer-backdrop" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-pio-cream z-50 shadow-2xl border-l-4 border-pio-black transform translate-x-full transition-transform duration-300 flex flex-col">
+    <!-- Cabecera del Carrito -->
+    <div class="bg-pio-yellow border-b-4 border-pio-black px-5 py-4 flex items-center justify-between shrink-0">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-pio-red text-white border-2 border-pio-black flex items-center justify-center text-lg shadow-cartoon-sm">
+          <i class="fa-solid fa-basket-shopping"></i>
+        </div>
+        <div>
+          <h2 class="font-cartoon text-xl sm:text-2xl font-bold text-pio-black leading-none">Detalle de tu Compra</h2>
+          <p class="text-xs font-bold text-gray-800 mt-0.5">Revisá tus productos, envío y pago</p>
+        </div>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-10 h-10 rounded-xl bg-white hover:bg-pio-red hover:text-white border-2 border-pio-black flex items-center justify-center font-bold transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Barra de progreso Envío Gratis -->
+    <div id="shipping-progress-box" class="bg-white border-b-2 border-gray-200 px-5 py-3 shrink-0">
+      <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+        <span id="shipping-progress-label" class="text-gray-700 flex items-center gap-1.5">
+          <i class="fa-solid fa-truck-fast text-pio-red"></i>
+          <span>Sumá $10.001 para tener ENVÍO GRATIS</span>
+        </span>
+        <span id="shipping-progress-percent" class="text-pio-red font-extrabold">0%</span>
+      </div>
+      <div class="w-full h-3 bg-gray-200 rounded-full overflow-hidden border border-pio-black">
+        <div id="shipping-progress-bar" class="h-full bg-gradient-to-r from-pio-yellow via-amber-400 to-green-500 transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Contenido Scrolleable del Carrito + Formulario Checkout -->
+    <div class="flex-1 overflow-y-auto px-4 sm:px-5 py-4 space-y-5">
+      <!-- Lista de productos agregados -->
+      <div id="cart-items-container" class="space-y-3">
+        <!-- Items renderizados por JS -->
+      </div>
+
+      <!-- Sección Checkout (visible cuando hay al menos 1 producto) -->
+      <div id="checkout-form-section" class="hidden space-y-5 pt-2">
+        <!-- 1. Modalidad de Entrega -->
+        <div class="bg-white rounded-2xl border-2 border-pio-black p-4 shadow-sm">
+          <h3 class="font-cartoon text-lg font-bold text-pio-black mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-pio-red text-white text-xs flex items-center justify-center font-sans">1</span>
+            ¿Cómo recibís tu pedido?
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="setDeliveryMethod('pickup')" id="btn-delivery-pickup"
+              class="p-3 rounded-xl border-2 border-pio-black text-left transition flex flex-col justify-between bg-pio-yellow/30">
+              <div class="flex items-center justify-between mb-1">
+                <i class="fa-solid fa-store text-pio-red text-lg"></i>
+                <span class="text-[11px] font-extrabold bg-green-600 text-white px-2 py-0.5 rounded-full">GRATIS</span>
+              </div>
+              <span class="font-bold text-sm text-pio-black">Retiro en Local</span>
+              <span class="text-[11px] text-gray-600">Pasás a buscarlo</span>
+            </button>
+
+            <button type="button" onclick="setDeliveryMethod('delivery')" id="btn-delivery-delivery"
+              class="p-3 rounded-xl border-2 border-gray-300 text-left transition flex flex-col justify-between bg-white hover:border-pio-black">
+              <div class="flex items-center justify-between mb-1">
+                <i class="fa-solid fa-motorcycle text-pio-black text-lg"></i>
+                <span id="delivery-option-badge" class="text-[11px] font-extrabold bg-gray-800 text-white px-2 py-0.5 rounded-full">$500</span>
+              </div>
+              <span class="font-bold text-sm text-pio-black">Envío a Domicilio</span>
+              <span id="delivery-option-sub" class="text-[11px] text-gray-600">Gratis &gt; $10.000</span>
+            </button>
+          </div>
+
+          <!-- Datos del cliente / Dirección -->
+          <div class="mt-3.5 space-y-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-700 mb-1">Tu Nombre *</label>
+              <input type="text" id="checkout-name" placeholder="Ej: Juan Pérez"
+                class="w-full px-3.5 py-2 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-medium" />
+            </div>
+
+            <div id="delivery-fields" class="hidden space-y-3 pt-2 border-t border-dashed border-gray-300">
+              <div>
+                <label class="block text-xs font-bold text-pio-red mb-1">
+                  <i class="fa-solid fa-location-dot"></i> Dirección exacta de envío *
+                </label>
+                <input type="text" id="checkout-address" placeholder="Calle, número, barrio / piso..."
+                  class="w-full px-3.5 py-2 rounded-xl border-2 border-pio-black bg-amber-50/40 focus:bg-white focus:outline-none text-sm font-medium" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-gray-700 mb-1">Entre calles / Referencias (opcional)</label>
+                <input type="text" id="checkout-reference" placeholder="Ej: Portón negro, frente a la plaza..."
+                  class="w-full px-3.5 py-2 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-medium" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Método de Pago -->
+        <div class="bg-white rounded-2xl border-2 border-pio-black p-4 shadow-sm">
+          <h3 class="font-cartoon text-lg font-bold text-pio-black mb-3 flex items-center gap-2">
+            <span class="w-6 h-6 rounded-full bg-pio-red text-white text-xs flex items-center justify-center font-sans">2</span>
+            Forma de Pago
+          </h3>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="setPaymentMethod('cash')" id="btn-pay-cash"
+              class="p-3 rounded-xl border-2 border-pio-black bg-pio-yellow/30 text-left transition">
+              <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-money-bill-wave text-green-600 text-lg"></i>
+                <span class="font-bold text-sm">Efectivo</span>
+              </div>
+              <span class="text-[11px] text-gray-600 block">Indicá con cuánto abonás</span>
+            </button>
+
+            <button type="button" onclick="setPaymentMethod('transfer')" id="btn-pay-transfer"
+              class="p-3 rounded-xl border-2 border-gray-300 bg-white hover:border-pio-black text-left transition">
+              <div class="flex items-center gap-2 mb-1">
+                <i class="fa-solid fa-building-columns text-blue-600 text-lg"></i>
+                <span class="font-bold text-sm">Transferencia</span>
+              </div>
+              <span class="text-[11px] text-gray-600 block">Alias: <strong id="pay-card-alias">2124piopio</strong></span>
+            </button>
+          </div>
+
+          <!-- Detalle Pago en Efectivo -->
+          <div id="cash-payment-details" class="mt-3.5 pt-3 border-t border-dashed border-gray-300">
+            <label class="block text-xs font-bold text-gray-700 mb-1">¿Con cuánto abonás? (para llevar vuelto)</label>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-bold text-gray-500">$</span>
+              <input type="number" id="checkout-cash-amount" oninput="updateCartTotals()" placeholder="Ej: 20000 (o dejá vacío si pagás justo)"
+                class="w-full pl-8 pr-3.5 py-2 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-bold" />
+            </div>
+            <p id="cash-change-preview" class="text-xs font-bold text-green-700 mt-1.5 hidden"></p>
+          </div>
+
+          <!-- Detalle Pago por Transferencia -->
+          <div id="transfer-payment-details" class="hidden mt-3.5 pt-3 border-t border-dashed border-gray-300">
+            <div class="bg-blue-50 border-2 border-blue-200 rounded-xl p-3">
+              <p class="text-xs font-bold text-blue-900 mb-1.5">Datos para transferir:</p>
+              <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-blue-300">
+                <div>
+                  <span class="text-[10px] uppercase text-gray-500 block font-bold">Alias Bancario / Mercado Pago</span>
+                  <span id="transfer-alias-display" class="font-mono font-extrabold text-base text-pio-black select-all">2124piopio</span>
+                </div>
+                <button type="button" onclick="copyAlias()"
+                  class="px-3 py-1.5 rounded-lg bg-pio-yellow hover:bg-pio-gold border-2 border-pio-black text-xs font-extrabold flex items-center gap-1.5 transition">
+                  <i class="fa-regular fa-copy"></i> Copiar
+                </button>
+              </div>
+              <p class="text-[11px] text-blue-800 mt-2 flex items-center gap-1.5">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Recordá enviarnos el comprobante por WhatsApp al confirmar el pedido.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notas adicionales -->
+        <div class="bg-white rounded-2xl border-2 border-gray-200 p-3.5">
+          <label class="block text-xs font-bold text-gray-700 mb-1">Aclaraciones del pedido (opcional)</label>
+          <input type="text" id="checkout-notes" placeholder="Ej: Trozar el pollo, timbre no anda..."
+            class="w-full px-3 py-2 rounded-xl border border-gray-300 focus:border-pio-black focus:outline-none text-xs sm:text-sm" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie del Carrito: Resumen Final y Botón Confirmar -->
+    <div id="cart-footer" class="hidden bg-white border-t-4 border-pio-black p-4 sm:p-5 shrink-0 space-y-3">
+      <div class="space-y-1 text-sm">
+        <div class="flex justify-between text-gray-600 font-medium">
+          <span>Subtotal productos:</span>
+          <span id="summary-subtotal">$0</span>
+        </div>
+        <div id="summary-savings-row" class="hidden flex justify-between text-green-700 font-bold">
+          <span><i class="fa-solid fa-tag mr-1"></i>Ahorro por promos aplicadas:</span>
+          <span id="summary-savings">-$0</span>
+        </div>
+        <div class="flex justify-between text-gray-700 font-semibold">
+          <span>Costo de envío:</span>
+          <span id="summary-shipping">$0</span>
+        </div>
+        <div class="flex justify-between items-center pt-2 border-t-2 border-dashed border-gray-300 text-lg sm:text-xl font-extrabold text-pio-black">
+          <span class="font-cartoon">TOTAL A PAGAR:</span>
+          <span id="summary-total" class="text-pio-red">$0</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button type="button" onclick="clearCart()" title="Vaciar carrito"
+          class="px-3.5 py-3 rounded-2xl border-2 border-gray-300 hover:border-pio-red hover:text-pio-red text-gray-500 font-bold transition">
+          <i class="fa-solid fa-trash-can"></i>
+        </button>
+        <button type="button" onclick="confirmOrder()"
+          class="flex-1 btn-cartoon bg-green-500 hover:bg-green-600 text-white font-cartoon font-bold text-base sm:text-lg py-3 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+          <i class="fa-brands fa-whatsapp text-2xl"></i>
+          <span>Confirmar y Enviar Pedido</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MODAL DE RESUMEN / TICKET DE PEDIDO CONFIRMADO ==================== -->
+  <div id="order-receipt-modal" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-[60] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-pio-black shadow-cartoon max-w-md w-full overflow-hidden animate-[fadeIn_0.2s_ease]">
+      <div class="bg-pio-red text-white px-5 py-4 border-b-4 border-pio-black flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-pio-yellow text-xl"></i>
+          <h3 class="font-cartoon text-xl font-bold">¡Pedido Listo para Enviar!</h3>
+        </div>
+        <button onclick="closeReceiptModal()" class="w-8 h-8 rounded-full bg-black/20 hover:bg-black/40 flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p class="text-xs sm:text-sm text-gray-600 font-medium">
+          Revisá el ticket generado. Al tocar el botón verde se abrirá <strong>WhatsApp</strong> con todo el detalle listo para enviarnos:
+        </p>
+        <pre id="receipt-preview-text" class="bg-pio-cream border-2 border-pio-black rounded-2xl p-3.5 text-xs font-mono whitespace-pre-wrap max-h-64 overflow-y-auto text-gray-800"></pre>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button onclick="copyReceiptText()" class="px-4 py-3 rounded-2xl border-2 border-pio-black bg-pio-yellow font-bold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <i class="fa-regular fa-copy"></i> Copiar Detalle
+          </button>
+          <a id="receipt-whatsapp-url" href="#" target="_blank" rel="noopener"
+             class="flex-1 btn-cartoon bg-green-500 hover:bg-green-600 text-white font-cartoon font-bold text-base py-3 px-4 rounded-2xl flex items-center justify-center gap-2 text-center">
+            <i class="fa-brands fa-whatsapp text-xl"></i> Enviar a PÍO PÍO
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL DE ADMINISTRACIÓN (LOGIN + GESTIÓN COMPLETA) ==================== -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-[70] hidden items-center justify-center p-3 sm:p-5">
+    <div class="bg-white rounded-3xl border-4 border-pio-black shadow-cartoon w-full max-w-5xl max-h-[92vh] flex flex-col overflow-hidden">
+      <!-- Header Modal Admin -->
+      <div class="bg-pio-black text-white px-5 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-pio-yellow text-pio-black flex items-center justify-center font-bold">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div>
+            <h2 class="font-cartoon text-xl font-bold text-pio-yellow">Panel de Administración — PÍO PÍO</h2>
+            <p class="text-xs text-gray-300">Editá precios, imágenes, logo, promociones y configuración</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="admin-logout-btn" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-xl bg-pio-red text-white text-xs font-bold hover:bg-pio-darkred">
+            <i class="fa-solid fa-right-from-bracket mr-1"></i>Cerrar Sesión
+          </button>
+          <button onclick="closeAdminModal()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- VISTA 1: FORMULARIO DE LOGIN -->
+      <div id="admin-login-view" class="p-6 sm:p-10 max-w-md mx-auto w-full my-auto">
+        <div class="text-center mb-6">
+          <div class="w-16 h-16 rounded-2xl bg-pio-yellow border-3 border-pio-black mx-auto flex items-center justify-center text-2xl mb-3 shadow-cartoon-sm">
+            <i class="fa-solid fa-key text-pio-black"></i>
+          </div>
+          <h3 class="font-cartoon text-2xl font-bold text-pio-black">Ingreso Administrador</h3>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">Ingresá tus credenciales para administrar la pollería</p>
+        </div>
+
+        <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Usuario</label>
+            <input type="text" id="admin-user-input" required autocomplete="off" placeholder="Ingresá tu usuario"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-pio-black focus:ring-2 focus:ring-pio-yellow focus:outline-none font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Contraseña</label>
+            <input type="password" id="admin-pass-input" required placeholder="••••••••"
+              class="w-full px-4 py-3 rounded-2xl border-2 border-pio-black focus:ring-2 focus:ring-pio-yellow focus:outline-none font-bold" />
+          </div>
+          <p id="admin-login-error" class="hidden text-xs font-bold text-pio-red bg-red-50 border border-red-200 p-2.5 rounded-xl text-center">
+            Usuario o contraseña incorrectos. Verificá los datos e intentá nuevamente.
+          </p>
+          <button type="submit" class="w-full btn-cartoon bg-pio-yellow hover:bg-pio-gold text-pio-black font-cartoon font-bold text-lg py-3 rounded-2xl cursor-pointer">
+            Ingresar al Panel
+          </button>
+        </form>
+      </div>
+
+      <!-- VISTA 2: DASHBOARD ADMINISTRADOR -->
+      <div id="admin-dashboard-view" class="hidden flex-1 flex flex-col overflow-hidden">
+        <!-- Tabs del Panel -->
+        <div class="bg-gray-100 border-b-2 border-gray-200 px-4 sm:px-6 pt-3 flex items-center gap-2 overflow-x-auto shrink-0">
+          <button onclick="switchAdminTab('products')" id="admin-tab-products"
+            class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white border-t-2 border-x-2 border-pio-black text-pio-black -mb-[2px]">
+            <i class="fa-solid fa-drumstick-bite mr-1.5 text-pio-red"></i>Productos y Precios
+          </button>
+          <button onclick="switchAdminTab('new-product')" id="admin-tab-new-product"
+            class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-gray-600 hover:text-pio-black">
+            <i class="fa-solid fa-plus-circle mr-1.5 text-green-600"></i>Agregar Nuevo Producto
+          </button>
+          <button onclick="switchAdminTab('branding')" id="admin-tab-branding"
+            class="px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-gray-600 hover:text-pio-black">
+            <i class="fa-solid fa-image mr-1.5 text-amber-600"></i>Logo y Datos del Negocio
+          </button>
+        </div>
+
+        <!-- Contenido Scrolleable del Dashboard -->
+        <div class="flex-1 overflow-y-auto p-4 sm:p-6 bg-pio-cream">
+
+          <!-- TAB 1: GESTIÓN DE PRODUCTOS EXISTENTES -->
+          <div id="admin-panel-products" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border-2 border-pio-black">
+              <div class="relative flex-1">
+                <i class="fa-solid fa-search absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="admin-product-search" oninput="renderAdminProductsList()"
+                  placeholder="Filtrar productos para editar precio, promo o foto..."
+                  class="w-full pl-10 pr-4 py-2 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-medium" />
+              </div>
+              <button onclick="switchAdminTab('new-product')" class="btn-cartoon bg-green-500 text-white font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl shrink-0">
+                <i class="fa-solid fa-plus mr-1"></i> Nuevo Producto
+              </button>
+            </div>
+
+            <div id="admin-products-list" class="space-y-3">
+              <!-- Lista editable generada por JS -->
+            </div>
+          </div>
+
+          <!-- TAB 2: AGREGAR NUEVO PRODUCTO -->
+          <div id="admin-panel-new-product" class="hidden max-w-2xl mx-auto bg-white p-5 sm:p-6 rounded-3xl border-2 border-pio-black shadow-sm">
+            <h3 class="font-cartoon text-2xl font-bold text-pio-black mb-4">Agregar Producto al Catálogo</h3>
+            <form onsubmit="handleAddNewProduct(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Nombre del Producto *</label>
+                  <input type="text" id="new-prod-name" required placeholder="Ej: Milanesa de Pollo Casera"
+                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Categoría *</label>
+                  <select id="new-prod-category" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-bold bg-white">
+                    <option value="Pollo Fresco">Pollo Fresco</option>
+                    <option value="Rebozados y Soja">Rebozados y Soja</option>
+                    <option value="Huevos y Pan Rallado">Huevos y Pan Rallado</option>
+                    <option value="Cajones / Mayorista">Cajones / Mayorista</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Precio Base ($) *</label>
+                  <input type="number" id="new-prod-price" required min="1" placeholder="Ej: 7500"
+                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Unidad de venta *</label>
+                  <select id="new-prod-unit" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-bold bg-white">
+                    <option value="kg">Por Kg (kg)</option>
+                    <option value="bandeja">Por Bandeja</option>
+                    <option value="cajón">Por Cajón</option>
+                    <option value="caja">Por Caja</option>
+                    <option value="unidad">Por Unidad</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Etiqueta Promo (opcional)</label>
+                  <input type="text" id="new-prod-badge" placeholder="Ej: ¡NUEVO! o OFERTA"
+                    class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black focus:outline-none text-sm font-bold" />
+                </div>
+              </div>
+
+              <!-- Configuración de Promoción Opcional -->
+              <div class="bg-amber-50 p-4 rounded-2xl border border-amber-300 space-y-3">
+                <label class="block text-xs font-extrabold uppercase text-amber-900">Regla de Promoción Automática (Opcional)</label>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">Tipo de Promo</label>
+                    <select id="new-prod-promo-type" class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold bg-white">
+                      <option value="none">Sin promo especial</option>
+                      <option value="pack">Pack X unidades/kg por $Total</option>
+                      <option value="bulk_unit">Precio unitario llevando X o más</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">Cantidad (X)</label>
+                    <input type="number" id="new-prod-promo-qty" min="2" placeholder="Ej: 3"
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-700 mb-1">Precio Promo ($)</label>
+                    <input type="number" id="new-prod-promo-val" min="1" placeholder="Ej: 9000 (pack) o 1200 (c/u)"
+                      class="w-full px-3 py-2 rounded-xl border border-gray-300 text-xs font-bold" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Subir imagen o URL -->
+              <div class="space-y-2">
+                <label class="block text-xs font-bold text-gray-700">Foto del Producto (Subir desde dispositivo o pegar URL)</label>
+                <div class="flex flex-col sm:flex-row gap-3 items-center">
+                  <label class="w-full sm:w-auto cursor-pointer px-4 py-2.5 rounded-xl bg-pio-yellow border-2 border-pio-black font-bold text-xs flex items-center justify-center gap-2 hover:bg-pio-gold transition">
+                    <i class="fa-solid fa-camera"></i> Subir Foto
+                    <input type="file" accept="image/*" onchange="handleNewProductImageUpload(event)" class="hidden" />
+                  </label>
+                  <input type="text" id="new-prod-image-url" placeholder="O pegá una URL de imagen https://..."
+                    class="flex-1 w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 text-xs font-medium" />
+                </div>
+                <div id="new-prod-img-preview-box" class="hidden mt-2 flex items-center gap-3">
+                  <img id="new-prod-img-preview" src="" alt="Vista previa" class="w-16 h-16 object-cover rounded-xl border-2 border-pio-black" />
+                  <span class="text-xs font-bold text-green-700">¡Imagen lista para guardar!</span>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full btn-cartoon bg-pio-red text-white font-cartoon font-bold text-lg py-3 rounded-2xl cursor-pointer">
+                <i class="fa-solid fa-check mr-1.5"></i> Guardar Producto en la Tienda
+              </button>
+            </form>
+          </div>
+
+          <!-- TAB 3: LOGO Y DATOS DEL NEGOCIO -->
+          <div id="admin-panel-branding" class="hidden max-w-3xl mx-auto space-y-6">
+            <!-- Cambiar Logo -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-pio-black shadow-sm">
+              <h3 class="font-cartoon text-xl font-bold text-pio-black mb-1">Logo Principal de la Pollería</h3>
+              <p class="text-xs text-gray-600 mb-4">Podés subir tu propio logo (PNG/JPG) o mantener el logo caricatura oficial de PÍO PÍO.</p>
+
+              <div class="flex flex-col sm:flex-row items-center gap-5">
+                <div id="admin-logo-preview" class="w-28 h-28 rounded-full border-4 border-pio-black bg-pio-cream flex items-center justify-center overflow-hidden shrink-0">
+                  <!-- Logo preview -->
+                </div>
+                <div class="flex-1 space-y-3 w-full">
+                  <div class="flex flex-wrap gap-2.5">
+                    <label class="cursor-pointer btn-cartoon bg-pio-yellow text-pio-black font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl flex items-center gap-2">
+                      <i class="fa-solid fa-upload"></i> Subir Nuevo Logo
+                      <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden" />
+                    </label>
+                    <button type="button" onclick="resetDefaultLogo()" class="px-4 py-2.5 rounded-xl border-2 border-gray-300 hover:border-pio-black text-xs font-bold text-gray-700">
+                      Restaurar Logo Caricatura Original
+                    </button>
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-gray-500 mb-1">O pegar enlace directo (URL) de imagen:</label>
+                    <div class="flex gap-2">
+                      <input type="text" id="admin-logo-url-input" placeholder="https://..." class="flex-1 px-3 py-2 rounded-xl border border-gray-300 text-xs" />
+                      <button type="button" onclick="applyLogoUrl()" class="px-3.5 py-2 rounded-xl bg-pio-black text-white text-xs font-bold">Aplicar</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Configuración General del Negocio -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border-2 border-pio-black shadow-sm">
+              <h3 class="font-cartoon text-xl font-bold text-pio-black mb-4">Datos de Contacto, Envíos y Transferencia</h3>
+              <form onsubmit="saveBusinessSettings(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">WhatsApp (con código país, sin +)</label>
+                  <input type="text" id="cfg-whatsapp" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Teléfono visible en pantalla</label>
+                  <input type="text" id="cfg-phone-display" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Alias para Transferencias</label>
+                  <input type="text" id="cfg-alias" required class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Costo de Envío ($)</label>
+                  <input type="number" id="cfg-shipping-cost" required min="0" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black text-sm font-bold" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-gray-700 mb-1">Envío Gratis superando los ($)</label>
+                  <input type="number" id="cfg-free-shipping-min" required min="0" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-gray-300 focus:border-pio-black text-sm font-bold" />
+                </div>
+                <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
+                  <button type="button" onclick="resetFactoryCatalog()" class="px-4 py-2.5 rounded-xl border-2 border-red-300 text-pio-red hover:bg-red-50 text-xs font-bold">
+                    <i class="fa-solid fa-rotate-left mr-1"></i> Restaurar Catálogo Original de Fábrica
+                  </button>
+                  <button type="submit" class="btn-cartoon bg-green-500 text-white font-cartoon font-bold px-6 py-2.5 rounded-xl text-base cursor-pointer">
+                    Guardar Configuración
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EDITAR PRODUCTO INDIVIDUAL (ADMIN) ==================== -->
+  <div id="edit-product-modal" class="fixed inset-0 bg-black/75 z-[80] hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border-4 border-pio-black shadow-cartoon max-w-lg w-full overflow-hidden">
+      <div class="bg-pio-yellow px-5 py-3.5 border-b-3 border-pio-black flex items-center justify-between">
+        <h3 class="font-cartoon text-xl font-bold text-pio-black">Editar Producto</h3>
+        <button onclick="closeEditProductModal()" class="w-8 h-8 rounded-full bg-white border border-pio-black flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="saveEditedProduct(event)" class="p-5 space-y-3.5 max-h-[80vh] overflow-y-auto">
+        <input type="hidden" id="edit-prod-id" />
+        <div>
+          <label class="block text-xs font-bold text-gray-700 mb-1">Nombre del producto</label>
+          <input type="text" id="edit-prod-name" required class="w-full px-3.5 py-2 rounded-xl border-2 border-gray-300 focus:border-pio-black text-sm font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Categoría</label>
+            <select id="edit-prod-category" class="w-full px-3 py-2 rounded-xl border-2 border-gray-300 text-sm font-bold bg-white">
+              <option value="Pollo Fresco">Pollo Fresco</option>
+              <option value="Rebozados y Soja">Rebozados y Soja</option>
+              <option value="Huevos y Pan Rallado">Huevos y Pan Rallado</option>
+              <option value="Cajones / Mayorista">Cajones / Mayorista</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Precio Base ($)</label>
+            <input type="number" id="edit-prod-price" required min="1" class="w-full px-3 py-2 rounded-xl border-2 border-gray-300 text-sm font-bold" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Unidad</label>
+            <input type="text" id="edit-prod-unit" required class="w-full px-3 py-2 rounded-xl border-2 border-gray-300 text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">Etiqueta Promo</label>
+            <input type="text" id="edit-prod-badge" placeholder="Ej: 3 KG x $9.000" class="w-full px-3 py-2 rounded-xl border-2 border-gray-300 text-sm font-bold" />
+          </div>
+        </div>
+
+        <!-- Regla de promo -->
+        <div class="bg-amber-50 p-3 rounded-2xl border border-amber-300 space-y-2">
+          <span class="block text-[11px] font-extrabold uppercase text-amber-900">Configuración de Promoción</span>
+          <div class="grid grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] font-bold text-gray-600">Tipo</label>
+              <select id="edit-prod-promo-type" class="w-full px-2 py-1.5 rounded-lg border border-gray-300 text-xs font-bold bg-white">
+                <option value="none">Sin promo</option>
+                <option value="pack">Pack X por $Total</option>
+                <option value="bulk_unit">Desde X unid. a $c/u</option>
+                <option value="carcasa_special">Especial Carcasa (&gt;3kg a $1500)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-gray-600">Cantidad (X)</label>
+              <input type="number" id="edit-prod-promo-qty" min="1" class="w-full px-2 py-1.5 rounded-lg border border-gray-300 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-bold text-gray-600">Valor ($)</label>
+              <input type="number" id="edit-prod-promo-val" min="0" class="w-full px-2 py-1.5 rounded-lg border border-gray-300 text-xs font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Cambiar Imagen -->
+        <div class="space-y-2">
+          <label class="block text-xs font-bold text-gray-700">Imagen del producto</label>
+          <div class="flex items-center gap-3">
+            <div id="edit-prod-current-img" class="w-16 h-16 rounded-xl border-2 border-pio-black overflow-hidden shrink-0 flex items-center justify-center bg-gray-50"></div>
+            <div class="flex-1 space-y-2">
+              <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-pio-yellow border-2 border-pio-black text-xs font-bold hover:bg-pio-gold">
+                <i class="fa-solid fa-camera"></i> Cambiar Foto (Subir)
+                <input type="file" accept="image/*" onchange="handleEditProductImageUpload(event)" class="hidden" />
+              </label>
+              <input type="text" id="edit-prod-img-url" placeholder="O pegá nueva URL de imagen..." class="w-full px-2.5 py-1.5 rounded-lg border border-gray-300 text-xs" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-3 border-t">
+          <button type="button" onclick="closeEditProductModal()" class="px-4 py-2 rounded-xl border border-gray-300 text-xs font-bold">Cancelar</button>
+          <button type="submit" class="btn-cartoon bg-pio-red text-white font-bold px-5 py-2 rounded-xl text-sm cursor-pointer">Guardar Cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT COMPLETO DE LA APLICACIÓN ==================== -->
+  <script>
+    /**
+     * ============================================================================
+     * 1. LOGO OFICIAL SVG DE "PÍO PÍO" (Fiel al diseño caricatura adjunto)
+     * ============================================================================
+     */
+    const DEFAULT_PIO_SVG = `
+      <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+        <!-- Círculo exterior negro con anillo blanco -->
+        <circle cx="150" cy="142" r="126" fill="#141414" stroke="#141414" stroke-width="6"/>
+        <circle cx="150" cy="142" r="115" fill="#141414" stroke="#FFFFFF" stroke-width="6"/>
+
+        <!-- Cresta roja caricatura -->
+        <g stroke="#141414" stroke-width="5" stroke-linejoin="round">
+          <path d="M115 74 C102 42, 125 26, 138 50 C142 22, 174 20, 172 52 C192 34, 210 52, 190 72 C212 68, 215 92, 185 92 Z" fill="#E61C24"/>
+          <!-- Brillo cresta -->
+          <path d="M122 58 C120 45, 128 40, 133 48" fill="none" stroke="#FF7A7F" stroke-width="4" stroke-linecap="round"/>
+          <path d="M150 50 C150 37, 160 35, 162 45" fill="none" stroke="#FF7A7F" stroke-width="4" stroke-linecap="round"/>
+        </g>
+
+        <!-- Cuerpo / Hombros pollito -->
+        <path d="M84 218 C84 182, 112 168, 150 168 C188 168, 216 182, 216 218 Z" fill="#FFD200" stroke="#141414" stroke-width="5"/>
+
+        <!-- Cabeza pollito amarillo -->
+        <path d="M150 74 C186 74, 206 98, 204 126 C216 134, 216 156, 200 164 C190 182, 172 190, 150 190 C128 190, 110 182, 100 164 C84 156, 84 134, 96 126 C94 98, 114 74, 150 74 Z" fill="#FFD200" stroke="#141414" stroke-width="5"/>
+        <!-- Brillo frente -->
+        <path d="M114 104 C122 86, 144 82, 164 86" fill="none" stroke="#FFF185" stroke-width="5" stroke-linecap="round"/>
+
+        <!-- Cejas -->
+        <path d="M116 105 Q128 97 138 104" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M162 104 Q172 97 184 105" fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"/>
+
+        <!-- Ojos expresivos -->
+        <ellipse cx="129" cy="123" rx="13" ry="17" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+        <ellipse cx="132" cy="124" rx="7.5" ry="10.5" fill="#141414"/>
+        <circle cx="135" cy="119" r="3" fill="#FFFFFF"/>
+
+        <ellipse cx="171" cy="123" rx="13" ry="17" fill="#FFFFFF" stroke="#141414" stroke-width="4"/>
+        <ellipse cx="168" cy="124" rx="7.5" ry="10.5" fill="#141414"/>
+        <circle cx="171" cy="119" r="3" fill="#FFFFFF"/>
+
+        <!-- Boca abierta sonriendo + lengua -->
+        <path d="M123 151 Q150 144 177 151 Q174 183 150 183 Q126 183 123 151 Z" fill="#6E1014" stroke="#141414" stroke-width="4"/>
+        <path d="M133 173 Q150 158 167 173 Q159 182 150 182 Q141 182 133 173 Z" fill="#FF3B47" stroke="#141414" stroke-width="3"/>
+
+        <!-- Pico superior naranja -->
+        <path d="M118 148 Q150 124 182 148 Q150 159 118 148 Z" fill="#FF9900" stroke="#141414" stroke-width="4.5" stroke-linejoin="round"/>
+        <path d="M132 141 Q150 132 166 140" fill="none" stroke="#FFD266" stroke-width="3" stroke-linecap="round"/>
+
+        <!-- Mano Izquierda Pulgar Arriba -->
+        <g stroke="#141414" stroke-width="4.5" stroke-linejoin="round">
+          <path d="M62 154 C62 132, 78 132, 78 154 L78 166 L62 166 Z" fill="#FFD200"/>
+          <rect x="46" y="162" width="42" height="13" rx="6.5" fill="#FFD200"/>
+          <rect x="44" y="174" width="45" height="13" rx="6.5" fill="#FFD200"/>
+          <rect x="46" y="186" width="43" height="13" rx="6.5" fill="#FFD200"/>
+          <rect x="49" y="198" width="38" height="12" rx="6" fill="#FFD200"/>
+        </g>
+
+        <!-- Mano Derecha Pulgar Arriba -->
+        <g stroke="#141414" stroke-width="4.5" stroke-linejoin="round">
+          <path d="M222 154 C222 132, 238 132, 238 154 L238 166 L222 166 Z" fill="#FFD200"/>
+          <rect x="212" y="162" width="42" height="13" rx="6.5" fill="#FFD200"/>
+          <rect x="211" y="174" width="45" height="13" rx="6.5" fill="#FFD200"/>
+          <rect x="211" y="186" width="43" height="13" rx="6.5" fill="#FFD200"/>
+          <rect x="213" y="198" width="38" height="12" rx="6" fill="#FFD200"/>
+        </g>
+
+        <!-- Cartel Rojo Inferior "PÍO PÍO" -->
+        <rect x="16" y="210" width="268" height="72" rx="22" fill="#E61C24" stroke="#141414" stroke-width="6"/>
+        <path d="M28 222 L272 222" stroke="#FF6B70" stroke-width="4" stroke-linecap="round" opacity="0.7"/>
+        <text x="150" y="263" text-anchor="middle" fill="#FFFFFF" font-family="'Fredoka', 'Arial Black', sans-serif" font-weight="900" font-size="52" letter-spacing="1.5">PÍO PÍO</text>
+      </svg>
+    `;
+
+    /**
+     * ============================================================================
+     * 2. GENERADOR DE ILUSTRACIONES SVG CARICATURA POR TIPO DE PRODUCTO
+     * ============================================================================
+     */
+    function getProductArtworkSVG(artType) {
+      const wrap = (bg, inner) => `
+        <svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+          <rect width="200" height="150" fill="${bg}"/>
+          <circle cx="170" cy="25" r="35" fill="#FFFFFF" opacity="0.35"/>
+          <circle cx="25" cy="130" r="28" fill="#FFFFFF" opacity="0.35"/>
+          ${inner}
+        </svg>`;
+
+      switch (artType) {
+        case 'patamuslo':
+          return wrap('#FFF3D1', `
+            <g transform="translate(35,28)" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+              <path d="M35 55 C20 35, 45 10, 82 22 C110 30, 118 58, 95 75 C75 88, 50 75, 35 55 Z" fill="#F4A261"/>
+              <path d="M36 56 L14 72 C6 68, 2 78, 10 83 C8 91, 18 93, 22 84 L44 68 Z" fill="#FFFDF7"/>
+              <ellipse cx="72" cy="44" rx="18" ry="10" transform="rotate(-15 72 44)" fill="#F9C784" stroke="none"/>
+            </g>`);
+        case 'trocito':
+          return wrap('#FFE8D6', `
+            <g stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+              <path d="M52 55 Q72 35 95 52 Q98 78 72 82 Q48 76 52 55 Z" fill="#F4A261"/>
+              <path d="M102 45 Q128 32 145 55 Q140 80 115 78 Q96 68 102 45 Z" fill="#E76F51"/>
+              <path d="M74 82 Q98 70 120 88 Q115 114 88 112 Q66 104 74 82 Z" fill="#F6BD60"/>
+            </g>`);
+        case 'alita':
+          return wrap('#FFF0D6', `
+            <g transform="translate(38,26)" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+              <path d="M22 62 C18 38, 48 25, 68 42 L105 28 C118 25, 122 42, 108 50 L75 68 C58 84, 26 82, 22 62 Z" fill="#F59E0B"/>
+              <path d="M40 48 Q55 42 66 50" fill="none" stroke="#FDE68A" stroke-width="3.5" stroke-linecap="round"/>
+            </g>`);
+        case 'pollo_entero':
+          return wrap('#FEF3C7', `
+            <g transform="translate(35,20)" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+              <ellipse cx="66" cy="60" rx="46" ry="34" fill="#FBBF24"/>
+              <path d="M35 76 C22 86, 28 102, 46 94 L62 84" fill="#F59E0B"/>
+              <path d="M96 76 C110 86, 104 102, 86 94 L70 84" fill="#F59E0B"/>
+              <ellipse cx="66" cy="48" rx="22" ry="10" fill="#FDE68A" stroke="none"/>
+            </g>`);
+        case 'pechuga':
+          return wrap('#FFE4E6', `
+            <g transform="translate(42,26)" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+              <path d="M58 22 C88 22, 108 48, 96 76 C84 94, 58 84, 58 68 C58 84, 32 94, 20 76 C8 48, 28 22, 58 22 Z" fill="#FDA4AF"/>
+              <path d="M58 26 L58 68" stroke="#141414" stroke-width="3"/>
+              <ellipse cx="40" cy="46" rx="10" ry="6" fill="#FECDD3" stroke="none"/>
+              <ellipse cx="76" cy="46" rx="10" ry="6" fill="#FECDD3" stroke="none"/>
+            </g>`);
+        case 'suprema':
+        case 'filet':
+          return wrap('#FCE7F3', `
+            <g transform="translate(36,28)" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+              <path d="M22 52 C20 26, 62 18, 96 32 C122 44, 116 74, 86 78 C54 82, 24 72, 22 52 Z" fill="#F9A8D4"/>
+              <path d="M40 44 Q68 36 90 48" fill="none" stroke="#FBCFE8" stroke-width="4" stroke-linecap="round"/>
+            </g>`);
+        case 'molida':
+          return wrap('#FEE2E2', `
+            <g transform="translate(40,26)" stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+              <path d="M20 76 C22 44, 48 28, 60 28 C72 28, 98 44, 100 76 Z" fill="#F87171"/>
+              <rect x="14" y="74" width="92" height="16" rx="8" fill="#FFFFFF"/>
+              <circle cx="46" cy="52" r="3" fill="#FECACA" stroke="none"/>
+              <circle cx="66" cy="46" r="3" fill="#FECACA" stroke="none"/>
+              <circle cx="74" cy="62" r="3" fill="#FECACA" stroke="none"/>
+            </g>`);
+        case 'menudo':
+        case 'carcasa':
+          return wrap('#E0F2FE', `
+            <g transform="translate(42,26)" stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+              <path d="M18 56 L98 56 L86 88 L30 88 Z" fill="#38BDF8"/>
+              <circle cx="44" cy="48" r="14" fill="#FDBA74"/>
+              <circle cx="72" cy="46" r="15" fill="#FB923C"/>
+              <circle cx="58" cy="36" r="13" fill="#FCD34D"/>
+            </g>`);
+        case 'merluza':
+          return wrap('#DBEAFE', `
+            <g transform="translate(32,30)" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+              <path d="M26 48 C46 20, 96 20, 116 48 C96 76, 46 76, 26 48 Z" fill="#F59E0B"/>
+              <path d="M112 48 L134 30 L130 66 Z" fill="#D97706"/>
+              <circle cx="46" cy="43" r="4" fill="#141414"/>
+              <path d="M62 38 L72 56 M78 36 L88 56" stroke="#FDE68A" stroke-width="3" stroke-linecap="round"/>
+            </g>`);
+        case 'rebozado':
+        case 'patitas':
+        case 'medallon':
+          return wrap('#FEF3C7', `
+            <g stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+              <circle cx="76" cy="66" r="24" fill="#F59E0B"/>
+              <circle cx="122" cy="78" r="25" fill="#D97706"/>
+              <circle cx="94" cy="96" r="22" fill="#FBBF24"/>
+              <circle cx="70" cy="60" r="2" fill="#FEF3C7" stroke="none"/>
+              <circle cx="126" cy="72" r="2" fill="#FEF3C7" stroke="none"/>
+            </g>`);
+        case 'soja':
+          return wrap('#DCFCE7', `
+            <g transform="translate(38,26)" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+              <ellipse cx="62" cy="54" rx="46" ry="30" fill="#D97706"/>
+              <path d="M88 22 C104 12, 118 24, 102 38 C92 44, 84 32, 88 22 Z" fill="#22C55E"/>
+              <ellipse cx="56" cy="48" rx="22" ry="10" fill="#FBBF24" stroke="none"/>
+            </g>`);
+        case 'huevos':
+          return wrap('#FEF9C3', `
+            <g transform="translate(34,24)" stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+              <ellipse cx="42" cy="54" rx="18" ry="24" fill="#FDE68A"/>
+              <ellipse cx="68" cy="50" rx="18" ry="24" fill="#FFFBEB"/>
+              <ellipse cx="94" cy="54" rx="18" ry="24" fill="#FCD34D"/>
+              <path d="M18 66 L118 66 L110 94 L26 94 Z" fill="#D97706"/>
+            </g>`);
+        case 'pan_rallado':
+          return wrap('#FFEDD5', `
+            <g transform="translate(46,20)" stroke="#141414" stroke-width="3.5" stroke-linejoin="round">
+              <path d="M24 24 L84 24 L92 102 L16 102 Z" fill="#FDBA74"/>
+              <path d="M24 24 L34 12 L74 12 L84 24 Z" fill="#FB923C"/>
+              <rect x="28" y="46" width="52" height="28" rx="6" fill="#FFFDF7"/>
+              <text x="54" y="64" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="11" fill="#141414" stroke="none">PAN</text>
+            </g>`);
+        case 'cajon':
+        default:
+          return wrap('#E2E8F0', `
+            <g transform="translate(34,22)" stroke="#141414" stroke-width="4" stroke-linejoin="round">
+              <rect x="18" y="34" width="96" height="66" rx="10" fill="#D97706"/>
+              <path d="M18 54 L114 54 M18 76 L114 76" stroke="#141414" stroke-width="3"/>
+              <rect x="38" y="18" width="56" height="22" rx="6" fill="#E61C24"/>
+              <text x="66" y="33" text-anchor="middle" font-family="sans-serif" font-weight="900" font-size="11" fill="#FFFFFF" stroke="none">CAJÓN</text>
+            </g>`);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. CATÁLOGO INICIAL COMPLETO (Con todos los productos, precios y promos)
+     * ============================================================================
+     */
+    const FACTORY_PRODUCTS = [
+      // --- POLLO FRESCO ---
+      {
+        id: 'pata-muslo',
+        name: 'Pata Muslo',
+        category: 'Pollo Fresco',
+        price: 4500,
+        unit: 'kg',
+        artType: 'patamuslo',
+        customImage: '',
+        badge: 'PROMO 3 KG x $9.000',
+        promo: { type: 'pack', qty: 3, price: 9000, label: '3 kg x $9.000 ($3.000/kg)' }
+      },
+      {
+        id: 'trocito-pollo',
+        name: 'Trocito de Pollo',
+        category: 'Pollo Fresco',
+        price: 4500,
+        unit: 'kg',
+        artType: 'trocito',
+        customImage: '',
+        badge: 'PROMO 3 KG x $9.000',
+        promo: { type: 'pack', qty: 3, price: 9000, label: '3 kg x $9.000 ($3.000/kg)' }
+      },
+      {
+        id: 'alita-pollo',
+        name: 'Alita de Pollo',
+        category: 'Pollo Fresco',
+        price: 4000,
+        unit: 'kg',
+        artType: 'alita',
+        customImage: '',
+        badge: 'PROMO 3 KG x $9.000',
+        promo: { type: 'pack', qty: 3, price: 9000, label: '3 kg x $9.000 ($3.000/kg)' }
+      },
+      {
+        id: 'pollo-san-andres',
+        name: 'Pollo Entero San Andrés',
+        category: 'Pollo Fresco',
+        price: 5600,
+        unit: 'kg',
+        artType: 'pollo_entero',
+        customImage: '',
+        badge: 'CALIDAD PREMIUM',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'pechuga-pollo',
+        name: 'Pechuga de Pollo',
+        category: 'Pollo Fresco',
+        price: 8500,
+        unit: 'kg',
+        artType: 'pechuga',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'suprema-pollo',
+        name: 'Suprema de Pollo',
+        category: 'Pollo Fresco',
+        price: 10000,
+        unit: 'kg',
+        artType: 'suprema',
+        customImage: '',
+        badge: 'PROMO 2 KG x $16.000',
+        promo: { type: 'pack', qty: 2, price: 16000, label: '2 kg x $16.000 ($8.000/kg)' }
+      },
+      {
+        id: 'filet-pollo',
+        name: 'Filet de Pollo',
+        category: 'Pollo Fresco',
+        price: 10000,
+        unit: 'kg',
+        artType: 'filet',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'molida-pollo',
+        name: 'Molida de Pollo',
+        category: 'Pollo Fresco',
+        price: 2500,
+        unit: 'kg',
+        artType: 'molida',
+        customImage: '',
+        badge: 'ECONÓMICO',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'menudo-pollo',
+        name: 'Menudo de Pollo',
+        category: 'Pollo Fresco',
+        price: 1800,
+        unit: 'kg',
+        artType: 'menudo',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'carcasa-oferta',
+        name: 'Carcasa (Oferta del Día)',
+        category: 'Pollo Fresco',
+        price: 1000,
+        unit: 'kg',
+        artType: 'carcasa',
+        customImage: '',
+        badge: '¡OFERTA DEL DÍA!',
+        promo: { type: 'carcasa_special', qty: 3, price: 1500, label: 'Hasta 3 kg: $1.000/kg | Más de 3 kg: $1.500/kg' }
+      },
+
+      // --- REBOZADOS, MEDALLONES Y SOJA ---
+      {
+        id: 'merluza-comun',
+        name: 'Filet de Merluza Rebozado Común',
+        category: 'Rebozados y Soja',
+        price: 14500,
+        unit: 'kg',
+        artType: 'merluza',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'merluza-finas-hierbas',
+        name: 'Filet de Merluza Finas Hierbas',
+        category: 'Rebozados y Soja',
+        price: 14500,
+        unit: 'kg',
+        artType: 'merluza',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'merluza-romana',
+        name: 'Filet de Merluza a la Romana',
+        category: 'Rebozados y Soja',
+        price: 14500,
+        unit: 'kg',
+        artType: 'merluza',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'bocadito-muzza',
+        name: 'Bocadito de Muzzarella Rebozado',
+        category: 'Rebozados y Soja',
+        price: 14500,
+        unit: 'kg',
+        artType: 'rebozado',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'bocadito-calabaza-muzza',
+        name: 'Bocadito de Calabaza y Muzzarella Rebozado',
+        category: 'Rebozados y Soja',
+        price: 8900,
+        unit: 'kg',
+        artType: 'rebozado',
+        customImage: '',
+        badge: 'BUEN PRECIO',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'bocadito-pollo-crocante',
+        name: 'Bocadito de Pollo Crocante',
+        category: 'Rebozados y Soja',
+        price: 11500,
+        unit: 'kg',
+        artType: 'rebozado',
+        customImage: '',
+        badge: 'SÚPER CROCANTE',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'patitas-jamon-queso',
+        name: 'Patitas de Pollo Jamón y Queso',
+        category: 'Rebozados y Soja',
+        price: 10300,
+        unit: 'kg',
+        artType: 'patitas',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'patitas-tradicional',
+        name: 'Patitas de Pollo Tradicional',
+        category: 'Rebozados y Soja',
+        price: 9200,
+        unit: 'kg',
+        artType: 'patitas',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'medallon-espinaca-queso',
+        name: 'Medallón de Pollo Espinaca y Queso',
+        category: 'Rebozados y Soja',
+        price: 10300,
+        unit: 'kg',
+        artType: 'medallon',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'medallon-tradicional',
+        name: 'Medallón de Pollo Tradicional',
+        category: 'Rebozados y Soja',
+        price: 9200,
+        unit: 'kg',
+        artType: 'medallon',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'milanesa-soja',
+        name: 'Milanesa de Soja',
+        category: 'Rebozados y Soja',
+        price: 8700,
+        unit: 'kg',
+        artType: 'soja',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'milanesa-soja-espinaca',
+        name: 'Milanesa de Soja y Espinaca',
+        category: 'Rebozados y Soja',
+        price: 9200,
+        unit: 'kg',
+        artType: 'soja',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+
+      // --- HUEVOS Y PAN RALLADO ---
+      {
+        id: 'huevo-nro1-bandeja',
+        name: 'Bandeja de Huevo Nro 1 (30 u.)',
+        category: 'Huevos y Pan Rallado',
+        price: 5500,
+        unit: 'bandeja',
+        artType: 'huevos',
+        customImage: '',
+        badge: 'GRANDE N°1',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'huevo-nro1-cajon',
+        name: 'Cajón de Huevo Nro 1 (12 bandejas)',
+        category: 'Huevos y Pan Rallado',
+        price: 61000,
+        unit: 'cajón',
+        artType: 'cajon',
+        customImage: '',
+        badge: '12 BANDEJAS',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'huevo-nro2-bandeja',
+        name: 'Bandeja de Huevo Nro 2 (30 u.)',
+        category: 'Huevos y Pan Rallado',
+        price: 5000,
+        unit: 'bandeja',
+        artType: 'huevos',
+        customImage: '',
+        badge: '',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'huevo-nro2-cajon',
+        name: 'Cajón de Huevo Nro 2 (12 bandejas)',
+        category: 'Huevos y Pan Rallado',
+        price: 59000,
+        unit: 'cajón',
+        artType: 'cajon',
+        customImage: '',
+        badge: '12 BANDEJAS',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'huevo-nro3-bandeja',
+        name: 'Bandeja de Huevo Nro 3 (30 u.)',
+        category: 'Huevos y Pan Rallado',
+        price: 4000,
+        unit: 'bandeja',
+        artType: 'huevos',
+        customImage: '',
+        badge: 'PROMO 3 x $10.999',
+        promo: { type: 'pack', qty: 3, price: 10999, label: '3 bandejas x $10.999' }
+      },
+      {
+        id: 'huevo-nro3-cajon',
+        name: 'Cajón de Huevo Nro 3 (12 bandejas)',
+        category: 'Huevos y Pan Rallado',
+        price: 45000,
+        unit: 'cajón',
+        artType: 'cajon',
+        customImage: '',
+        badge: '12 BANDEJAS',
+        promo: { type: 'none' }
+      },
+      {
+        id: 'pan-rallado',
+        name: 'Pan Rallado',
+        category: 'Huevos y Pan Rallado',
+        price: 1500,
+        unit: 'kg',
+        artType: 'pan_rallado',
+        customImage: '',
+        badge: '5 KG+ A $1.200/KG',
+        promo: { type: 'bulk_unit', qty: 5, price: 1200, label: 'Llevando 5 kg o más: $1.200/kg' }
+      },
+
+      // --- CAJONES / MAYORISTA ---
+      {
+        id: 'cajon-pata-muslo',
+        name: 'Cajón de Pata Muslo (Fadel u Óptimo)',
+        category: 'Cajones / Mayorista',
+        price: 43000,
+        unit: 'cajón',
+        artType: 'cajon',
+        customImage: '',
+        badge: '2+ A $41.500 C/U',
+        promo: { type: 'bulk_unit', qty: 2, price: 41500, label: 'Llevando 2 o más: $41.500 c/u' }
+      },
+      {
+        id: 'cajon-pollo-optimo',
+        name: 'Cajón de Pollo (Óptimo)',
+        category: 'Cajones / Mayorista',
+        price: 60000,
+        unit: 'cajón',
+        artType: 'cajon',
+        customImage: '',
+        badge: 'MÁS DE 2 A $58.000',
+        promo: { type: 'bulk_unit', qty: 3, price: 58000, label: 'Llevando más de 2 (3+): $58.000 c/u' }
+      },
+      {
+        id: 'cajon-pollo-san-andres',
+        name: 'Cajón de Pollo San Andrés',
+        category: 'Cajones / Mayorista',
+        price: 83000,
+        unit: 'cajón',
+        artType: 'cajon',
+        customImage: '',
+        badge: '2+ A $81.000 C/U',
+        promo: { type: 'bulk_unit', qty: 2, price: 81000, label: 'Llevando 2 o más: $81.000 c/u' }
+      },
+      {
+        id: 'cajon-molida',
+        name: 'Cajón de Molida',
+        category: 'Cajones / Mayorista',
+        price: 33999,
+        unit: 'cajón',
+        artType: 'cajon',
+        customImage: '',
+        badge: '2+ A $31.900 C/U',
+        promo: { type: 'bulk_unit', qty: 2, price: 31900, label: 'Llevando 2 o más: $31.900 c/u' }
+      },
+      {
+        id: 'caja-alitas',
+        name: 'Caja de Alitas',
+        category: 'Cajones / Mayorista',
+        price: 40500,
+        unit: 'caja',
+        artType: 'cajon',
+        customImage: '',
+        badge: '2+ A $39.500 C/U',
+        promo: { type: 'bulk_unit', qty: 2, price: 39500, label: 'Llevando 2 o más: $39.500 c/u' }
+      },
+      {
+        id: 'caja-menudo',
+        name: 'Caja de Menudo',
+        category: 'Cajones / Mayorista',
+        price: 29500,
+        unit: 'caja',
+        artType: 'cajon',
+        customImage: '',
+        badge: '2+ A $27.900 C/U',
+        promo: { type: 'bulk_unit', qty: 2, price: 27900, label: 'Llevando 2 o más: $27.900 c/u' }
+      },
+      {
+        id: 'caja-carcasa',
+        name: 'Caja de Carcasa',
+        category: 'Cajones / Mayorista',
+        price: 25999,
+        unit: 'caja',
+        artType: 'cajon',
+        customImage: '',
+        badge: '2+ A $23.500 C/U',
+        promo: { type: 'bulk_unit', qty: 2, price: 23500, label: 'Llevando 2 o más: $23.500 c/u' }
+      },
+      {
+        id: 'caja-pechuga',
+        name: 'Caja de Pechuga',
+        category: 'Cajones / Mayorista',
+        price: 67999,
+        unit: 'caja',
+        artType: 'cajon',
+        customImage: '',
+        badge: '2+ A $65.999 C/U',
+        promo: { type: 'bulk_unit', qty: 2, price: 65999, label: 'Llevando 2 o más: $65.999 c/u' }
+      },
+      {
+        id: 'caja-filet-iqf',
+        name: 'Caja de Filet IQF',
+        category: 'Cajones / Mayorista',
+        price: 95000,
+        unit: 'caja',
+        artType: 'cajon',
+        customImage: '',
+        badge: '2+ A $92.999 C/U',
+        promo: { type: 'bulk_unit', qty: 2, price: 92999, label: 'Llevando 2 o más: $92.999 c/u' }
+      }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      whatsapp: '543813330961',
+      phoneDisplay: '+54 381 333-0961',
+      alias: '2124piopio',
+      shippingCost: 500,
+      freeShippingThreshold: 10000,
+      customLogo: '' // vacío = usa DEFAULT_PIO_SVG
+    };
+
+    const STORAGE_KEYS = {
+      PRODUCTS: 'piopio_products_v1',
+      SETTINGS: 'piopio_settings_v1',
+      CART: 'piopio_cart_v1',
+      ADMIN_SESSION: 'piopio_admin_logged_v1'
+    };
+
+    /**
+     * ============================================================================
+     * 4. ESTADO GLOBAL DE LA APLICACIÓN
+     * ============================================================================
+     */
+    let products = [];
+    let settings = {};
+    let cart = {}; // { productId: quantity }
+    let activeCategory = 'Todos';
+    let searchQuery = '';
+    let deliveryMethod = 'pickup'; // 'pickup' | 'delivery'
+    let paymentMethod = 'cash'; // 'cash' | 'transfer'
+    let tempNewProductImage = '';
+    let tempEditProductImage = '';
+
+    // Inicialización al cargar DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderBranding();
+      renderCategoryTabs();
+      renderProducts();
+      renderCart();
+      document.getElementById('current-year').textContent = new Date().getFullYear();
+    });
+
+    function loadState() {
+      try {
+        const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        products = savedProducts ? JSON.parse(savedProducts) : JSON.parse(JSON.stringify(FACTORY_PRODUCTS));
+
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        settings = savedSettings ? { ...DEFAULT_SETTINGS, ...JSON.parse(savedSettings) } : { ...DEFAULT_SETTINGS };
+
+        const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+        cart = savedCart ? JSON.parse(savedCart) : {};
+      } catch (e) {
+        console.error('Error cargando almacenamiento local:', e);
+        products = JSON.parse(JSON.stringify(FACTORY_PRODUCTS));
+        settings = { ...DEFAULT_SETTINGS };
+        cart = {};
+      }
+    }
+
+    function saveProducts() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+      } catch (e) {
+        showToast('Memoria local llena. Usá imágenes más livianas o URLs.', 'error');
+      }
+    }
+
+    function saveSettingsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+      } catch (e) {
+        showToast('No se pudo guardar la configuración en memoria local.', 'error');
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    /**
+     * ============================================================================
+     * 5. FORMATEO DE MONEDA Y MOTOR DE CÁLCULO DE PROMOCIONES
+     * ============================================================================
+     */
+    function formatMoney(amount) {
+      return '$' + Math.round(amount).toLocaleString('es-AR');
+    }
+
+    /**
+     * Calcula el precio total de un ítem según su cantidad y regla promocional
+     * Retorna { total, regularTotal, savings, appliedNote }
+     */
+    function calculateItemPricing(product, qty) {
+      const regularTotal = product.price * qty;
+      if (!product.promo || product.promo.type === 'none' || qty <= 0) {
+        return { total: regularTotal, regularTotal, savings: 0, appliedNote: '' };
+      }
+
+      const promo = product.promo;
+
+      // Caso 1: Pack X unidades/kg por $Precio (ej: 3 kg x $9.000, 2 kg x $16.000, 3 bandejas x $10.999)
+      if (promo.type === 'pack' && promo.qty > 0 && promo.price > 0) {
+        const packs = Math.floor(qty / promo.qty);
+        const remainder = qty % promo.qty;
+        if (packs > 0) {
+          const total = (packs * promo.price) + (remainder * product.price);
+          const savings = Math.max(0, regularTotal - total);
+          const packLabel = packs === 1 ? `1 promo (${promo.qty} ${product.unit})` : `${packs} promos (${packs * promo.qty} ${product.unit})`;
+          return {
+            total,
+            regularTotal,
+            savings,
+            appliedNote: `${packLabel} aplicada`
+          };
+        }
+      }
+
+      // Caso 2: Precio unitario llevando X o más (ej: pan rallado 5+ a $1200, cajones 2+ a $41500, óptimo 3+ a $58000)
+      if (promo.type === 'bulk_unit' && promo.qty > 0 && promo.price > 0) {
+        if (qty >= promo.qty) {
+          const total = qty * promo.price;
+          const savings = Math.max(0, regularTotal - total);
+          return {
+            total,
+            regularTotal,
+            savings,
+            appliedNote: `Precio mayorista (${formatMoney(promo.price)} c/${product.unit})`
+          };
+        }
+      }
+
+      // Caso 3: Regla especial Carcasa ($1000/kg hasta 3 kg; llevando más de 3 kg queda a $1500/kg)
+      if (promo.type === 'carcasa_special') {
+        if (qty > (promo.qty || 3)) {
+          const specialUnit = promo.price || 1500;
+          const total = qty * specialUnit;
+          return {
+            total,
+            regularTotal: total,
+            savings: 0,
+            appliedNote: `Tarifa > 3 kg (${formatMoney(specialUnit)}/kg)`
+          };
+        } else {
+          return {
+            total: regularTotal,
+            regularTotal,
+            savings: 0,
+            appliedNote: `Oferta del día (${formatMoney(product.price)}/kg hasta 3 kg)`
+          };
+        }
+      }
+
+      return { total: regularTotal, regularTotal, savings: 0, appliedNote: '' };
+    }
+
+    /**
+     * ============================================================================
+     * 6. RENDERIZADO DE MARCA, LOGO Y DATOS DINÁMICOS
+     * ============================================================================
+     */
+    function getLogoHTML() {
+      if (settings.customLogo && settings.customLogo.trim() !== '') {
+        return `<img src="${settings.customLogo}" alt="Logo Pío Pío" class="w-full h-full object-contain" onerror="this.outerHTML=\`${DEFAULT_PIO_SVG.replace(/"/g, '&quot;')}\`" />`;
+      }
+      return DEFAULT_PIO_SVG;
+    }
+
+    function renderBranding() {
+      const logoMarkup = getLogoHTML();
+      const headerLogo = document.getElementById('header-logo-wrapper');
+      const heroLogo = document.getElementById('hero-logo-wrapper');
+      const footerLogo = document.getElementById('footer-logo-wrapper');
+      const adminLogoPreview = document.getElementById('admin-logo-preview');
+
+      if (headerLogo) headerLogo.innerHTML = logoMarkup;
+      if (heroLogo) heroLogo.innerHTML = logoMarkup;
+      if (footerLogo) footerLogo.innerHTML = logoMarkup;
+      if (adminLogoPreview) adminLogoPreview.innerHTML = logoMarkup;
+
+      // Actualizar teléfonos, alias y textos de envío
+      const waClean = settings.whatsapp.replace(/\D/g, '');
+      document.getElementById('header-wa-link').href = `https://wa.me/${waClean}`;
+      document.getElementById('header-phone-text').textContent = settings.phoneDisplay;
+      document.getElementById('footer-wa-btn').href = `https://wa.me/${waClean}`;
+      document.getElementById('footer-phone-display').textContent = settings.phoneDisplay;
+
+      document.getElementById('hero-alias-text').textContent = settings.alias;
+      document.getElementById('footer-alias').textContent = settings.alias;
+      document.getElementById('pay-card-alias').textContent = settings.alias;
+      document.getElementById('transfer-alias-display').textContent = settings.alias;
+
+      document.getElementById('hero-free-shipping-text').textContent = `¡Envío GRATIS superando los ${formatMoney(settings.freeShippingThreshold)}!`;
+      document.getElementById('footer-shipping-cost').textContent = formatMoney(settings.shippingCost);
+      document.getElementById('footer-free-threshold').textContent = formatMoney(settings.freeShippingThreshold);
+      document.getElementById('delivery-option-badge').textContent = formatMoney(settings.shippingCost);
+      document.getElementById('delivery-option-sub').textContent = `Gratis > ${formatMoney(settings.freeShippingThreshold)}`;
+    }
+
+    /**
+     * ============================================================================
+     * 7. CATEGORÍAS, BÚSQUEDA Y RENDERIZADO DE TARJETAS DE PRODUCTOS
+     * ============================================================================
+     */
+    const CATEGORIES = [
+      { id: 'Todos', label: 'Todos', icon: 'fa-border-all' },
+      { id: 'Pollo Fresco', label: 'Pollo Fresco', icon: 'fa-drumstick-bite' },
+      { id: 'Rebozados y Soja', label: 'Rebozados y Soja', icon: 'fa-burger' },
+      { id: 'Huevos y Pan Rallado', label: 'Huevos y Pan Rallado', icon: 'fa-egg' },
+      { id: 'Cajones / Mayorista', label: 'Cajones / Mayorista', icon: 'fa-boxes-stacked' },
+      { id: 'Ofertas', label: 'Promos y Ofertas', icon: 'fa-fire' }
+    ];
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('category-tabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        const activeClasses = isActive
+          ? 'bg-pio-black text-pio-yellow border-pio-black shadow-cartoon-sm scale-[1.02]'
+          : 'bg-white text-pio-black border-gray-300 hover:border-pio-black';
+        return `
+          <button onclick="filterByCategory('${cat.id}')"
+            class="shrink-0 px-4 py-2 rounded-2xl border-2 font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer ${activeClasses}">
+            <i class="fa-solid ${cat.icon} ${isActive ? 'text-pio-yellow' : 'text-pio-red'}"></i>
+            <span>${cat.label}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function filterByCategory(catId) {
+      activeCategory = catId;
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      document.getElementById('search-input-desktop').value = val;
+      document.getElementById('search-input-mobile').value = val;
+
+      const hasQuery = searchQuery.length > 0;
+      document.getElementById('clear-search-desktop').classList.toggle('hidden', !hasQuery);
+      document.getElementById('clear-search-mobile').classList.toggle('hidden', !hasQuery);
+
+      renderProducts();
+    }
+
+    function clearSearch() {
+      handleSearch('');
+    }
+
+    function resetFilters(e) {
+      if (e) e.preventDefault();
+      activeCategory = 'Todos';
+      clearSearch();
+      renderCategoryTabs();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const emptyState = document.getElementById('empty-search-state');
+      const titleEl = document.getElementById('catalog-section-title');
+      const subtitleEl = document.getElementById('catalog-count-subtitle');
+
+      const filtered = products.filter(p => {
+        const matchesSearch = !searchQuery ||
+          p.name.toLowerCase().includes(searchQuery) ||
+          p.category.toLowerCase().includes(searchQuery) ||
+          (p.badge && p.badge.toLowerCase().includes(searchQuery));
+
+        if (!matchesSearch) return false;
+
+        if (activeCategory === 'Todos') return true;
+        if (activeCategory === 'Ofertas') {
+          return (p.promo && p.promo.type !== 'none') || (p.badge && p.badge.trim() !== '');
+        }
+        return p.category === activeCategory;
+      });
+
+      titleEl.textContent = activeCategory === 'Todos' ? 'Todos los Productos' : activeCategory;
+      subtitleEl.textContent = `${filtered.length} producto${filtered.length === 1 ? '' : 's'} disponible${filtered.length === 1 ? '' : 's'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(prod => {
+        const qtyInCart = cart[prod.id] || 0;
+        const pricing = calculateItemPricing(prod, qtyInCart);
+        const hasPromo = prod.promo && prod.promo.type !== 'none';
+
+        const imageHTML = prod.customImage
+          ? `<img src="${prod.customImage}" alt="${prod.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.outerHTML=\`${getProductArtworkSVG(prod.artType).replace(/"/g, '&quot;')}\`" />`
+          : `<div class="w-full h-full group-hover:scale-105 transition-transform duration-300">${getProductArtworkSVG(prod.artType)}</div>`;
+
+        return `
+          <article class="group bg-white rounded-3xl border-3 border-pio-black shadow-card hover:shadow-cartoon transition-all duration-200 flex flex-col overflow-hidden relative">
+            <!-- Imagen / Ilustración -->
+            <div class="relative h-40 sm:h-44 w-full overflow-hidden border-b-2 border-pio-black bg-pio-cream">
+              ${imageHTML}
+              <!-- Categoría pill -->
+              <span class="absolute top-2.5 left-2.5 bg-white/95 text-pio-black border border-pio-black text-[10px] font-extrabold px-2.5 py-0.5 rounded-full uppercase tracking-wide">
+                ${prod.category}
+              </span>
+              <!-- Etiqueta Oferta / Promo -->
+              ${prod.badge ? `
+                <span class="absolute bottom-2.5 left-2.5 right-2.5 bg-pio-red text-white border-2 border-pio-black text-[11px] font-extrabold px-2.5 py-1 rounded-xl shadow-sm text-center truncate">
+                  <i class="fa-solid fa-bolt text-pio-yellow mr-1"></i>${prod.badge}
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Cuerpo de la Tarjeta -->
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <h3 class="font-bold text-base sm:text-lg text-pio-black leading-snug mb-1.5 group-hover:text-pio-red transition-colors">
+                  ${prod.name}
+                </h3>
+
+                <!-- Precio Principal -->
+                <div class="flex items-baseline gap-1.5 mb-2">
+                  <span class="font-cartoon text-2xl sm:text-3xl font-bold text-pio-black">${formatMoney(prod.price)}</span>
+                  <span class="text-xs font-bold text-gray-500 uppercase">/ ${prod.unit}</span>
+                </div>
+
+                <!-- Detalle de Promoción si existe -->
+                ${hasPromo && prod.promo.label ? `
+                  <div class="bg-amber-50 border border-amber-300 rounded-xl px-2.5 py-1.5 mb-3 text-xs font-bold text-amber-950 flex items-start gap-1.5">
+                    <i class="fa-solid fa-tags text-pio-red mt-0.5 shrink-0"></i>
+                    <span>${prod.promo.label}</span>
+                  </div>
+                ` : '<div class="mb-3"></div>'}
+              </div>
+
+              <!-- Controles de Agregar / Cantidad -->
+              <div class="pt-2 border-t border-gray-100">
+                ${qtyInCart === 0 ? `
+                  <button onclick="updateCartQty('${prod.id}', 1)"
+                    class="w-full btn-cartoon bg-pio-yellow hover:bg-pio-gold text-pio-black font-cartoon font-bold text-sm sm:text-base py-2.5 px-4 rounded-2xl flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-cart-plus"></i>
+                    <span>Agregar al pedido</span>
+                  </button>
+                ` : `
+                  <div class="space-y-1.5">
+                    <div class="flex items-center justify-between bg-pio-cream border-2 border-pio-black rounded-2xl p-1">
+                      <button onclick="updateCartQty('${prod.id}', ${qtyInCart - 1})"
+                        class="w-9 h-9 rounded-xl bg-white hover:bg-pio-red hover:text-white border border-pio-black font-extrabold flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-minus text-xs"></i>
+                      </button>
+                      <div class="text-center px-2">
+                        <span class="font-extrabold text-sm text-pio-black">${qtyInCart} ${prod.unit}</span>
+                        <span class="block text-[11px] font-bold text-pio-red">${formatMoney(pricing.total)}</span>
+                      </div>
+                      <button onclick="updateCartQty('${prod.id}', ${qtyInCart + 1})"
+                        class="w-9 h-9 rounded-xl bg-pio-yellow hover:bg-pio-gold border border-pio-black font-extrabold flex items-center justify-center transition cursor-pointer">
+                        <i class="fa-solid fa-plus text-xs"></i>
+                      </button>
+                    </div>
+                    ${pricing.savings > 0 ? `
+                      <p class="text-[11px] font-extrabold text-green-700 text-center">
+                        <i class="fa-solid fa-circle-check"></i> ¡Ahorrás ${formatMoney(pricing.savings)}!
+                      </p>
+                    ` : ''}
+                  </div>
+                `}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * ============================================================================
+     * 8. GESTIÓN DEL CARRITO Y CHECKOUT
+     * ============================================================================
+     */
+    function updateCartQty(productId, newQty) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+
+      const parsedQty = Math.max(0, Math.floor(Number(newQty) || 0));
+      const prevQty = cart[productId] || 0;
+
+      if (parsedQty === 0) {
+        delete cart[productId];
+      } else {
+        cart[productId] = parsedQty;
+        if (prevQty === 0) {
+          showToast(`Agregaste ${prod.name} al pedido`, 'success');
+        }
+      }
+
+      saveCart();
+      renderProducts();
+      renderCart();
+    }
+
+    function clearCart() {
+      cart = {};
+      saveCart();
+      renderProducts();
+      renderCart();
+      showToast('Se vació el carrito de compras', 'info');
+    }
+
+    function toggleCartDrawer(open) {
+      const backdrop = document.getElementById('cart-drawer-backdrop');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => drawer.classList.remove('translate-x-full'), 10);
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => backdrop.classList.add('hidden'), 280);
+      }
+    }
+
+    function setDeliveryMethod(method) {
+      deliveryMethod = method;
+      const btnPickup = document.getElementById('btn-delivery-pickup');
+      const btnDelivery = document.getElementById('btn-delivery-delivery');
+      const deliveryFields = document.getElementById('delivery-fields');
+
+      if (method === 'pickup') {
+        btnPickup.className = 'p-3 rounded-xl border-2 border-pio-black text-left transition flex flex-col justify-between bg-pio-yellow/30';
+        btnDelivery.className = 'p-3 rounded-xl border-2 border-gray-300 text-left transition flex flex-col justify-between bg-white hover:border-pio-black';
+        deliveryFields.classList.add('hidden');
+      } else {
+        btnDelivery.className = 'p-3 rounded-xl border-2 border-pio-black text-left transition flex flex-col justify-between bg-pio-yellow/30';
+        btnPickup.className = 'p-3 rounded-xl border-2 border-gray-300 text-left transition flex flex-col justify-between bg-white hover:border-pio-black';
+        deliveryFields.classList.remove('hidden');
+      }
+
+      updateCartTotals();
+    }
+
+    function setPaymentMethod(method) {
+      paymentMethod = method;
+      const btnCash = document.getElementById('btn-pay-cash');
+      const btnTransfer = document.getElementById('btn-pay-transfer');
+      const cashDetails = document.getElementById('cash-payment-details');
+      const transferDetails = document.getElementById('transfer-payment-details');
+
+      if (method === 'cash') {
+        btnCash.className = 'p-3 rounded-xl border-2 border-pio-black bg-pio-yellow/30 text-left transition';
+        btnTransfer.className = 'p-3 rounded-xl border-2 border-gray-300 bg-white hover:border-pio-black text-left transition';
+        cashDetails.classList.remove('hidden');
+        transferDetails.classList.add('hidden');
+      } else {
+        btnTransfer.className = 'p-3 rounded-xl border-2 border-pio-black bg-pio-yellow/30 text-left transition';
+        btnCash.className = 'p-3 rounded-xl border-2 border-gray-300 bg-white hover:border-pio-black text-left transition';
+        transferDetails.classList.remove('hidden');
+        cashDetails.classList.add('hidden');
+      }
+    }
+
+    function copyAlias() {
+      const alias = settings.alias;
+      const tempInput = document.createElement('input');
+      tempInput.value = alias;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(`Alias "${alias}" copiado al portapapeles`, 'success');
+    }
+
+    function getCartSummaryData() {
+      let itemsList = [];
+      let totalItemsCount = 0;
+      let subtotal = 0;
+      let totalSavings = 0;
+
+      Object.keys(cart).forEach(prodId => {
+        const prod = products.find(p => p.id === prodId);
+        const qty = cart[prodId];
+        if (!prod || qty <= 0) return;
+
+        const pricing = calculateItemPricing(prod, qty);
+        itemsList.push({
+          product: prod,
+          qty,
+          ...pricing
+        });
+        totalItemsCount += 1;
+        subtotal += pricing.total;
+        totalSavings += pricing.savings;
+      });
+
+      const isFreeShipping = subtotal > settings.freeShippingThreshold;
+      const shippingCost = (deliveryMethod === 'delivery' && subtotal > 0)
+        ? (isFreeShipping ? 0 : Number(settings.shippingCost))
+        : 0;
+
+      const finalTotal = subtotal + shippingCost;
+
+      return {
+        itemsList,
+        totalItemsCount,
+        subtotal,
+        totalSavings,
+        isFreeShipping,
+        shippingCost,
+        finalTotal
+      };
+    }
+
+    function renderCart() {
+      const summary = getCartSummaryData();
+      const container = document.getElementById('cart-items-container');
+      const checkoutSection = document.getElementById('checkout-form-section');
+      const cartFooter = document.getElementById('cart-footer');
+
+      // Actualizar badges en header y barra móvil
+      document.getElementById('header-cart-badge').textContent = summary.totalItemsCount;
+      document.getElementById('header-cart-total').textContent = formatMoney(summary.finalTotal);
+      document.getElementById('mobile-bar-count').textContent = summary.totalItemsCount;
+      document.getElementById('mobile-bar-total').textContent = formatMoney(summary.finalTotal);
+
+      const mobileBar = document.getElementById('mobile-floating-bar');
+      if (summary.totalItemsCount > 0) {
+        mobileBar.classList.remove('translate-y-28');
+      } else {
+        mobileBar.classList.add('translate-y-28');
+      }
+
+      if (summary.itemsList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-12 bg-white rounded-3xl border-2 border-dashed border-gray-300">
+            <div class="text-5xl mb-3">🛒🐔</div>
+            <h3 class="font-cartoon text-xl font-bold text-pio-black mb-1">Tu carrito está vacío</h3>
+            <p class="text-xs sm:text-sm text-gray-500 max-w-xs mx-auto mb-4">
+              Agregá los productos que quieras del catálogo. ¡Las promos se calculan solas!
+            </p>
+            <button onclick="toggleCartDrawer(false)" class="btn-cartoon bg-pio-yellow text-pio-black font-bold text-xs sm:text-sm px-5 py-2.5 rounded-2xl">
+              Explorar Productos
+            </button>
+          </div>
+        `;
+        checkoutSection.classList.add('hidden');
+        cartFooter.classList.add('hidden');
+        updateCartTotals();
+        return;
+      }
+
+      checkoutSection.classList.remove('hidden');
+      cartFooter.classList.remove('hidden');
+
+      container.innerHTML = summary.itemsList.map(item => {
+        const { product, qty, total, savings, appliedNote } = item;
+        return `
+          <div class="bg-white rounded-2xl border-2 border-pio-black p-3 shadow-xs flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h4 class="font-bold text-sm text-pio-black truncate">${product.name}</h4>
+              </div>
+              <p class="text-xs text-gray-500 font-medium">
+                Base: ${formatMoney(product.price)} / ${product.unit}
+              </p>
+              ${appliedNote ? `
+                <span class="inline-block mt-1 text-[11px] font-extrabold text-green-700 bg-green-50 border border-green-200 px-2 py-0.5 rounded-lg">
+                  <i class="fa-solid fa-tag mr-1"></i>${appliedNote}
+                </span>
+              ` : ''}
+            </div>
+
+            <!-- Controles cantidad -->
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="updateCartQty('${product.id}', ${qty - 1})"
+                class="w-7 h-7 rounded-lg border border-pio-black bg-gray-100 hover:bg-pio-red hover:text-white flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <span class="w-12 text-center text-xs font-extrabold">${qty} ${product.unit}</span>
+              <button onclick="updateCartQty('${product.id}', ${qty + 1})"
+                class="w-7 h-7 rounded-lg border border-pio-black bg-pio-yellow hover:bg-pio-gold flex items-center justify-center text-xs font-bold">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+
+            <!-- Subtotal ítem -->
+            <div class="text-right shrink-0 min-w-[72px]">
+              <span class="font-extrabold text-sm text-pio-black block">${formatMoney(total)}</span>
+              ${savings > 0 ? `<span class="text-[10px] font-bold text-green-600 block">-${formatMoney(savings)}</span>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      updateCartTotals();
+    }
+
+    function updateCartTotals() {
+      const summary = getCartSummaryData();
+      const threshold = Number(settings.freeShippingThreshold) || 10000;
+
+      // Actualizar barra de progreso envío gratis
+      const progressLabel = document.getElementById('shipping-progress-label');
+      const progressPercent = document.getElementById('shipping-progress-percent');
+      const progressBar = document.getElementById('shipping-progress-bar');
+
+      if (summary.subtotal > threshold) {
+        progressLabel.innerHTML = `<i class="fa-solid fa-circle-check text-green-600"></i> <span class="text-green-700 font-extrabold">¡Felicitaciones! Tenés ENVÍO GRATIS</span>`;
+        progressPercent.textContent = '100%';
+        progressPercent.className = 'text-green-700 font-extrabold';
+        progressBar.style.width = '100%';
+      } else {
+        const missing = (threshold + 1) - summary.subtotal;
+        const pct = Math.min(100, Math.round((summary.subtotal / (threshold + 1)) * 100));
+        progressLabel.innerHTML = `<i class="fa-solid fa-truck-fast text-pio-red"></i> <span>Sumá <strong>${formatMoney(missing)}</strong> más para <strong>ENVÍO GRATIS</strong></span>`;
+        progressPercent.textContent = `${pct}%`;
+        progressPercent.className = 'text-pio-red font-extrabold';
+        progressBar.style.width = `${pct}%`;
+      }
+
+      // Badge dinámico en opción Envío a Domicilio
+      const deliveryBadge = document.getElementById('delivery-option-badge');
+      if (summary.subtotal > threshold) {
+        deliveryBadge.textContent = '¡GRATIS!';
+        deliveryBadge.className = 'text-[11px] font-extrabold bg-green-600 text-white px-2 py-0.5 rounded-full';
+      } else {
+        deliveryBadge.textContent = formatMoney(settings.shippingCost);
+        deliveryBadge.className = 'text-[11px] font-extrabold bg-gray-800 text-white px-2 py-0.5 rounded-full';
+      }
+
+      // Resumen numérico
+      document.getElementById('summary-subtotal').textContent = formatMoney(summary.subtotal);
+
+      const savingsRow = document.getElementById('summary-savings-row');
+      if (summary.totalSavings > 0) {
+        savingsRow.classList.remove('hidden');
+        document.getElementById('summary-savings').textContent = `-${formatMoney(summary.totalSavings)}`;
+      } else {
+        savingsRow.classList.add('hidden');
+      }
+
+      const shippingEl = document.getElementById('summary-shipping');
+      if (deliveryMethod === 'pickup') {
+        shippingEl.textContent = 'Retiro en local ($0)';
+        shippingEl.className = 'text-gray-700 font-semibold';
+      } else if (summary.isFreeShipping) {
+        shippingEl.textContent = '¡GRATIS!';
+        shippingEl.className = 'text-green-700 font-extrabold';
+      } else {
+        shippingEl.textContent = formatMoney(summary.shippingCost);
+        shippingEl.className = 'text-pio-black font-bold';
+      }
+
+      document.getElementById('summary-total').textContent = formatMoney(summary.finalTotal);
+
+      // Cálculo automático de vuelto si paga en efectivo
+      const cashInput = Number(document.getElementById('checkout-cash-amount').value || 0);
+      const changePreview = document.getElementById('cash-change-preview');
+      if (paymentMethod === 'cash' && cashInput > 0) {
+        changePreview.classList.remove('hidden');
+        if (cashInput >= summary.finalTotal) {
+          const change = cashInput - summary.finalTotal;
+          changePreview.textContent = `Vuelto a llevar: ${formatMoney(change)}`;
+          changePreview.className = 'text-xs font-bold text-green-700 mt-1.5';
+        } else {
+          changePreview.textContent = `El monto ingresado es menor al total (${formatMoney(summary.finalTotal)})`;
+          changePreview.className = 'text-xs font-bold text-pio-red mt-1.5';
+        }
+      } else {
+        changePreview.classList.add('hidden');
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 9. CONFIRMACIÓN DE PEDIDO Y GENERACIÓN DE TICKET WHATSAPP
+     * ============================================================================
+     */
+    function confirmOrder() {
+      const summary = getCartSummaryData();
+      if (summary.itemsList.length === 0) {
+        showToast('Agregá al menos un producto para continuar', 'error');
+        return;
+      }
+
+      const customerName = document.getElementById('checkout-name').value.trim();
+      const address = document.getElementById('checkout-address').value.trim();
+      const reference = document.getElementById('checkout-reference').value.trim();
+      const notes = document.getElementById('checkout-notes').value.trim();
+      const cashAmount = Number(document.getElementById('checkout-cash-amount').value || 0);
+
+      if (!customerName) {
+        showToast('Por favor ingresá tu nombre para el pedido', 'error');
+        document.getElementById('checkout-name').focus();
+        return;
+      }
+
+      if (deliveryMethod === 'delivery' && !address) {
+        showToast('Ingresá la dirección exacta para el envío a domicilio', 'error');
+        document.getElementById('checkout-address').focus();
+        return;
+      }
+
+      if (paymentMethod === 'cash' && cashAmount > 0 && cashAmount < summary.finalTotal) {
+        showToast('El monto con el que abonás es menor al total a pagar', 'error');
+        document.getElementById('checkout-cash-amount').focus();
+        return;
+      }
+
+      // Construcción del ticket detallado
+      let lines = [];
+      lines.push(`🐔 *NUEVO PEDIDO - POLLERÍA PÍO PÍO* 🐔`);
+      lines.push(`----------------------------------------`);
+      lines.push(`👤 *Cliente:* ${customerName}`);
+      lines.push(`📦 *Entrega:* ${deliveryMethod === 'delivery' ? 'Envío a Domicilio' : 'Retiro en Local'}`);
+
+      if (deliveryMethod === 'delivery') {
+        lines.push(`📍 *Dirección:* ${address}`);
+        if (reference) lines.push(`🏠 *Referencia:* ${reference}`);
+      }
+
+      lines.push(`----------------------------------------`);
+      lines.push(`🛒 *DETALLE DEL PEDIDO:*`);
+      summary.itemsList.forEach(item => {
+        const promoTag = item.appliedNote ? ` _(${item.appliedNote})_` : '';
+        lines.push(`• ${item.qty} ${item.product.unit} x ${item.product.name} = *${formatMoney(item.total)}*${promoTag}`);
+      });
+
+      lines.push(`----------------------------------------`);
+      lines.push(`Subtotal productos: ${formatMoney(summary.subtotal)}`);
+      if (summary.totalSavings > 0) {
+        lines.push(`🎉 Ahorro por promos: -${formatMoney(summary.totalSavings)}`);
+      }
+      if (deliveryMethod === 'delivery') {
+        lines.push(`🚚 Envío: ${summary.isFreeShipping ? '*GRATIS*' : formatMoney(summary.shippingCost)}`);
+      } else {
+        lines.push(`🏪 Envío: $0 (Retiro en local)`);
+      }
+
+      lines.push(`💰 *TOTAL FINAL: ${formatMoney(summary.finalTotal)}*`);
+      lines.push(`----------------------------------------`);
+
+      if (paymentMethod === 'cash') {
+        lines.push(`💵 *Forma de pago:* Efectivo`);
+        if (cashAmount > 0) {
+          lines.push(`   Abona con: ${formatMoney(cashAmount)} (Vuelto: ${formatMoney(cashAmount - summary.finalTotal)})`);
+        } else {
+          lines.push(`   Abona justo`);
+        }
+      } else {
+        lines.push(`🏦 *Forma de pago:* Transferencia Bancaria`);
+        lines.push(`   Alias: *${settings.alias}* (Adjunto comprobante)`);
+      }
+
+      if (notes) {
+        lines.push(`📝 *Aclaraciones:* ${notes}`);
+      }
+
+      const fullText = lines.join('\n');
+      const waClean = settings.whatsapp.replace(/\D/g, '');
+      const waUrl = `https://wa.me/${waClean}?text=${encodeURIComponent(fullText)}`;
+
+      document.getElementById('receipt-preview-text').textContent = fullText;
+      document.getElementById('receipt-whatsapp-url').href = waUrl;
+
+      const modal = document.getElementById('order-receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('order-receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyReceiptText() {
+      const text = document.getElementById('receipt-preview-text').textContent;
+      const tempArea = document.createElement('textarea');
+      tempArea.value = text;
+      document.body.appendChild(tempArea);
+      tempArea.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempArea);
+      showToast('Detalle del pedido copiado', 'success');
+    }
+
+    /**
+     * ============================================================================
+     * 10. PANEL DE ADMINISTRACIÓN (LOGIN: ADMIN / LM181222)
+     * ============================================================================
+     */
+    function openAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const isLogged = sessionStorage.getItem(STORAGE_KEYS.ADMIN_SESSION) === 'true';
+      if (isLogged) {
+        showAdminDashboard();
+      } else {
+        document.getElementById('admin-login-view').classList.remove('hidden');
+        document.getElementById('admin-dashboard-view').classList.add('hidden');
+        document.getElementById('admin-logout-btn').classList.add('hidden');
+        document.getElementById('admin-login-error').classList.add('hidden');
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('admin-user-input').value.trim();
+      const pass = document.getElementById('admin-pass-input').value.trim();
+
+      if (user === 'ADMIN' && pass === 'LM181222') {
+        sessionStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, 'true');
+        document.getElementById('admin-user-input').value = '';
+        document.getElementById('admin-pass-input').value = '';
+        showAdminDashboard();
+        showToast('Bienvenido Administrador', 'success');
+      } else {
+        document.getElementById('admin-login-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+      closeAdminModal();
+      showToast('Sesión de administrador cerrada', 'info');
+    }
+
+    function showAdminDashboard() {
+      document.getElementById('admin-login-view').classList.add('hidden');
+      document.getElementById('admin-dashboard-view').classList.remove('hidden');
+      document.getElementById('admin-logout-btn').classList.remove('hidden');
+
+      // Cargar valores de configuración en formulario
+      document.getElementById('cfg-whatsapp').value = settings.whatsapp;
+      document.getElementById('cfg-phone-display').value = settings.phoneDisplay;
+      document.getElementById('cfg-alias').value = settings.alias;
+      document.getElementById('cfg-shipping-cost').value = settings.shippingCost;
+      document.getElementById('cfg-free-shipping-min').value = settings.freeShippingThreshold;
+
+      renderAdminProductsList();
+    }
+
+    function switchAdminTab(tab) {
+      const tabs = ['products', 'new-product', 'branding'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`admin-tab-${t}`);
+        const panel = document.getElementById(`admin-panel-${t}`);
+        if (t === tab) {
+          btn.className = 'px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm bg-white border-t-2 border-x-2 border-pio-black text-pio-black -mb-[2px]';
+          panel.classList.remove('hidden');
+        } else {
+          btn.className = 'px-4 py-2.5 rounded-t-xl font-bold text-xs sm:text-sm text-gray-600 hover:text-pio-black';
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    /**
+     * Comprime imágenes subidas por el administrador para guardarlas de forma segura en localStorage
+     */
+    function compressImageFile(file, maxWidth, callback) {
+      const reader = new FileReader();
+      reader.onload = function (event) {
+        const img = new Image();
+        img.onload = function () {
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const dataUrl = canvas.toDataURL('image/webp', 0.82);
+          callback(dataUrl);
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 360, (dataUrl) => {
+        settings.customLogo = dataUrl;
+        saveSettingsToStorage();
+        renderBranding();
+        showToast('¡Logo actualizado correctamente!', 'success');
+      });
+    }
+
+    function applyLogoUrl() {
+      const url = document.getElementById('admin-logo-url-input').value.trim();
+      if (!url) return;
+      settings.customLogo = url;
+      saveSettingsToStorage();
+      renderBranding();
+      showToast('Logo actualizado desde enlace', 'success');
+    }
+
+    function resetDefaultLogo() {
+      settings.customLogo = '';
+      saveSettingsToStorage();
+      renderBranding();
+      showToast('Logo original PÍO PÍO restaurado', 'info');
+    }
+
+    function saveBusinessSettings(e) {
+      e.preventDefault();
+      settings.whatsapp = document.getElementById('cfg-whatsapp').value.trim();
+      settings.phoneDisplay = document.getElementById('cfg-phone-display').value.trim();
+      settings.alias = document.getElementById('cfg-alias').value.trim();
+      settings.shippingCost = Number(document.getElementById('cfg-shipping-cost').value) || 0;
+      settings.freeShippingThreshold = Number(document.getElementById('cfg-free-shipping-min').value) || 0;
+
+      saveSettingsToStorage();
+      renderBranding();
+      renderCart();
+      showToast('Configuración del negocio guardada', 'success');
+    }
+
+    function renderAdminProductsList() {
+      const query = (document.getElementById('admin-product-search').value || '').toLowerCase();
+      const listContainer = document.getElementById('admin-products-list');
+
+      const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(query) || p.category.toLowerCase().includes(query)
+      );
+
+      listContainer.innerHTML = filtered.map(prod => {
+        const thumb = prod.customImage
+          ? `<img src="${prod.customImage}" class="w-full h-full object-cover" />`
+          : getProductArtworkSVG(prod.artType);
+
+        return `
+          <div class="bg-white rounded-2xl border-2 border-gray-300 hover:border-pio-black p-3 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-14 h-14 rounded-xl border border-pio-black overflow-hidden shrink-0 bg-pio-cream">
+                ${thumb}
+              </div>
+              <div class="min-w-0">
+                <span class="text-[10px] font-extrabold uppercase bg-gray-100 text-gray-700 px-2 py-0.5 rounded-full">${prod.category}</span>
+                <h4 class="font-bold text-sm sm:text-base text-pio-black truncate">${prod.name}</h4>
+                <p class="text-xs text-gray-600 font-semibold">
+                  Precio base: <strong class="text-pio-red">${formatMoney(prod.price)}</strong> / ${prod.unit}
+                  ${prod.promo && prod.promo.label ? ` • <span class="text-amber-700">${prod.promo.label}</span>` : ''}
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+              <button onclick="openEditProductModal('${prod.id}')"
+                class="px-3.5 py-2 rounded-xl bg-pio-yellow hover:bg-pio-gold border-2 border-pio-black text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+                <i class="fa-solid fa-pen-to-square"></i> Editar
+              </button>
+              <button onclick="deleteProduct('${prod.id}')" title="Eliminar producto"
+                class="p-2 rounded-xl bg-red-50 hover:bg-pio-red hover:text-white text-pio-red border border-red-200 text-xs font-bold transition cursor-pointer">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openEditProductModal(prodId) {
+      const prod = products.find(p => p.id === prodId);
+      if (!prod) return;
+
+      tempEditProductImage = prod.customImage || '';
+      document.getElementById('edit-prod-id').value = prod.id;
+      document.getElementById('edit-prod-name').value = prod.name;
+      document.getElementById('edit-prod-category').value = prod.category;
+      document.getElementById('edit-prod-price').value = prod.price;
+      document.getElementById('edit-prod-unit').value = prod.unit;
+      document.getElementById('edit-prod-badge').value = prod.badge || '';
+      document.getElementById('edit-prod-img-url').value = prod.customImage && prod.customImage.startsWith('http') ? prod.customImage : '';
+
+      const promo = prod.promo || { type: 'none', qty: '', price: '' };
+      document.getElementById('edit-prod-promo-type').value = promo.type || 'none';
+      document.getElementById('edit-prod-promo-qty').value = promo.qty || '';
+      document.getElementById('edit-prod-promo-val').value = promo.price || '';
+
+      const previewBox = document.getElementById('edit-prod-current-img');
+      previewBox.innerHTML = prod.customImage
+        ? `<img src="${prod.customImage}" class="w-full h-full object-cover" />`
+        : getProductArtworkSVG(prod.artType);
+
+      const modal = document.getElementById('edit-product-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditProductModal() {
+      const modal = document.getElementById('edit-product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleEditProductImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 450, (dataUrl) => {
+        tempEditProductImage = dataUrl;
+        document.getElementById('edit-prod-current-img').innerHTML = `<img src="${dataUrl}" class="w-full h-full object-cover" />`;
+        showToast('Foto cargada. Guardá los cambios para aplicar.', 'info');
+      });
+    }
+
+    function saveEditedProduct(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-prod-id').value;
+      const idx = products.findIndex(p => p.id === id);
+      if (idx === -1) return;
+
+      const name = document.getElementById('edit-prod-name').value.trim();
+      const category = document.getElementById('edit-prod-category').value;
+      const price = Number(document.getElementById('edit-prod-price').value);
+      const unit = document.getElementById('edit-prod-unit').value.trim();
+      const badge = document.getElementById('edit-prod-badge').value.trim();
+      const urlInput = document.getElementById('edit-prod-img-url').value.trim();
+
+      const promoType = document.getElementById('edit-prod-promo-type').value;
+      const promoQty = Number(document.getElementById('edit-prod-promo-qty').value);
+      const promoVal = Number(document.getElementById('edit-prod-promo-val').value);
+
+      let promoObj = { type: 'none' };
+      if (promoType === 'pack' && promoQty > 0 && promoVal > 0) {
+        promoObj = { type: 'pack', qty: promoQty, price: promoVal, label: `${promoQty} ${unit} x ${formatMoney(promoVal)}` };
+      } else if (promoType === 'bulk_unit' && promoQty > 0 && promoVal > 0) {
+        promoObj = { type: 'bulk_unit', qty: promoQty, price: promoVal, label: `Llevando ${promoQty} o más: ${formatMoney(promoVal)}/${unit}` };
+      } else if (promoType === 'carcasa_special') {
+        promoObj = { type: 'carcasa_special', qty: promoQty || 3, price: promoVal || 1500, label: `Hasta 3 kg: ${formatMoney(price)}/kg | Más de 3 kg: ${formatMoney(promoVal || 1500)}/kg` };
+      }
+
+      products[idx] = {
+        ...products[idx],
+        name,
+        category,
+        price,
+        unit,
+        badge,
+        promo: promoObj,
+        customImage: urlInput || tempEditProductImage
+      };
+
+      saveProducts();
+      renderProducts();
+      renderCart();
+      renderAdminProductsList();
+      closeEditProductModal();
+      showToast('Producto actualizado con éxito', 'success');
+    }
+
+    function handleNewProductImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImageFile(file, 450, (dataUrl) => {
+        tempNewProductImage = dataUrl;
+        document.getElementById('new-prod-img-preview').src = dataUrl;
+        document.getElementById('new-prod-img-preview-box').classList.remove('hidden');
+      });
+    }
+
+    function handleAddNewProduct(e) {
+      e.preventDefault();
+      const name = document.getElementById('new-prod-name').value.trim();
+      const category = document.getElementById('new-prod-category').value;
+      const price = Number(document.getElementById('new-prod-price').value);
+      const unit = document.getElementById('new-prod-unit').value;
+      const badge = document.getElementById('new-prod-badge').value.trim();
+      const urlInput = document.getElementById('new-prod-image-url').value.trim();
+
+      const promoType = document.getElementById('new-prod-promo-type').value;
+      const promoQty = Number(document.getElementById('new-prod-promo-qty').value);
+      const promoVal = Number(document.getElementById('new-prod-promo-val').value);
+
+      let promoObj = { type: 'none' };
+      if (promoType === 'pack' && promoQty > 0 && promoVal > 0) {
+        promoObj = { type: 'pack', qty: promoQty, price: promoVal, label: `${promoQty} ${unit} x ${formatMoney(promoVal)}` };
+      } else if (promoType === 'bulk_unit' && promoQty > 0 && promoVal > 0) {
+        promoObj = { type: 'bulk_unit', qty: promoQty, price: promoVal, label: `Llevando ${promoQty} o más: ${formatMoney(promoVal)}/${unit}` };
+      }
+
+      const artMap = {
+        'Pollo Fresco': 'pollo_entero',
+        'Rebozados y Soja': 'rebozado',
+        'Huevos y Pan Rallado': 'huevos',
+        'Cajones / Mayorista': 'cajon'
+      };
+
+      const newProduct = {
+        id: 'prod-' + Date.now(),
+        name,
+        category,
+        price,
+        unit,
+        artType: artMap[category] || 'pollo_entero',
+        customImage: urlInput || tempNewProductImage,
+        badge,
+        promo: promoObj
+      };
+
+      products.unshift(newProduct);
+      saveProducts();
+      renderProducts();
+      renderAdminProductsList();
+
+      // Reset formulario
+      e.target.reset();
+      tempNewProductImage = '';
+      document.getElementById('new-prod-img-preview-box').classList.add('hidden');
+      switchAdminTab('products');
+      showToast(`¡"${name}" agregado al catálogo!`, 'success');
+    }
+
+    function deleteProduct(prodId) {
+      const idx = products.findIndex(p => p.id === prodId);
+      if (idx === -1) return;
+      const removedName = products[idx].name;
+      products.splice(idx, 1);
+      delete cart[prodId];
+
+      saveProducts();
+      saveCart();
+      renderProducts();
+      renderCart();
+      renderAdminProductsList();
+      showToast(`Se eliminó "${removedName}"`, 'info');
+    }
+
+    function resetFactoryCatalog() {
+      products = JSON.parse(JSON.stringify(FACTORY_PRODUCTS));
+      saveProducts();
+      renderProducts();
+      renderCart();
+      renderAdminProductsList();
+      showToast('Catálogo restaurado con todos los precios originales', 'success');
+    }
+
+    /**
+     * ============================================================================
+     * 11. SISTEMA DE NOTIFICACIONES TOAST (Reemplaza cualquier alert())
+     * ============================================================================
+     */
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const colors = {
+        success: 'bg-green-600 text-white border-pio-black',
+        error: 'bg-pio-red text-white border-pio-black',
+        info: 'bg-pio-black text-pio-yellow border-pio-yellow'
+      };
+
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-triangle-exclamation',
+        info: 'fa-circle-info'
+      };
+
+      toast.className = `${colors[type] || colors.info} border-2 rounded-2xl px-4 py-3 shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2.5 pointer-events-auto transition-all duration-300 transform translate-y-0 opacity-100`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
