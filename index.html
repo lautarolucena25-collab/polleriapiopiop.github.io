@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pollería PÍO PÍO | Venta Minorista y Mayorista</title>
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (Cartoon Headings) & Plus Jakarta Sans (Clean Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
@@ -80,6 +82,19 @@
       paint-order: stroke fill;
     }
 
+    ::-webkit-scrollbar {
+      width: 10px;
+      height: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFDF5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFD100;
+      border: 2px solid #111111;
+      border-radius: 999px;
+    }
+
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -99,7 +114,7 @@
         <span>VENTA MINORISTA Y MAYORISTA • CALIDAD GARANTIZADA</span>
       </div>
       <div class="flex items-center gap-4">
-        <a href="https://wa.me/5493813330961" target="_blank" rel="noopener noreferrer" class="text-[#FFD100] hover:underline font-bold flex items-center gap-1.5">
+        <a href="https://wa.me/5493813330961" target="_blank" rel="noopener" class="text-[#FFD100] hover:underline font-bold flex items-center gap-1.5">
           <span>📲 Pedidos Directos: +54 381 333-0961</span>
         </a>
       </div>
@@ -109,38 +124,168 @@
   <!-- HEADER PRINCIPAL -->
   <header class="sticky top-0 z-40 bg-[#FFD100] border-b-4 border-[#111111] shadow-md">
     <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Logo + Nombre -->
       <a href="#" class="flex items-center gap-3 group">
-        <!-- REEMPLAZO CON TU LOGO NUEVO -->
-        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-[3px] border-[#111111] shadow-[3px_3px_0px_#111] overflow-hidden flex-shrink-0 flex items-center justify-center p-0.5">
-          <img src="TU_ENLACE_DE_IMAGEN_AQUÍ" alt="Logo Pío Pío" class="w-full h-full object-contain">
+        <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-white border-3 border-[#111111] shadow-[3px_3px_0px_#111] overflow-hidden flex-shrink-0 flex items-center justify-center p-0.5">
+          <img
+            id="header-logo-img"
+            src="WhatsApp Image 2026-11-27 at 09.36.13.jpeg"
+            alt="Logo Pollería Pío Pío"
+            class="w-full h-full object-contain rounded-full"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg style="display:none;" viewBox="0 0 200 200" class="w-full h-full">
+            <circle cx="100" cy="100" r="94" fill="#111111"/>
+            <circle cx="100" cy="100" r="86" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+            <path d="M72 48 C65 20, 88 14, 96 34 C104 12, 130 16, 122 40 C138 30, 150 48, 132 62 Z" fill="#E51919" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M58 140 C52 95, 68 56, 100 56 C132 56, 148 95, 142 140 Z" fill="#FFD100" stroke="#111111" stroke-width="5"/>
+            <ellipse cx="86" cy="86" rx="9" ry="12" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+            <circle cx="88" cy="88" r="5" fill="#111111"/>
+            <circle cx="90" cy="85" r="2" fill="#FFFFFF"/>
+            <ellipse cx="114" cy="86" rx="9" ry="12" fill="#FFFFFF" stroke="#111111" stroke-width="3.5"/>
+            <circle cx="112" cy="88" r="5" fill="#111111"/>
+            <circle cx="114" cy="85" r="2" fill="#FFFFFF"/>
+            <path d="M84 106 Q100 94 116 106 Q100 116 84 106 Z" fill="#FF9800" stroke="#111111" stroke-width="3.5"/>
+            <path d="M86 108 Q100 132 114 108 Z" fill="#8B0000" stroke="#111111" stroke-width="3.5"/>
+            <path d="M92 117 Q100 112 108 117 Q100 126 92 117 Z" fill="#E51919"/>
+            <path d="M36 135 L36 112 C36 104, 46 104, 46 112 L46 122 L56 122 C62 122, 62 142, 54 142 L38 142 Z" fill="#FFD100" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M164 135 L164 112 C164 104, 154 104, 154 112 L154 122 L144 122 C138 122, 138 142, 146 142 L162 142 Z" fill="#FFD100" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+            <rect x="20" y="136" width="160" height="42" rx="12" fill="#E51919" stroke="#111111" stroke-width="5"/>
+            <text x="100" y="165" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="27" letter-spacing="1">PÍO PÍO</text>
+          </svg>
         </div>
         <div>
-          <span class="font-cartoon text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] leading-none">
-            POLLERÍA <span class="text-[#E51919] text-stroke-black">PÍO PÍO</span>
-          </span>
+          <div class="flex items-center gap-2">
+            <span class="font-cartoon text-2xl sm:text-3xl font-bold tracking-tight text-[#111111] leading-none">
+              POLLERÍA <span class="text-[#E51919] text-stroke-black">PÍO PÍO</span>
+            </span>
+          </div>
           <p class="text-xs sm:text-sm font-extrabold text-[#111111]/85 mt-0.5">
             Frescura, Promos y Cajones Mayoristas
           </p>
         </div>
       </a>
 
+      <!-- Acciones Header -->
       <div class="flex items-center gap-2.5 sm:gap-3">
-        <a href="https://wa.me/5493813330961?text=Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quisiera%20hacer%20una%20consulta." target="_blank" rel="noopener noreferrer" class="hidden lg:flex items-center gap-2 bg-white hover:bg-gray-50 text-[#111111] font-extrabold text-sm px-4 py-2.5 rounded-2xl comic-btn">
+        <a
+          href="https://wa.me/5493813330961?text=Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quisiera%20hacer%20una%20consulta."
+          target="_blank"
+          rel="noopener"
+          class="hidden lg:flex items-center gap-2 bg-white hover:bg-gray-50 text-[#111111] font-extrabold text-sm px-4 py-2.5 rounded-2xl comic-btn"
+        >
           <span class="text-green-600 text-lg">●</span>
           <span>+54 381 333-0961</span>
         </a>
 
-        <button type="button" onclick="toggleCart()" class="relative flex items-center gap-2 bg-[#E51919] hover:bg-[#c91414] text-white font-cartoon font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl comic-btn cursor-pointer">
-          <span>🛒</span>
+        <button
+          type="button"
+          onclick="toggleCart(true)"
+          class="relative flex items-center gap-2 bg-[#E51919] hover:bg-[#c91414] text-white font-cartoon font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl comic-btn cursor-pointer"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
           <span class="hidden sm:inline">Mi Pedido</span>
-          <span id="cart-badge-count" class="bg-[#FFD100] text-[#111111] font-extrabold text-xs px-2 py-0.5 rounded-full border-2 border-[#111111]">0</span>
+          <span id="cart-badge-count" class="bg-[#FFD100] text-[#111111] font-extrabold text-xs px-2 py-0.5 rounded-full border-2 border-[#111111]">
+            0
+          </span>
         </button>
+      </div>
+    </div>
+
+    <!-- BARRA DE HERRAMIENTAS PRIVADA DEL ADMINISTRADOR -->
+    <div id="edit-toolbar" class="hidden bg-[#111111] text-white border-t-4 border-[#E51919] px-4 py-3">
+      <div class="max-w-7xl mx-auto space-y-2.5">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2">
+            <span class="bg-[#FFD100] text-[#111111] font-extrabold text-xs px-2.5 py-1 rounded-lg uppercase">🔓 Panel Dueño Activo</span>
+            <span id="unsaved-changes-pill" class="hidden bg-[#E51919] text-white font-extrabold text-xs px-2.5 py-1 rounded-lg animate-pulse">
+              ● Cambios sin exportar a archivo
+            </span>
+            <span class="text-xs sm:text-sm font-semibold text-gray-200">
+              Editá fotos, precios, promos o agregá productos. Guardá un archivo HTML permanente abajo.
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onclick="triggerImageUpload('__LOGO__')"
+              class="bg-[#FFD100] hover:bg-[#f2c600] text-[#111111] font-bold text-xs px-3 py-2 rounded-xl border-2 border-white cursor-pointer"
+            >
+              🐔 Cambiar Logo
+            </button>
+            <button
+              type="button"
+              id="restore-logo-btn"
+              onclick="removeCustomImage('__LOGO__')"
+              class="hidden bg-gray-700 hover:bg-gray-600 text-white font-bold text-xs px-3 py-2 rounded-xl border border-gray-500 cursor-pointer"
+            >
+              ↩️ Logo Original
+            </button>
+            <button
+              type="button"
+              onclick="openAddProductModal()"
+              class="bg-white hover:bg-gray-100 text-[#111111] font-extrabold text-xs px-3 py-2 rounded-xl cursor-pointer"
+            >
+              ➕ Nuevo Producto
+            </button>
+            <button
+              type="button"
+              onclick="openChangePinModal()"
+              class="bg-gray-800 hover:bg-gray-700 text-[#FFD100] font-bold text-xs px-3 py-2 rounded-xl border border-gray-600 cursor-pointer"
+            >
+              🔑 Clave
+            </button>
+            <button
+              type="button"
+              onclick="resetAllCatalogAndPhotos()"
+              class="bg-gray-800 hover:bg-gray-700 text-red-300 font-bold text-xs px-3 py-2 rounded-xl border border-red-400/50 cursor-pointer"
+            >
+              ↩️ Restaurar Fábrica
+            </button>
+            <button
+              type="button"
+              onclick="logoutAdmin()"
+              class="bg-gray-600 hover:bg-gray-500 text-white font-extrabold text-xs px-3 py-2 rounded-xl cursor-pointer"
+            >
+              🔒 Salir
+            </button>
+          </div>
+        </div>
+
+        <!-- Fila destacada para Guardar Permanentemente (Descargar HTML / Copiar Código con cambios incrustados) -->
+        <div class="bg-[#222222] border-2 border-[#FFD100] rounded-2xl p-2.5 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <div class="text-xs text-gray-200 font-semibold text-center sm:text-left">
+            <strong class="text-[#FFD100]">💾 Guardado Definitivo (Google Sites / Web):</strong> Descargá o copiá el HTML con todas tus fotos y precios ya grabados adentro para que nunca se borren al actualizar.
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-2 flex-shrink-0">
+            <button
+              type="button"
+              onclick="downloadUpdatedHTML()"
+              class="bg-[#25D366] hover:bg-[#1fb858] text-[#111111] font-cartoon font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-[#111111] shadow-[2px_2px_0px_#FFD100] cursor-pointer"
+            >
+              ⬇️ Descargar HTML Actualizado
+            </button>
+            <button
+              type="button"
+              onclick="copyUpdatedHTML()"
+              class="bg-[#FFD100] hover:bg-[#f2c600] text-[#111111] font-cartoon font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-[#111111] cursor-pointer"
+            >
+              📋 Copiar Código Actualizado
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   </header>
 
+  <!-- Inputs ocultos para carga de archivos -->
+  <input type="file" id="hidden-photo-input" accept="image/*" class="hidden" onchange="handleImageFileSelected(event)" />
+
   <!-- HERO BANNER COMERCIAL -->
-  <section class="max-w-7xl mx-auto px-4 pt-6 pb-4 w-full">
+  <section class="max-w-7xl mx-auto px-4 pt-6 pb-4">
     <div class="bg-white rounded-3xl p-6 sm:p-8 md:p-10 comic-card relative overflow-hidden">
       <div class="hidden lg:block absolute -right-12 -top-12 w-56 h-56 rounded-full bg-[#FFD100]/40 border-4 border-[#111111]"></div>
       <div class="hidden lg:block absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-[#E51919]/15 border-4 border-[#111111]"></div>
@@ -161,7 +306,7 @@
           </h1>
 
           <p class="text-gray-700 text-base sm:text-lg font-medium max-w-2xl leading-relaxed">
-            Elegí tus cortes frescos por kilo, aprovechá nuestras promos llevando 3 kilos, o pedí por cajón cerrado con descuentos especiales por cantidad. ¡Armá tu lista acá y mandanos tu pedido directo por WhatsApp!
+            Elegí tus cortes frescos por kilo, aprovechá nuestras promos llevando 2 o 3 kilos, o pedí por cajón cerrado con descuentos especiales por cantidad. ¡Armá tu lista acá y mandanos tu pedido directo por WhatsApp!
           </p>
 
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
@@ -191,16 +336,51 @@
             <a href="#catalogo" class="bg-[#FFD100] hover:bg-[#f5c700] text-[#111111] font-cartoon font-bold text-base sm:text-lg px-6 py-3 rounded-2xl comic-btn">
               👇 Ver Lista de Precios
             </a>
-            <a href="https://wa.me/5493813330961?text=Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener noreferrer" class="bg-[#25D366] hover:bg-[#20bd5a] text-[#111111] font-cartoon font-bold text-base sm:text-lg px-6 py-3 rounded-2xl comic-btn flex items-center gap-2">
+            <a href="https://wa.me/5493813330961?text=Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quiero%20hacer%20un%20pedido." target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#20bd5a] text-[#111111] font-cartoon font-bold text-base sm:text-lg px-6 py-3 rounded-2xl comic-btn flex items-center gap-2">
               <span>📲 WhatsApp: 381 333-0961</span>
             </a>
           </div>
         </div>
 
+        <!-- Logo protagonista -->
         <div class="lg:col-span-4 flex flex-col items-center justify-center">
-          <!-- REEMPLAZO CON TU LOGO NUEVO EN TAMAÑO GRANDE -->
-          <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-white border-4 border-[#111111] shadow-[8px_8px_0px_#111111] p-2 flex items-center justify-center relative">
-            <img src="TU_ENLACE_DE_IMAGEN_AQUÍ" alt="Gran Logo Pío Pío" class="w-full h-full object-contain">
+          <div class="w-56 h-56 sm:w-64 sm:h-64 rounded-full bg-white border-4 border-[#111111] shadow-[8px_8px_0px_#111111] p-2 flex items-center justify-center relative group">
+            <img
+              id="hero-logo-img"
+              src="WhatsApp Image 2026-11-27 at 09.36.13.jpeg"
+              alt="Mascota Oficial Pollería Pío Pío"
+              class="w-full h-full object-contain rounded-full"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg id="hero-logo-fallback" style="display:none;" viewBox="0 0 240 240" class="w-full h-full">
+              <circle cx="120" cy="120" r="112" fill="#111111"/>
+              <circle cx="120" cy="120" r="103" fill="none" stroke="#FFFFFF" stroke-width="5"/>
+              <path d="M86 58 C78 24, 105 16, 115 40 C125 14, 156 20, 146 48 C166 36, 180 58, 158 74 Z" fill="#E51919" stroke="#111111" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M68 168 C62 114, 82 68, 120 68 C158 68, 178 114, 172 168 Z" fill="#FFD100" stroke="#111111" stroke-width="6"/>
+              <ellipse cx="102" cy="104" rx="11" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+              <circle cx="105" cy="106" r="6" fill="#111111"/>
+              <circle cx="107" cy="102" r="2.5" fill="#FFFFFF"/>
+              <ellipse cx="138" cy="104" rx="11" ry="15" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+              <circle cx="135" cy="106" r="6" fill="#111111"/>
+              <circle cx="137" cy="102" r="2.5" fill="#FFFFFF"/>
+              <path d="M100 128 Q120 112 140 128 Q120 140 100 128 Z" fill="#FF9800" stroke="#111111" stroke-width="4"/>
+              <path d="M102 130 Q120 160 138 130 Z" fill="#8B0000" stroke="#111111" stroke-width="4"/>
+              <path d="M110 142 Q120 135 130 142 Q120 153 110 142 Z" fill="#E51919"/>
+              <path d="M40 162 L40 134 C40 124, 53 124, 53 134 L53 146 L66 146 C74 146, 74 170, 64 170 L44 170 Z" fill="#FFD100" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M200 162 L200 134 C200 124, 187 124, 187 134 L187 146 L174 146 C166 146, 166 170, 176 170 L196 170 Z" fill="#FFD100" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+              <rect x="22" y="164" width="196" height="50" rx="14" fill="#E51919" stroke="#111111" stroke-width="6"/>
+              <text x="120" y="199" text-anchor="middle" fill="#FFFFFF" font-family="Fredoka, sans-serif" font-weight="700" font-size="33" letter-spacing="1.5">PÍO PÍO</text>
+            </svg>
+
+            <button
+              type="button"
+              id="hero-edit-logo-btn"
+              onclick="triggerImageUpload('__LOGO__')"
+              class="hidden absolute top-3 bg-[#111111] text-[#FFD100] font-bold text-xs px-3.5 py-1.5 rounded-full border-2 border-[#FFD100] shadow-lg cursor-pointer hover:scale-105 transition"
+            >
+              📷 Cambiar Logo
+            </button>
+
             <div class="absolute -bottom-3 bg-[#FFD100] text-[#111111] font-cartoon font-bold text-xs sm:text-sm px-4 py-1 rounded-full comic-badge">
               👍 ¡Calidad 100% Aprobada!
             </div>
@@ -210,267 +390,1833 @@
     </div>
   </section>
 
-  <!-- BUSCADOR Y FILTROS -->
-  <section id="catalogo" class="max-w-7xl mx-auto px-4 pt-6 pb-2 w-full">
+  <!-- CONTROLES DE CATÁLOGO: BUSCADOR Y FILTROS -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 pt-6 pb-2">
     <div class="bg-[#FFD100] rounded-3xl p-4 sm:p-6 comic-card">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
         <div>
-          <h2 class="text-2xl sm:text-3xl font-bold text-[#111111]">📋 Nuestro Catálogo</h2>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#111111]">
+            📋 Nuestro Catálogo Completo
+          </h2>
           <p class="text-xs sm:text-sm font-bold text-[#111111]/80">
-            Agregá productos por kilo o aprovechá las promos de 3 kg y envialo por WhatsApp.
+            Seleccioná la opción que preferís (por kilo, promo o cajón) y agregala a tu pedido.
           </p>
         </div>
 
         <div class="relative w-full md:w-80">
-          <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Buscar producto..." class="w-full bg-white text-[#111111] placeholder-gray-500 font-semibold text-sm pl-4 pr-4 py-3 rounded-2xl border-[3px] border-[#111111] shadow-[3px_3px_0px_#111] focus:outline-none focus:ring-2 focus:ring-[#E51919]">
+          <input
+            type="text"
+            id="search-input"
+            oninput="filterProducts()"
+            placeholder="Buscar corte, cajón, merluza, huevo..."
+            class="w-full bg-white text-[#111111] placeholder-gray-500 font-semibold text-sm pl-10 pr-9 py-3 rounded-2xl border-3 border-[#111111] shadow-[3px_3px_0px_#111] focus:outline-none focus:ring-2 focus:ring-[#E51919]"
+          />
+          <svg class="w-5 h-5 text-[#111111] absolute left-3.5 top-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z"/>
+          </svg>
+          <button
+            type="button"
+            id="clear-search"
+            onclick="clearSearch()"
+            class="hidden absolute right-3 top-3 text-gray-500 hover:text-[#111111] font-bold text-sm cursor-pointer"
+          >
+            ✕
+          </button>
         </div>
       </div>
 
+      <!-- Pestañas de Categoría -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="category-tabs">
-        <button type="button" onclick="setCategory('todos')" data-cat="todos" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-[#111111] text-[#FFD100]">⭐ Todos</button>
-        <button type="button" onclick="setCategory('pollo-fresco')" data-cat="pollo-fresco" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-white text-[#111111]">🍗 Pollo Fresco y Promos</button>
-        <button type="button" onclick="setCategory('rebozados')" data-cat="rebozados" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-white text-[#111111]">🍤 Rebozados y Congelados</button>
-        <button type="button" onclick="setCategory('huevos-pan')" data-cat="huevos-pan" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-white text-[#111111]">🥚 Huevos y Pan Rallado</button>
-        <button type="button" onclick="setCategory('mayorista')" data-cat="mayorista" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition bg-white text-[#111111]">📦 Cajones Mayoristas</button>
+        <button type="button" onclick="setCategory('todos')" data-cat="todos" id="tab-count-all" class="cat-tab active whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm bg-[#111111] text-[#FFD100] border-2 border-[#111111] cursor-pointer transition">
+          ⭐ Todos
+        </button>
+        <button type="button" onclick="setCategory('pollo-fresco')" data-cat="pollo-fresco" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm bg-white text-[#111111] border-2 border-[#111111] hover:bg-gray-100 cursor-pointer transition">
+          🍗 Pollo Fresco y Promos
+        </button>
+        <button type="button" onclick="setCategory('rebozados')" data-cat="rebozados" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm bg-white text-[#111111] border-2 border-[#111111] hover:bg-gray-100 cursor-pointer transition">
+          🍤 Rebozados y Congelados
+        </button>
+        <button type="button" onclick="setCategory('huevos-pan')" data-cat="huevos-pan" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm bg-white text-[#111111] border-2 border-[#111111] hover:bg-gray-100 cursor-pointer transition">
+          🥚 Huevos y Pan Rallado
+        </button>
+        <button type="button" onclick="setCategory('mayorista')" data-cat="mayorista" class="cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm bg-white text-[#111111] border-2 border-[#111111] hover:bg-gray-100 cursor-pointer transition">
+          📦 Cajones Mayoristas
+        </button>
       </div>
     </div>
   </section>
 
   <!-- GRILLA DE PRODUCTOS -->
   <main class="max-w-7xl mx-auto px-4 py-6 flex-grow w-full">
-    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <div id="products-container" class="space-y-10"></div>
+
+    <div id="empty-state" class="hidden bg-white rounded-3xl p-10 text-center comic-card my-6">
+      <div class="text-5xl mb-3">🐔❓</div>
+      <h3 class="text-2xl font-bold text-[#111111] mb-1">No encontramos ese producto</h3>
+      <p class="text-gray-600 font-medium mb-4">Probá buscando con otra palabra (ej: "pata", "merluza", "huevo", "cajon").</p>
+      <button type="button" onclick="clearSearch()" class="bg-[#FFD100] text-[#111111] font-cartoon font-bold px-5 py-2.5 rounded-2xl comic-btn cursor-pointer">
+        Mostrar todo el catálogo
+      </button>
+    </div>
   </main>
 
-  <!-- MODAL DE PEDIDO -->
-  <div id="cart-modal" class="fixed inset-0 z-50 bg-black/60 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 comic-card space-y-4">
-      <div class="flex items-center justify-between border-b-2 border-[#111111] pb-3">
-        <h3 class="text-2xl font-bold text-[#111111]">🛒 Tu Pedido</h3>
-        <button type="button" onclick="toggleCart()" class="font-bold text-lg px-2 py-1 cursor-pointer">✕</button>
+  <!-- SECCIÓN MAYORISTA / CONTACTO DIRECTO -->
+  <section class="max-w-7xl mx-auto px-4 py-6">
+    <div class="bg-[#E51919] text-white rounded-3xl p-6 sm:p-8 comic-card flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="space-y-2 text-center md:text-left">
+        <span class="inline-block bg-[#FFD100] text-[#111111] font-extrabold text-xs px-3 py-1 rounded-full border-2 border-[#111111] uppercase">
+          Abastecemos Comercios, Rotiserías y Familias
+        </span>
+        <h3 class="text-2xl sm:text-3xl font-bold">
+          ¿Necesitás precios por cantidad o tenés alguna consulta?
+        </h3>
+        <p class="text-white/95 font-medium text-sm sm:text-base max-w-2xl">
+          Escribinos directamente por WhatsApp al <strong>+54 381 333-0961</strong>. Te asesoramos con el stock disponible del día y preparamos tu pedido sin demoras.
+        </p>
       </div>
-      <div id="cart-items" class="space-y-2 max-h-60 overflow-y-auto text-sm"></div>
-      <div class="flex items-center justify-between font-extrabold text-lg border-t-2 border-[#111111] pt-3">
-        <span>Total estimado:</span>
-        <span id="cart-total">$0</span>
+      <a
+        href="https://wa.me/5493813330961?text=Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quisiera%20consultar%20por%20venta%20mayorista%20/%20minorista."
+        target="_blank"
+        rel="noopener"
+        class="flex-shrink-0 bg-[#FFD100] hover:bg-[#f7ca00] text-[#111111] font-cartoon font-bold text-lg px-7 py-4 rounded-2xl comic-btn flex items-center gap-2.5"
+      >
+        <span>📲 Contactar Ahora</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#111111] text-white border-t-4 border-[#FFD100] mt-8">
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-[#FFD100] border-2 border-white flex items-center justify-center font-cartoon font-bold text-[#111111] text-lg">
+          🐔
+        </div>
+        <div>
+          <div class="font-cartoon text-xl font-bold text-[#FFD100]">POLLERÍA PÍO PÍO</div>
+          <div class="text-xs text-gray-300">Pollo Fresco • Rebozados • Huevos • Cajones Cerrados</div>
+          <button type="button" onclick="openAdminAccess()" class="mt-1.5 inline-flex items-center gap-1 text-[11px] text-gray-400 hover:text-[#FFD100] font-bold cursor-pointer transition">
+            <span id="footer-admin-lock-icon">🔒</span>
+            <span id="footer-admin-lock-text">Admin</span>
+          </button>
+        </div>
       </div>
-      <div class="flex gap-2">
-        <button type="button" onclick="clearCart()" class="px-4 py-2.5 rounded-xl border-2 border-[#111111] font-bold text-xs cursor-pointer">Vaciar</button>
-        <a id="whatsapp-order-btn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 text-center bg-[#25D366] text-[#111111] font-cartoon font-bold py-2.5 rounded-xl comic-btn">
-          📲 Enviar por WhatsApp
+
+      <div class="text-center sm:text-right text-sm">
+        <p class="font-bold text-[#FFD100]">Pedidos y Consultas por WhatsApp:</p>
+        <a href="https://wa.me/5493813330961" target="_blank" rel="noopener" class="text-lg font-extrabold hover:underline">
+          +54 381 333-0961
         </a>
+        <p class="text-xs text-gray-400 mt-1">Precios sujetos a disponibilidad de stock.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP + CARRITO RÁPIDO MÓVIL -->
+  <div class="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2.5">
+    <button
+      type="button"
+      id="floating-cart-btn"
+      onclick="toggleCart(true)"
+      class="hidden items-center gap-2 bg-[#FFD100] text-[#111111] font-cartoon font-bold text-sm px-4 py-3 rounded-full comic-btn cursor-pointer"
+    >
+      <span>🛒 Ver Pedido (<span id="floating-cart-count">0</span>)</span>
+      <span id="floating-cart-total" class="bg-[#111111] text-[#FFD100] px-2.5 py-0.5 rounded-full text-xs font-extrabold">$0</span>
+    </button>
+
+    <a
+      href="https://wa.me/5493813330961?text=Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Vengo%20de%20la%20p%C3%A1gina%20web%20y%20quiero%20hacer%20un%20pedido."
+      target="_blank"
+      rel="noopener"
+      aria-label="Contactar por WhatsApp"
+      class="w-14 h-14 bg-[#25D366] hover:bg-[#1fb858] text-[#111111] rounded-full comic-btn flex items-center justify-center shadow-lg"
+    >
+      <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- TOAST DE CONFIRMACIÓN -->
+  <div id="toast" class="fixed top-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-200 transform -translate-y-2">
+    <div class="bg-[#111111] text-[#FFD100] font-cartoon font-bold text-sm px-5 py-3 rounded-2xl border-2 border-[#FFD100] shadow-xl flex items-center gap-2">
+      <span>✅</span>
+      <span id="toast-msg">Producto agregado al pedido</span>
+    </div>
+  </div>
+
+  <!-- MODAL DE ACCESO PRIVADO PARA ADMINISTRADOR -->
+  <div id="admin-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeAdminLoginModal()" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
+    <div class="relative bg-[#FFFDF5] w-full max-w-sm rounded-3xl p-6 comic-card z-10">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🔐</span>
+          <h3 class="font-cartoon text-xl font-bold text-[#111111]">Acceso Dueño / Admin</h3>
+        </div>
+        <button type="button" onclick="closeAdminLoginModal()" class="w-8 h-8 rounded-xl bg-white border-2 border-[#111111] font-extrabold text-sm cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs font-semibold text-gray-600 mb-3">
+        Ingresá la clave de administrador para editar fotos, precios, promos o descargar tu archivo actualizado.
+      </p>
+      <form onsubmit="submitAdminLogin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold text-[#111111] mb-1">Clave de Administrador</label>
+          <input
+            type="password"
+            id="admin-pin-input"
+            placeholder="Ingresá tu clave..."
+            class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border-2 border-[#111111] bg-white focus:outline-none focus:ring-2 focus:ring-[#FFD100]"
+          />
+          <p id="admin-login-error" class="hidden text-xs font-extrabold text-[#E51919] mt-1">❌ Clave incorrecta. Intentá nuevamente.</p>
+        </div>
+        <div class="bg-[#FFD100]/30 border border-[#111111]/30 rounded-xl px-3 py-2 text-[11px] font-semibold text-gray-700">
+          💡 Clave por defecto: <code class="font-extrabold text-[#111111] bg-white px-1.5 py-0.5 rounded border border-gray-300">piopio2026</code>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="closeAdminLoginModal()" class="w-1/3 py-2.5 rounded-xl bg-gray-100 border-2 border-[#111111] font-bold text-xs cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="w-2/3 py-2.5 rounded-xl bg-[#FFD100] hover:bg-[#f2c600] text-[#111111] font-cartoon font-bold text-sm comic-btn cursor-pointer">
+            🔓 Ingresar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PARA CAMBIAR CLAVE DE ADMINISTRADOR -->
+  <div id="change-pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeChangePinModal()" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
+    <div class="relative bg-[#FFFDF5] w-full max-w-sm rounded-3xl p-6 comic-card z-10">
+      <div class="flex items-center justify-between mb-3">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🔑</span>
+          <h3 class="font-cartoon text-xl font-bold text-[#111111]">Cambiar Clave Admin</h3>
+        </div>
+        <button type="button" onclick="closeChangePinModal()" class="w-8 h-8 rounded-xl bg-white border-2 border-[#111111] font-extrabold text-sm cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="submitChangePin(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold text-[#111111] mb-1">Nueva Clave (mínimo 4 caracteres)</label>
+          <input
+            type="text"
+            id="new-admin-pin-input"
+            placeholder="Ej: mipolleria2026"
+            class="w-full px-3.5 py-2.5 text-sm font-bold rounded-xl border-2 border-[#111111] bg-white focus:outline-none focus:ring-2 focus:ring-[#FFD100]"
+          />
+          <p id="change-pin-error" class="hidden text-xs font-extrabold text-[#E51919] mt-1">⚠️ Ingresá al menos 4 caracteres.</p>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" onclick="closeChangePinModal()" class="w-1/3 py-2.5 rounded-xl bg-gray-100 border-2 border-[#111111] font-bold text-xs cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="w-2/3 py-2.5 rounded-xl bg-[#FFD100] hover:bg-[#f2c600] text-[#111111] font-cartoon font-bold text-sm comic-btn cursor-pointer">
+            💾 Guardar Clave
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PARA EDITAR O AGREGAR PRODUCTO Y SUS PRECIOS/PROMOS -->
+  <div id="edit-product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeEditProductModal()" class="absolute inset-0 bg-black/70 backdrop-blur-xs"></div>
+    <div class="relative bg-[#FFFDF5] w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl p-6 comic-card z-10 space-y-4">
+      <div class="flex items-center justify-between border-b-2 border-[#111111] pb-3">
+        <h3 id="edit-product-modal-title" class="font-cartoon text-xl sm:text-2xl font-bold text-[#111111]">✏️ Editar Producto</h3>
+        <button type="button" onclick="closeEditProductModal()" class="w-8 h-8 rounded-xl bg-white border-2 border-[#111111] font-extrabold text-sm cursor-pointer">✕</button>
+      </div>
+
+      <form onsubmit="submitEditProductForm(event)" class="space-y-3">
+        <input type="hidden" id="edit-prod-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-[#111111] mb-1">Nombre del producto *</label>
+            <input type="text" id="edit-prod-name" required class="w-full px-3 py-2 text-sm font-bold rounded-xl border-2 border-[#111111] bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#111111] mb-1">Categoría</label>
+            <select id="edit-prod-category" class="w-full px-3 py-2 text-sm font-bold rounded-xl border-2 border-[#111111] bg-white">
+              <option value="pollo-fresco">🍗 Pollo Fresco y Promos</option>
+              <option value="rebozados">🍤 Rebozados y Congelados</option>
+              <option value="huevos-pan">🥚 Huevos y Pan Rallado</option>
+              <option value="mayorista">📦 Cajones Mayoristas</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-[#111111] mb-1">Etiqueta / Badge</label>
+            <input type="text" id="edit-prod-badge" placeholder="Ej: 🔥 PROMO 3 KG" class="w-full px-3 py-2 text-sm font-bold rounded-xl border-2 border-[#111111] bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-[#111111] mb-1">Descripción corta</label>
+            <input type="text" id="edit-prod-subtitle" placeholder="Ej: Corte fresco del día" class="w-full px-3 py-2 text-sm font-semibold rounded-xl border-2 border-[#111111] bg-white" />
+          </div>
+        </div>
+
+        <div class="bg-white p-3.5 rounded-2xl border-2 border-[#111111] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-cartoon font-bold text-sm text-[#111111]">Opciones de Precio / Promo / Cajón</span>
+            <button type="button" onclick="addOptionRowInModal()" class="bg-[#FFD100] text-[#111111] font-extrabold text-xs px-2.5 py-1 rounded-lg border-2 border-[#111111] cursor-pointer">
+              + Opción
+            </button>
+          </div>
+          <div id="edit-prod-options-list" class="space-y-2"></div>
+        </div>
+
+        <p id="edit-prod-error" class="hidden text-xs font-extrabold text-[#E51919]">⚠️ Completá el nombre y al menos una opción con precio válido.</p>
+
+        <div class="flex items-center gap-2 pt-2">
+          <button type="button" onclick="closeEditProductModal()" class="w-1/3 py-2.5 rounded-xl bg-gray-100 border-2 border-[#111111] font-bold text-xs cursor-pointer">
+            Cancelar
+          </button>
+          <button type="submit" class="w-2/3 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1fb858] text-[#111111] font-cartoon font-bold text-sm comic-btn cursor-pointer">
+            💾 Guardar Cambios del Producto
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN DE PEDIDO ENVIADO -->
+  <div id="order-confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeOrderConfirmationModal()" class="absolute inset-0 bg-black/75 backdrop-blur-xs"></div>
+    <div class="relative bg-[#FFFDF5] w-full max-w-md rounded-3xl p-6 sm:p-7 comic-card z-10 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-full bg-[#25D366] border-3 border-[#111111] shadow-[3px_3px_0px_#111] flex items-center justify-center text-3xl">
+        ✅
+      </div>
+      <h3 class="font-cartoon text-2xl sm:text-3xl font-bold text-[#111111]">
+        ¡Pedido Listo en WhatsApp!
+      </h3>
+      <p class="text-sm font-semibold text-gray-700 leading-relaxed">
+        Se abrió el chat de <strong>Pollería PÍO PÍO (+54 381 333-0961)</strong> con todo el detalle de tu compra, entrega y pago.
+      </p>
+
+      <div id="confirm-transfer-alert" class="hidden bg-[#FFD100]/40 border-2 border-[#111111] rounded-2xl p-3.5 text-left space-y-2">
+        <div class="font-cartoon font-bold text-sm text-[#E51919] flex items-center gap-1.5">
+          <span>🏦</span>
+          <span>¡Recordá adjuntar el comprobante!</span>
+        </div>
+        <p class="text-xs font-semibold text-[#111111]">
+          Si todavía no transferiste, hacelo al alias <strong class="bg-white px-1.5 py-0.5 rounded border border-[#111111]">2124piopio</strong> y enviá la captura al WhatsApp <strong>+54 381 333-0961</strong> para confirmar tu pedido.
+        </p>
+        <button
+          type="button"
+          onclick="copyAlias()"
+          class="w-full bg-white hover:bg-gray-50 text-[#111111] font-extrabold text-xs py-2 px-3 rounded-xl border-2 border-[#111111] cursor-pointer"
+        >
+          📋 Copiar Alias: 2124piopio
+        </button>
+      </div>
+
+      <div class="pt-1 flex flex-col sm:flex-row gap-2">
+        <button
+          type="button"
+          onclick="reopenLastWhatsAppOrder()"
+          class="flex-1 bg-[#25D366] hover:bg-[#1fb858] text-[#111111] font-cartoon font-bold text-sm py-3 px-4 rounded-2xl comic-btn cursor-pointer"
+        >
+          📲 Volver a abrir WhatsApp
+        </button>
+        <button
+          type="button"
+          onclick="closeOrderConfirmationModal()"
+          class="bg-white hover:bg-gray-100 text-[#111111] font-bold text-sm py-3 px-4 rounded-2xl border-2 border-[#111111] cursor-pointer"
+        >
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRAWER LATERAL DEL CARRITO DE PEDIDOS Y CHECKOUT -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/60 backdrop-blur-xs"></div>
+
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-[#FFFDF5] border-l-4 border-[#111111] flex flex-col shadow-2xl">
+      <div class="bg-[#FFD100] p-4 sm:p-5 border-b-4 border-[#111111] flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🛒</span>
+          <div>
+            <h3 class="font-cartoon text-xl sm:text-2xl font-bold text-[#111111] leading-none">Tu Pedido PÍO PÍO</h3>
+            <p class="text-xs font-bold text-[#111111]/80 mt-0.5">Completá entrega y pago para enviar</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleCart(false)" class="w-9 h-9 rounded-xl bg-white border-2 border-[#111111] font-extrabold text-lg flex items-center justify-center hover:bg-gray-100 cursor-pointer">
+          ✕
+        </button>
+      </div>
+
+      <div class="flex-grow overflow-y-auto p-4 space-y-4">
+        <div id="cart-items-list" class="space-y-2.5"></div>
+
+        <div id="checkout-form-section" class="hidden space-y-4 pt-2 border-t-3 border-[#111111]">
+          <!-- 1. MODALIDAD DE ENTREGA -->
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-[#111111] shadow-[3px_3px_0px_#111] space-y-3">
+            <div class="font-cartoon font-bold text-base text-[#111111] flex items-center gap-1.5">
+              <span>🚚</span>
+              <span>1. Modalidad de Entrega</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="btn-mode-retiro"
+                onclick="setDeliveryMode('Retiro en el local')"
+                class="p-2.5 rounded-xl border-2 border-[#111111] bg-[#FFD100] font-extrabold text-xs text-left shadow-[2px_2px_0px_#111] cursor-pointer transition"
+              >
+                <div class="text-base mb-0.5">🏪</div>
+                <div>Retiro en el local</div>
+                <div class="text-[11px] text-green-800 font-black mt-0.5">GRATIS ($0)</div>
+              </button>
+
+              <button
+                type="button"
+                id="btn-mode-envio"
+                onclick="setDeliveryMode('Envío a domicilio')"
+                class="p-2.5 rounded-xl border-2 border-gray-300 bg-gray-50 font-bold text-xs text-left cursor-pointer transition"
+              >
+                <div class="text-base mb-0.5">🛵</div>
+                <div>Envío a domicilio</div>
+                <div id="btn-envio-price-label" class="text-[11px] text-[#E51919] font-extrabold mt-0.5">$500 (+$10mil GRATIS)</div>
+              </button>
+            </div>
+
+            <div id="shipping-promo-banner" class="hidden rounded-xl p-2.5 border-2 border-[#111111] bg-[#FFFDF5] space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-extrabold">
+                <span id="shipping-promo-text" class="text-[#111111]">¡Sumá $X más y tenés ENVÍO GRATIS!</span>
+                <span id="shipping-promo-badge" class="bg-[#FFD100] text-[#111111] px-2 py-0.5 rounded-full text-[10px] border border-[#111111]">$500</span>
+              </div>
+              <div class="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden border border-[#111111]">
+                <div id="shipping-progress-bar" class="h-full bg-[#25D366] transition-all duration-300" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5">
+              <div>
+                <label id="customer-name-label" class="block text-xs font-extrabold text-[#111111] mb-1">Nombre de quien retira *</label>
+                <input
+                  type="text"
+                  id="customer-name"
+                  oninput="clearCheckoutError()"
+                  placeholder="Ej: Juan Pérez"
+                  class="w-full px-3 py-2 text-sm font-semibold rounded-xl border-2 border-[#111111] bg-white focus:outline-none focus:ring-2 focus:ring-[#FFD100]"
+                />
+              </div>
+
+              <div id="address-wrapper" class="hidden">
+                <label class="block text-xs font-extrabold text-[#111111] mb-1">Dirección exacta (Calle, número, barrio / referencias) *</label>
+                <input
+                  type="text"
+                  id="customer-address"
+                  oninput="clearCheckoutError()"
+                  placeholder="Ej: Av. Roca 1450, Barrio Sur (portón negro)"
+                  class="w-full px-3 py-2 text-sm font-semibold rounded-xl border-2 border-[#111111] bg-white focus:outline-none focus:ring-2 focus:ring-[#FFD100]"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. MÉTODO DE PAGO -->
+          <div class="bg-white p-3.5 rounded-2xl border-2 border-[#111111] shadow-[3px_3px_0px_#111] space-y-3">
+            <div class="font-cartoon font-bold text-base text-[#111111] flex items-center gap-1.5">
+              <span>💳</span>
+              <span>2. Método de Pago</span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                id="btn-pay-efectivo"
+                onclick="setPaymentMethod('Efectivo')"
+                class="p-2.5 rounded-xl border-2 border-[#111111] bg-[#FFD100] font-extrabold text-xs text-left shadow-[2px_2px_0px_#111] cursor-pointer transition"
+              >
+                <div class="text-base mb-0.5">💵</div>
+                <div>Efectivo</div>
+                <div class="text-[10px] text-gray-700 font-semibold">Al recibir / retirar</div>
+              </button>
+
+              <button
+                type="button"
+                id="btn-pay-transferencia"
+                onclick="setPaymentMethod('Transferencia')"
+                class="p-2.5 rounded-xl border-2 border-gray-300 bg-gray-50 font-bold text-xs text-left cursor-pointer transition"
+              >
+                <div class="text-base mb-0.5">🏦</div>
+                <div>Transferencia</div>
+                <div class="text-[10px] text-[#E51919] font-extrabold">Alias: 2124piopio</div>
+              </button>
+            </div>
+
+            <div id="efectivo-details" class="pt-1">
+              <label class="block text-xs font-extrabold text-[#111111] mb-1">¿Con cuánto abonás? (Opcional, para llevar vuelto)</label>
+              <input
+                type="text"
+                id="cash-change-input"
+                placeholder="Ej: Pago justo / Abono con $20.000"
+                class="w-full px-3 py-2 text-xs font-semibold rounded-xl border-2 border-gray-300 focus:border-[#111111] bg-gray-50 focus:bg-white focus:outline-none"
+              />
+            </div>
+
+            <div id="transferencia-details" class="hidden bg-[#FFFDF5] border-2 border-[#111111] rounded-2xl p-3 space-y-2.5">
+              <div class="flex items-center justify-between gap-2 bg-white px-3 py-2 rounded-xl border-2 border-[#111111]">
+                <div>
+                  <div class="text-[10px] font-extrabold uppercase text-gray-500">Alias para transferir:</div>
+                  <div id="alias-text-value" class="font-cartoon text-lg font-bold text-[#111111] tracking-wide select-all">2124piopio</div>
+                </div>
+                <button
+                  type="button"
+                  id="copy-alias-btn"
+                  onclick="copyAlias()"
+                  class="bg-[#FFD100] hover:bg-[#f2c600] text-[#111111] font-cartoon font-bold text-xs px-3 py-2 rounded-xl comic-btn cursor-pointer flex items-center gap-1"
+                >
+                  <span>📋</span>
+                  <span id="copy-alias-label">Copiar Alias</span>
+                </button>
+              </div>
+              <p class="text-[11px] font-bold text-[#E51919] leading-snug">
+                ⚠️ Recordá enviar el comprobante de transferencia a nuestro WhatsApp (+54 381 333-0961) junto con tu pedido para confirmarlo.
+              </p>
+            </div>
+          </div>
+
+          <div id="checkout-validation-error" class="hidden bg-[#E51919] text-white text-xs font-extrabold px-3.5 py-2.5 rounded-xl border-2 border-[#111111]">
+            ⚠️ Por favor completá los campos obligatorios marcados con *.
+          </div>
+        </div>
+      </div>
+
+      <div id="cart-footer" class="bg-white border-t-4 border-[#111111] p-4 space-y-2.5 flex-shrink-0">
+        <div class="space-y-1 text-xs sm:text-sm">
+          <div class="flex items-center justify-between font-bold text-gray-600">
+            <span>Subtotal productos:</span>
+            <span id="cart-subtotal-amount">$0</span>
+          </div>
+          <div class="flex items-center justify-between font-bold text-gray-600">
+            <span>Costo de envío:</span>
+            <span id="cart-shipping-amount" class="text-green-700 font-extrabold">$0 (Retiro local)</span>
+          </div>
+          <div class="flex items-center justify-between pt-1.5 border-t-2 border-dashed border-gray-300">
+            <span class="font-extrabold text-[#111111] text-sm sm:text-base">TOTAL A PAGAR:</span>
+            <span id="cart-total-amount" class="font-cartoon text-2xl sm:text-3xl font-bold text-[#E51919]">$0</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <button
+            type="button"
+            onclick="clearCart()"
+            class="px-3 py-3 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-xs border-2 border-[#111111] cursor-pointer"
+            title="Vaciar lista"
+          >
+            🗑️ Vaciar
+          </button>
+          <button
+            type="button"
+            onclick="sendOrderWhatsApp()"
+            class="flex-grow bg-[#25D366] hover:bg-[#1fb858] text-[#111111] font-cartoon font-bold text-sm sm:text-base py-3 px-3 rounded-2xl comic-btn flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>✅ Finalizar Pedido y Enviar por WhatsApp</span>
+          </button>
+        </div>
       </div>
     </div>
   </div>
 
   <script>
-    const PRODUCTS = [
+    // =========================================================================
+    // ILUSTRACIONES SVG CARICATURESCAS POR TIPO DE PRODUCTO
+    // =========================================================================
+    const SVGS = {
+      pataMuslo: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M22 65 L35 55" stroke="#FFFDF5" stroke-width="11" stroke-linecap="round"/>
+          <path d="M22 65 L35 55" stroke="#111111" stroke-width="14" stroke-linecap="round" opacity="0.15"/>
+          <circle cx="19" cy="61" r="6" fill="#FFF8E7" stroke="#111111" stroke-width="3"/>
+          <circle cx="24" cy="68" r="6" fill="#FFF8E7" stroke="#111111" stroke-width="3"/>
+          <path d="M32 52 C42 28, 78 16, 96 32 C110 44, 102 68, 82 72 C62 76, 44 68, 32 52 Z" fill="#FFB347" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M56 32 C68 27, 82 29, 90 36" fill="none" stroke="#FFE0B2" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+      trocito: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <rect x="24" y="28" width="38" height="28" rx="12" transform="rotate(-12 24 28)" fill="#FFC266" stroke="#111111" stroke-width="3.5"/>
+          <rect x="56" y="22" width="40" height="30" rx="13" transform="rotate(10 56 22)" fill="#FFA726" stroke="#111111" stroke-width="3.5"/>
+          <rect x="40" y="45" width="42" height="28" rx="12" fill="#FFB74D" stroke="#111111" stroke-width="3.5"/>
+        </svg>`,
+      alita: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M25 58 C22 40, 44 26, 62 34 L88 24 C98 22, 102 34, 92 42 L68 58 C54 68, 28 70, 25 58 Z" fill="#FFB74D" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M38 44 Q52 38 62 44" fill="none" stroke="#FFE0B2" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>`,
+      molida: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M22 58 C22 36, 42 26, 60 26 C78 26, 98 36, 98 58 C98 68, 22 68, 22 58 Z" fill="#FFCCBC" stroke="#111111" stroke-width="3.5"/>
+          <path d="M34 52 Q45 42 56 52 T78 52 T90 50" fill="none" stroke="#E57373" stroke-width="3" stroke-linecap="round"/>
+          <path d="M38 40 Q50 32 62 40 T82 40" fill="none" stroke="#E57373" stroke-width="3" stroke-linecap="round"/>
+        </svg>`,
+      pechuga: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M26 48 C26 26, 56 20, 82 28 C100 34, 102 56, 84 64 C62 72, 26 68, 26 48 Z" fill="#FFD8B1" stroke="#111111" stroke-width="3.5"/>
+          <path d="M40 36 C56 32, 72 34, 84 40" fill="none" stroke="#FFF3E0" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+      filet: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M22 44 C24 26, 58 20, 88 26 C102 29, 104 46, 90 52 C64 60, 20 60, 22 44 Z" fill="#FFE0B2" stroke="#111111" stroke-width="3.5"/>
+          <path d="M30 58 C34 44, 66 40, 94 46 C104 49, 102 64, 88 68 C64 74, 28 70, 30 58 Z" fill="#FFCC80" stroke="#111111" stroke-width="3.5"/>
+        </svg>`,
+      polloEntero: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <ellipse cx="62" cy="48" rx="34" ry="23" fill="#FFA726" stroke="#111111" stroke-width="3.5"/>
+          <path d="M34 56 L20 64" stroke="#FFF8E7" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="18" cy="65" r="5" fill="#FFF8E7" stroke="#111111" stroke-width="2.5"/>
+          <path d="M46 58 C56 44, 80 44, 86 58" fill="#FFB74D" stroke="#111111" stroke-width="3"/>
+          <path d="M48 35 C62 31, 76 32, 86 38" fill="none" stroke="#FFE0B2" stroke-width="4" stroke-linecap="round"/>
+        </svg>`,
+      carcasaMenudo: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M24 52 C24 68, 96 68, 96 52 Z" fill="#E51919" stroke="#111111" stroke-width="3.5"/>
+          <circle cx="48" cy="44" r="11" fill="#FFAB91" stroke="#111111" stroke-width="3"/>
+          <circle cx="70" cy="43" r="12" fill="#FFCC80" stroke="#111111" stroke-width="3"/>
+          <circle cx="58" cy="34" r="10" fill="#FFE0B2" stroke="#111111" stroke-width="3"/>
+        </svg>`,
+      merluza: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M20 46 C38 22, 74 22, 92 44 L106 32 L102 58 L90 48 C72 68, 38 68, 20 46 Z" fill="#F4A226" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="34" cy="43" r="3" fill="#111111"/>
+          <circle cx="54" cy="40" r="2" fill="#B45309"/>
+          <circle cx="68" cy="48" r="2" fill="#B45309"/>
+          <circle cx="48" cy="52" r="2" fill="#B45309"/>
+        </svg>`,
+      merluzaHierbas: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M20 46 C38 22, 74 22, 92 44 L106 32 L102 58 L90 48 C72 68, 38 68, 20 46 Z" fill="#F4A226" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+          <circle cx="34" cy="43" r="3" fill="#111111"/>
+          <circle cx="52" cy="38" r="3" fill="#2E7D32"/>
+          <circle cx="68" cy="44" r="3" fill="#2E7D32"/>
+          <circle cx="58" cy="53" r="3" fill="#2E7D32"/>
+          <circle cx="78" cy="39" r="2.5" fill="#2E7D32"/>
+        </svg>`,
+      bocaditoQueso: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <rect x="24" y="26" width="44" height="24" rx="10" transform="rotate(-10 24 26)" fill="#F59E0B" stroke="#111111" stroke-width="3.5"/>
+          <rect x="48" y="44" width="46" height="24" rx="10" transform="rotate(6 48 44)" fill="#FBBF24" stroke="#111111" stroke-width="3.5"/>
+          <path d="M62 44 Q68 58 74 44" fill="#FFF9C4" stroke="#111111" stroke-width="2.5"/>
+        </svg>`,
+      patitas: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M28 54 C24 38, 42 26, 56 34 C66 40, 62 58, 46 62 C36 64, 30 60, 28 54 Z" fill="#F59E0B" stroke="#111111" stroke-width="3.5"/>
+          <path d="M62 46 C58 30, 76 20, 90 28 C100 34, 96 52, 80 56 C70 58, 64 52, 62 46 Z" fill="#FBBF24" stroke="#111111" stroke-width="3.5"/>
+          <circle cx="42" cy="44" r="2" fill="#B45309"/>
+          <circle cx="78" cy="38" r="2" fill="#B45309"/>
+        </svg>`,
+      medallon: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <ellipse cx="52" cy="48" rx="28" ry="20" fill="#D97706" stroke="#111111" stroke-width="3.5"/>
+          <ellipse cx="70" cy="42" rx="28" ry="20" fill="#F59E0B" stroke="#111111" stroke-width="3.5"/>
+          <circle cx="64" cy="38" r="2.2" fill="#92400E"/>
+          <circle cx="76" cy="46" r="2.2" fill="#92400E"/>
+          <circle cx="68" cy="32" r="2.2" fill="#92400E"/>
+        </svg>`,
+      medallonVerde: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <ellipse cx="52" cy="48" rx="28" ry="20" fill="#D97706" stroke="#111111" stroke-width="3.5"/>
+          <ellipse cx="70" cy="42" rx="28" ry="20" fill="#F59E0B" stroke="#111111" stroke-width="3.5"/>
+          <circle cx="62" cy="38" r="3" fill="#2E7D32"/>
+          <circle cx="75" cy="45" r="3" fill="#2E7D32"/>
+          <circle cx="70" cy="33" r="2.5" fill="#FFF9C4"/>
+        </svg>`,
+      huevos: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M18 52 L102 52 L94 70 L26 70 Z" fill="#D7CCC8" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+          <ellipse cx="36" cy="42" rx="11" ry="15" fill="#FFF8E1" stroke="#111111" stroke-width="3.5"/>
+          <ellipse cx="60" cy="40" rx="11" ry="15" fill="#FFE0B2" stroke="#111111" stroke-width="3.5"/>
+          <ellipse cx="84" cy="42" rx="11" ry="15" fill="#FFF8E1" stroke="#111111" stroke-width="3.5"/>
+        </svg>`,
+      panRallado: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <path d="M36 24 L84 24 L90 70 L30 70 Z" fill="#FDE68A" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+          <path d="M36 24 L44 16 L76 16 L84 24" fill="#F59E0B" stroke="#111111" stroke-width="3"/>
+          <circle cx="52" cy="44" r="2.5" fill="#B45309"/>
+          <circle cx="66" cy="48" r="2.5" fill="#B45309"/>
+          <circle cx="58" cy="56" r="2.5" fill="#B45309"/>
+          <circle cx="48" cy="58" r="2" fill="#B45309"/>
+          <circle cx="70" cy="38" r="2" fill="#B45309"/>
+        </svg>`,
+      cajon: `
+        <svg viewBox="0 0 120 90" class="w-24 h-20 mx-auto">
+          <rect x="22" y="28" width="76" height="44" rx="6" fill="#D97706" stroke="#111111" stroke-width="3.5"/>
+          <path d="M22 28 L34 18 L86 18 L98 28 Z" fill="#FBBF24" stroke="#111111" stroke-width="3.5" stroke-linejoin="round"/>
+          <rect x="44" y="42" width="32" height="16" rx="4" fill="#FFFFFF" stroke="#111111" stroke-width="2.5"/>
+          <text x="60" y="53" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="9" fill="#E51919">PÍO PÍO</text>
+        </svg>`
+    };
+
+    // =========================================================================
+    // CATÁLOGO INICIAL DE FÁBRICA (PUEDE SER SOBRESCRITO AL DESCARGAR/COPIAR HTML)
+    // =========================================================================
+    const DEFAULT_PRODUCTS = [
+      // 1. POLLO FRESCO Y PROMOS
       {
-        id: 1,
+        id: 'pata-muslo',
+        category: 'pollo-fresco',
+        name: 'Pata Muslo',
+        subtitle: 'Corte fresco seleccionado',
+        badge: '🔥 PROMO 3 KG X $9.000',
+        svgKey: 'pataMuslo',
+        options: [
+          { id: 'pm-1kg', label: '1 Kg', price: 4500, unit: 'kg' },
+          { id: 'pm-3kg', label: 'Promo 3 Kg', price: 9000, unit: 'promo 3kg', isPromo: true }
+        ]
+      },
+      {
+        id: 'trocito',
+        category: 'pollo-fresco',
+        name: 'Trozo / Trocito de Pollo',
+        subtitle: 'Ideal para guisos, estofados y horno',
+        badge: '🔥 PROMO 3 KG X $9.000',
+        svgKey: 'trocito',
+        options: [
+          { id: 'tr-1kg', label: '1 Kg', price: 4500, unit: 'kg' },
+          { id: 'tr-3kg', label: 'Promo 3 Kg', price: 9000, unit: 'promo 3kg', isPromo: true }
+        ]
+      },
+      {
+        id: 'alita',
+        category: 'pollo-fresco',
+        name: 'Alita de Pollo',
+        subtitle: 'Frescas, ideales para parrilla o fritas',
+        badge: '🔥 PROMO 3 X $9.000',
+        svgKey: 'alita',
+        options: [
+          { id: 'al-1kg', label: '1 Kg', price: 3500, unit: 'kg' },
+          { id: 'al-3kg', label: 'Promo 3 Kg', price: 9000, unit: 'promo 3kg', isPromo: true }
+        ]
+      },
+      {
+        id: 'molida-pollo',
+        category: 'pollo-fresco',
+        name: 'Molida de Pollo',
+        subtitle: 'Ideal para hamburguesas, rellenos y empanadas',
+        badge: 'FRESCO',
+        svgKey: 'molida',
+        options: [
+          { id: 'mol-1kg', label: '1 Kg', price: 2500, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'pechuga',
+        category: 'pollo-fresco',
+        name: 'Pechuga de Pollo',
+        subtitle: 'Pechuga entera fresca de primera',
+        badge: 'FRESCO',
+        svgKey: 'pechuga',
+        options: [
+          { id: 'pech-1kg', label: '1 Kg', price: 8500, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'carcasa',
+        category: 'pollo-fresco',
         name: 'Carcasa de Pollo',
-        cat: 'pollo-fresco',
-        tag: 'OFERTA DEL DÍA',
-        highlight: true,
-        price: 999,
-        unit: 'x kg',
-        emoji: '🔥'
+        subtitle: 'Ideal para caldos, sopas y mascotas',
+        badge: '🔥 +3 KG A $1.500',
+        svgKey: 'carcasaMenudo',
+        options: [
+          { id: 'car-1kg', label: '1 Kg', price: 1700, unit: 'kg' },
+          { id: 'car-3kg', label: 'Llevando más de 3 Kg (c/kg)', price: 1500, unit: 'kg (+3kg)', isPromo: true }
+        ]
       },
       {
-        id: 2,
-        name: 'Pollo Entero San Andrés',
-        cat: 'pollo-fresco',
-        tag: 'FRESCO',
-        price: 6000,
-        unit: 'x kg',
-        emoji: '🍗'
+        id: 'filet-pollo',
+        category: 'pollo-fresco',
+        name: 'Filet de Pollo',
+        subtitle: 'Corte magro listo para cocinar',
+        badge: 'CALIDAD PREMIUM',
+        svgKey: 'filet',
+        options: [
+          { id: 'fil-1kg', label: '1 Kg', price: 10000, unit: 'kg' }
+        ]
       },
       {
-        id: 3,
-        name: 'Pollo Entero Óptimo',
-        cat: 'pollo-fresco',
-        tag: 'FRESCO',
-        price: 5500,
-        unit: 'x kg',
-        emoji: '🍗'
-      },
-      {
-        id: 4,
-        name: 'Pechugas San Andrés',
-        cat: 'pollo-fresco',
-        tag: 'FRESCO',
-        price: 9900,
-        unit: 'x kg',
-        emoji: '🥩'
-      },
-      {
-        id: 5,
-        name: 'Pata Muslo San Andrés',
-        cat: 'pollo-fresco',
-        tag: 'PROMO 3 KG',
-        price: 5400,
-        unit: 'x kg',
-        promoLabel: '3 kg x $14.500',
-        promoPrice: 14500,
-        emoji: '🍖'
-      },
-      {
-        id: 6,
-        name: 'Trocito San Andrés',
-        cat: 'pollo-fresco',
-        tag: 'PROMO 3 KG',
-        price: 5400,
-        unit: 'x kg',
-        promoLabel: '3 kg x $14.500',
-        promoPrice: 14500,
-        emoji: '🥘'
-      },
-      {
-        id: 7,
-        name: 'Alita de Pollo San Andrés',
-        cat: 'pollo-fresco',
-        tag: 'PROMO 3 KG',
-        price: 4400,
-        unit: 'x kg',
-        promoLabel: '3 kg x $11.999',
-        promoPrice: 11999,
-        emoji: '🍗'
-      },
-      {
-        id: 8,
+        id: 'menudo',
+        category: 'pollo-fresco',
         name: 'Menudo de Pollo',
-        cat: 'pollo-fresco',
-        tag: 'FRESCO',
-        price: 1800,
-        unit: 'x kg',
-        emoji: '🍲'
+        subtitle: 'Fresco del día',
+        badge: '🔥 PROMO 3 KG X $3.999',
+        svgKey: 'carcasaMenudo',
+        options: [
+          { id: 'men-1kg', label: '1 Kg', price: 1500, unit: 'kg' },
+          { id: 'men-3kg', label: 'Promo 3 Kg', price: 3999, unit: 'promo 3kg', isPromo: true }
+        ]
       },
       {
-        id: 9,
-        name: 'Filet de Merluza Rebozado',
-        cat: 'rebozados',
-        tag: 'CONGELADO',
-        price: 6200,
-        unit: 'x kg',
-        emoji: '🍤'
+        id: 'suprema-pollo',
+        category: 'pollo-fresco',
+        name: 'Suprema de Pollo',
+        subtitle: 'Pechuga limpia sin hueso ni piel',
+        badge: '⭐ PROMO 2 KG X $16.000',
+        svgKey: 'pechuga',
+        options: [
+          { id: 'sup-1kg', label: '1 Kg', price: 10000, unit: 'kg' },
+          { id: 'sup-2kg', label: 'Promo 2 Kg', price: 16000, unit: 'promo 2kg', isPromo: true }
+        ]
       },
       {
-        id: 10,
-        name: 'Patitas de Pollo',
-        cat: 'rebozados',
-        tag: 'REBOZADO',
-        price: 4800,
-        unit: 'x kg',
-        emoji: '🐔'
+        id: 'pollo-entero-san-andres',
+        category: 'pollo-fresco',
+        name: 'Pollo Entero San Andrés',
+        subtitle: 'Calidad reconocida San Andrés por kilo',
+        badge: 'SAN ANDRÉS',
+        svgKey: 'polloEntero',
+        options: [
+          { id: 'pesa-1kg', label: '1 Kg', price: 5600, unit: 'kg' }
+        ]
+      },
+
+      // 2. REBOZADOS Y CONGELADOS
+      {
+        id: 'merluza-comun',
+        category: 'rebozados',
+        name: 'Filet de Merluza Rebozado Común',
+        subtitle: 'Crocante por fuera, tierno por dentro',
+        badge: 'PESCADO',
+        svgKey: 'merluza',
+        options: [
+          { id: 'mer-com-1kg', label: '1 Kg', price: 14500, unit: 'kg' }
+        ]
       },
       {
-        id: 11,
-        name: 'Maple de Huevos (30 u.)',
-        cat: 'huevos-pan',
-        tag: 'FRESCO',
-        price: 5900,
-        unit: 'c/u',
-        emoji: '🥚'
+        id: 'merluza-hierbas',
+        category: 'rebozados',
+        name: 'Filet de Merluza Finas Hierbas',
+        subtitle: 'Rebozado saborizado con hierbas aromáticas',
+        badge: 'ESPECIAL',
+        svgKey: 'merluzaHierbas',
+        options: [
+          { id: 'mer-hie-1kg', label: '1 Kg', price: 14500, unit: 'kg' }
+        ]
       },
       {
-        id: 12,
-        name: 'Pan Rallado Especial',
-        cat: 'huevos-pan',
-        tag: 'ALMACÉN',
-        price: 1800,
-        unit: 'x kg',
-        emoji: '🍞'
+        id: 'merluza-romana',
+        category: 'rebozados',
+        name: 'Filet de Merluza a la Romana',
+        subtitle: 'Clásico rebozado suave tipo romana',
+        badge: 'CLÁSICO',
+        svgKey: 'merluza',
+        options: [
+          { id: 'mer-rom-1kg', label: '1 Kg', price: 14500, unit: 'kg' }
+        ]
       },
       {
-        id: 13,
-        name: 'Cajón Pollo Cerrado',
-        cat: 'mayorista',
-        tag: 'MAYORISTA',
-        price: 58000,
-        unit: 'cajón',
-        emoji: '📦'
+        id: 'bocadito-muzzarella',
+        category: 'rebozados',
+        name: 'Bocadito de Muzzarella Rebozado',
+        subtitle: 'Bastoncitos/bocaditos súper fundentes',
+        badge: 'FAVORITO',
+        svgKey: 'bocaditoQueso',
+        options: [
+          { id: 'boc-muz-1kg', label: '1 Kg', price: 14500, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'bocadito-calabaza-muzza',
+        category: 'rebozados',
+        name: 'Bocadito de Calabaza y Muzzarella Rebozado',
+        subtitle: 'Rebozado crocante relleno de calabaza y queso',
+        badge: 'DELICIOSO',
+        svgKey: 'bocaditoQueso',
+        options: [
+          { id: 'boc-cal-1kg', label: '1 Kg', price: 8900, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'patitas-jamon-queso',
+        category: 'rebozados',
+        name: 'Patitas de Pollo Jamón y Queso',
+        subtitle: 'Rellenas con jamón y queso derretido',
+        badge: 'RELLENAS',
+        svgKey: 'patitas',
+        options: [
+          { id: 'pat-jq-1kg', label: '1 Kg', price: 10300, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'patitas-tradicional',
+        category: 'rebozados',
+        name: 'Patitas de Pollo Tradicional',
+        subtitle: 'Las clásicas preferidas de los chicos',
+        badge: 'CLÁSICO',
+        svgKey: 'patitas',
+        options: [
+          { id: 'pat-tr-1kg', label: '1 Kg', price: 9200, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'medallon-espinaca-queso',
+        category: 'rebozados',
+        name: 'Medallón de Pollo Espinaca y Queso',
+        subtitle: 'Medallón rebozado relleno de espinaca y queso',
+        badge: 'RELLENO',
+        svgKey: 'medallonVerde',
+        options: [
+          { id: 'med-eq-1kg', label: '1 Kg', price: 10300, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'medallon-tradicional',
+        category: 'rebozados',
+        name: 'Medallón de Pollo Tradicional',
+        subtitle: 'Medallón de pollo rebozado listo para horno o sartén',
+        badge: 'RÁPIDO',
+        svgKey: 'medallon',
+        options: [
+          { id: 'med-tr-1kg', label: '1 Kg', price: 9200, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'bocadito-pollo-crocante',
+        category: 'rebozados',
+        name: 'Bocadito de Pollo Crocante',
+        subtitle: 'Trozos de pechuga con rebozado extra crispy',
+        badge: 'EXTRA CRISPY',
+        svgKey: 'patitas',
+        options: [
+          { id: 'boc-pol-1kg', label: '1 Kg', price: 11500, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'milanesa-soja',
+        category: 'rebozados',
+        name: 'Milanesa de Soja',
+        subtitle: 'Tradicionales, nutritivas y crocantes',
+        badge: 'VEGGIE',
+        svgKey: 'medallon',
+        options: [
+          { id: 'mil-soj-1kg', label: '1 Kg', price: 8700, unit: 'kg' }
+        ]
+      },
+      {
+        id: 'milanesa-soja-espinaca',
+        category: 'rebozados',
+        name: 'Milanesa de Soja y Espinaca',
+        subtitle: 'Con espinaca seleccionada',
+        badge: 'VEGGIE',
+        svgKey: 'medallonVerde',
+        options: [
+          { id: 'mil-esp-1kg', label: '1 Kg', price: 9200, unit: 'kg' }
+        ]
+      },
+
+      // 3. HUEVOS Y PAN RALLADO
+      {
+        id: 'huevo-nro-1',
+        category: 'huevos-pan',
+        name: 'Bandeja de Huevo N° 1',
+        subtitle: 'Por bandeja o Cajón (incluye 12 bandejas)',
+        badge: '🥚 TAMAÑO N° 1',
+        svgKey: 'huevos',
+        options: [
+          { id: 'hv1-bandeja', label: '1 Bandeja', price: 5500, unit: 'bandeja' },
+          { id: 'hv1-cajon', label: 'Cajón (12 bandejas)', price: 61000, unit: 'cajón', isPromo: true }
+        ]
+      },
+      {
+        id: 'huevo-nro-2',
+        category: 'huevos-pan',
+        name: 'Bandeja de Huevo N° 2',
+        subtitle: 'Por bandeja o Cajón (incluye 12 bandejas)',
+        badge: '🥚 TAMAÑO N° 2',
+        svgKey: 'huevos',
+        options: [
+          { id: 'hv2-bandeja', label: '1 Bandeja', price: 5000, unit: 'bandeja' },
+          { id: 'hv2-cajon', label: 'Cajón (12 bandejas)', price: 59000, unit: 'cajón', isPromo: true }
+        ]
+      },
+      {
+        id: 'huevo-nro-3',
+        category: 'huevos-pan',
+        name: 'Bandeja de Huevo N° 3',
+        subtitle: 'Por bandeja, Promo 3 x $10.999 o Cajón (12 bandejas)',
+        badge: '🔥 PROMO 3 X $10.999',
+        svgKey: 'huevos',
+        options: [
+          { id: 'hv3-bandeja', label: '1 Bandeja', price: 4000, unit: 'bandeja' },
+          { id: 'hv3-promo3', label: 'Promo 3 Bandejas', price: 10999, unit: 'promo 3 band.', isPromo: true },
+          { id: 'hv3-cajon', label: 'Cajón (12 bandejas)', price: 45000, unit: 'cajón', isPromo: true }
+        ]
+      },
+      {
+        id: 'pan-rallado',
+        category: 'huevos-pan',
+        name: 'Pan Rallado',
+        subtitle: 'Por kilo o llevando 5 kg en adelante c/kg a $1.200',
+        badge: '🔥 5 KG+ A $1.200/KG',
+        svgKey: 'panRallado',
+        options: [
+          { id: 'pan-1kg', label: '1 Kg', price: 1500, unit: 'kg' },
+          { id: 'pan-5kg', label: 'Llevando 5 Kg en adelante (c/kg)', price: 1200, unit: 'kg (+5kg)', isPromo: true }
+        ]
+      },
+
+      // 4. CAJONES MAYORISTAS
+      {
+        id: 'cajon-pata-muslo',
+        category: 'mayorista',
+        name: 'Cajón de Pata Muslo',
+        subtitle: 'Llevando 2 o más te queda a $41.500 c/u (Fadel o Óptimo)',
+        badge: '📦 FADEL O ÓPTIMO',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-pm-1', label: '1 Cajón', price: 43000, unit: 'cajón' },
+          { id: 'caj-pm-2', label: 'Llevando 2 o más (c/u)', price: 41500, unit: 'cajón (x2+)', isPromo: true }
+        ]
+      },
+      {
+        id: 'cajon-pollo-optimo',
+        category: 'mayorista',
+        name: 'Cajón de Pollo',
+        subtitle: 'Llevando más de 2 c/u te queda a $58.000 (Óptimo)',
+        badge: '📦 ÓPTIMO',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-po-1', label: '1 Cajón', price: 60000, unit: 'cajón' },
+          { id: 'caj-po-2', label: 'Llevando más de 2 (c/u)', price: 58000, unit: 'cajón (x2+)', isPromo: true }
+        ]
+      },
+      {
+        id: 'cajon-pollo-san-andres',
+        category: 'mayorista',
+        name: 'Cajón de Pollo San Andrés',
+        subtitle: 'Llevando 2 o más te queda a $81.000 c/u',
+        badge: '📦 SAN ANDRÉS',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-sa-1', label: '1 Cajón', price: 83000, unit: 'cajón' },
+          { id: 'caj-sa-2', label: 'Llevando 2 o más (c/u)', price: 81000, unit: 'cajón (x2+)', isPromo: true }
+        ]
+      },
+      {
+        id: 'cajon-molida',
+        category: 'mayorista',
+        name: 'Cajón de Molida',
+        subtitle: 'Llevando 2 o más c/u te queda a $31.900',
+        badge: '📦 MAYORISTA',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-mol-1', label: '1 Cajón', price: 33999, unit: 'cajón' },
+          { id: 'caj-mol-2', label: 'Llevando 2 o más (c/u)', price: 31900, unit: 'cajón (x2+)', isPromo: true }
+        ]
+      },
+      {
+        id: 'caja-alitas',
+        category: 'mayorista',
+        name: 'Caja de Alitas',
+        subtitle: 'Llevando 2 o más te queda c/u a $39.500',
+        badge: '📦 MAYORISTA',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-al-1', label: '1 Caja', price: 40500, unit: 'caja' },
+          { id: 'caj-al-2', label: 'Llevando 2 o más (c/u)', price: 39500, unit: 'caja (x2+)', isPromo: true }
+        ]
+      },
+      {
+        id: 'caja-menudo',
+        category: 'mayorista',
+        name: 'Caja de Menudo',
+        subtitle: 'Llevando 2 o más te queda c/u $27.900',
+        badge: '📦 MAYORISTA',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-men-1', label: '1 Caja', price: 29500, unit: 'caja' },
+          { id: 'caj-men-2', label: 'Llevando 2 o más (c/u)', price: 27900, unit: 'caja (x2+)', isPromo: true }
+        ]
+      },
+      {
+        id: 'caja-carcasa',
+        category: 'mayorista',
+        name: 'Caja de Carcasa',
+        subtitle: 'Llevando 2 o más te queda c/u a $23.500',
+        badge: '📦 MAYORISTA',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-car-1', label: '1 Caja', price: 25999, unit: 'caja' },
+          { id: 'caj-car-2', label: 'Llevando 2 o más (c/u)', price: 23500, unit: 'caja (x2+)', isPromo: true }
+        ]
+      },
+      {
+        id: 'caja-pechuga',
+        category: 'mayorista',
+        name: 'Caja de Pechuga',
+        subtitle: 'Llevando 2 o más te queda c/u a $65.999',
+        badge: '📦 MAYORISTA',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-pech-1', label: '1 Caja', price: 67999, unit: 'caja' },
+          { id: 'caj-pech-2', label: 'Llevando 2 o más (c/u)', price: 65999, unit: 'caja (x2+)', isPromo: true }
+        ]
+      },
+      {
+        id: 'caja-filet-iqf',
+        category: 'mayorista',
+        name: 'Caja de Filet IQF',
+        subtitle: 'Llevando 2 o más te queda a $92.999',
+        badge: '❄️ FILET IQF',
+        svgKey: 'cajon',
+        options: [
+          { id: 'caj-iqf-1', label: '1 Caja', price: 95000, unit: 'caja' },
+          { id: 'caj-iqf-2', label: 'Llevando 2 o más (c/u)', price: 92999, unit: 'caja (x2+)', isPromo: true }
+        ]
       }
     ];
 
-    let activeCat = 'todos';
+    const CATEGORY_META = {
+      'pollo-fresco': {
+        title: '🍗 Pollo Fresco y Promos',
+        desc: 'Cortes frescos por kilo y promociones llevando 2 o 3 kilos.'
+      },
+      'rebozados': {
+        title: '🍤 Rebozados y Congelados',
+        desc: 'Merluza, bocaditos, patitas, medallones y milanesas de soja.'
+      },
+      'huevos-pan': {
+        title: '🥚 Huevos y Pan Rallado',
+        desc: 'Huevos N° 1, N° 2 y N° 3 por bandeja o cajón de 12, y pan rallado.'
+      },
+      'mayorista': {
+        title: '📦 Cajones Mayoristas',
+        desc: 'Cajones y cajas cerradas con descuento llevando 2 o más unidades.'
+      }
+    };
+
+    // =========================================================================
+    // ESTADO PERSISTENTE DE LA TIENDA (SE PUEDE INCRUSTAR EN EL HTML FINAL)
+    // =========================================================================
+    const STORE_STATE = {
+      adminPin: 'piopio2026',
+      logoDataUrl: null, // Si se sube un logo, queda guardado aquí y en el HTML exportado
+      customImages: {}, // { [productId]: base64DataUrl }
+      products: JSON.parse(JSON.stringify(DEFAULT_PRODUCTS))
+    };
+
+    const STORAGE_KEY_PERSISTENT = 'piopio_store_state_v2';
+    const DEFAULT_LOGO_SRC = 'WhatsApp Image 2026-11-27 at 09.36.13.jpeg';
+
+    let currentCategory = 'todos';
+    let searchQuery = '';
+    let selectedOptions = {};
     let cart = [];
+    let deliveryMode = 'Retiro en el local';
+    let paymentMethod = 'Efectivo';
+    let lastWhatsAppUrl = '';
+    let isEditMode = false;
+    let pendingUploadTargetId = null;
+    let hasUnsavedExportChanges = false;
+
+    function markUnsavedExportChanges() {
+      hasUnsavedExportChanges = true;
+      const pill = document.getElementById('unsaved-changes-pill');
+      if (pill) pill.classList.remove('hidden');
+    }
+
+    function clearUnsavedExportChanges() {
+      hasUnsavedExportChanges = false;
+      const pill = document.getElementById('unsaved-changes-pill');
+      if (pill) pill.classList.add('hidden');
+    }
+
+    function savePersistentState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PERSISTENT, JSON.stringify(STORE_STATE));
+      } catch (e) {
+        console.warn('No se pudo guardar en localStorage:', e);
+      }
+    }
+
+    function loadPersistentState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_PERSISTENT);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') {
+          if (parsed.adminPin) STORE_STATE.adminPin = parsed.adminPin;
+          if (parsed.logoDataUrl) STORE_STATE.logoDataUrl = parsed.logoDataUrl;
+          if (parsed.customImages && typeof parsed.customImages === 'object') {
+            STORE_STATE.customImages = parsed.customImages;
+          }
+          if (Array.isArray(parsed.products) && parsed.products.length > 0) {
+            STORE_STATE.products = parsed.products;
+          }
+        }
+      } catch (e) {
+        console.warn('Error leyendo estado guardado:', e);
+      }
+    }
+
+    function applyCustomLogo() {
+      const customLogo = STORE_STATE.logoDataUrl;
+      const headerImg = document.getElementById('header-logo-img');
+      const heroImg = document.getElementById('hero-logo-img');
+      const heroFallback = document.getElementById('hero-logo-fallback');
+      const restoreLogoBtn = document.getElementById('restore-logo-btn');
+
+      if (customLogo) {
+        if (headerImg) {
+          headerImg.src = customLogo;
+          headerImg.style.display = 'block';
+          if (headerImg.nextElementSibling) headerImg.nextElementSibling.style.display = 'none';
+        }
+        if (heroImg) {
+          heroImg.src = customLogo;
+          heroImg.style.display = 'block';
+          if (heroFallback) heroFallback.style.display = 'none';
+        }
+        if (restoreLogoBtn) restoreLogoBtn.classList.remove('hidden');
+      } else {
+        if (headerImg) {
+          headerImg.src = DEFAULT_LOGO_SRC;
+          headerImg.style.display = 'block';
+          if (headerImg.nextElementSibling) headerImg.nextElementSibling.style.display = 'none';
+        }
+        if (heroImg) {
+          heroImg.src = DEFAULT_LOGO_SRC;
+          heroImg.style.display = 'block';
+          if (heroFallback) heroFallback.style.display = 'none';
+        }
+        if (restoreLogoBtn) restoreLogoBtn.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // ACCESO ADMIN Y EDICIÓN
+    // =========================================================================
+    function openAdminAccess() {
+      if (isEditMode) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        showToast('🔓 Ya estás en Modo Administrador');
+        return;
+      }
+      const modal = document.getElementById('admin-login-modal');
+      const input = document.getElementById('admin-pin-input');
+      const err = document.getElementById('admin-login-error');
+      input.value = '';
+      err.classList.add('hidden');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeAdminLoginModal() {
+      const modal = document.getElementById('admin-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitAdminLogin(event) {
+      event.preventDefault();
+      const input = document.getElementById('admin-pin-input');
+      const err = document.getElementById('admin-login-error');
+      if (input.value.trim() === STORE_STATE.adminPin) {
+        closeAdminLoginModal();
+        enableAdminMode();
+      } else {
+        err.classList.remove('hidden');
+        input.focus();
+      }
+    }
+
+    function enableAdminMode() {
+      isEditMode = true;
+      document.getElementById('edit-toolbar').classList.remove('hidden');
+      document.getElementById('hero-edit-logo-btn').classList.remove('hidden');
+      document.getElementById('footer-admin-lock-icon').textContent = '🔓';
+      document.getElementById('footer-admin-lock-text').textContent = 'Admin Activo';
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      showToast('🔓 Modo Edición activado');
+    }
+
+    function logoutAdmin() {
+      isEditMode = false;
+      document.getElementById('edit-toolbar').classList.add('hidden');
+      document.getElementById('hero-edit-logo-btn').classList.add('hidden');
+      document.getElementById('footer-admin-lock-icon').textContent = '🔒';
+      document.getElementById('footer-admin-lock-text').textContent = 'Admin';
+      renderCatalog();
+      showToast('🔒 Sesión cerrada');
+    }
+
+    function openChangePinModal() {
+      const modal = document.getElementById('change-pin-modal');
+      const input = document.getElementById('new-admin-pin-input');
+      document.getElementById('change-pin-error').classList.add('hidden');
+      input.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeChangePinModal() {
+      const modal = document.getElementById('change-pin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitChangePin(event) {
+      event.preventDefault();
+      const input = document.getElementById('new-admin-pin-input');
+      const newPin = input.value.trim();
+      if (newPin.length < 4) {
+        document.getElementById('change-pin-error').classList.remove('hidden');
+        return;
+      }
+      STORE_STATE.adminPin = newPin;
+      savePersistentState();
+      markUnsavedExportChanges();
+      closeChangePinModal();
+      showToast('🔑 Nueva clave guardada. Descargá el HTML para fijarla.');
+    }
+
+    // Subida de fotos con compresión automática
+    function triggerImageUpload(targetId) {
+      if (!isEditMode) return;
+      pendingUploadTargetId = targetId;
+      const input = document.getElementById('hidden-photo-input');
+      input.value = '';
+      input.click();
+    }
+
+    function handleImageFileSelected(event) {
+      if (!isEditMode) return;
+      const file = event.target.files && event.target.files[0];
+      if (!file || !pendingUploadTargetId) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const MAX_SIZE = 480;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > height) {
+            if (width > MAX_SIZE) {
+              height = Math.round((height * MAX_SIZE) / width);
+              width = MAX_SIZE;
+            }
+          } else {
+            if (height > MAX_SIZE) {
+              width = Math.round((width * MAX_SIZE) / height);
+              height = MAX_SIZE;
+            }
+          }
+
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, width, height);
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
+
+          if (pendingUploadTargetId === '__LOGO__') {
+            STORE_STATE.logoDataUrl = compressedDataUrl;
+            applyCustomLogo();
+            showToast('🐔 Logo actualizado');
+          } else {
+            STORE_STATE.customImages[pendingUploadTargetId] = compressedDataUrl;
+            renderCatalog();
+            showToast('📸 Foto del producto actualizada');
+          }
+
+          savePersistentState();
+          markUnsavedExportChanges();
+          pendingUploadTargetId = null;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function removeCustomImage(targetId) {
+      if (!isEditMode) return;
+      if (targetId === '__LOGO__') {
+        STORE_STATE.logoDataUrl = null;
+        applyCustomLogo();
+        showToast('↩️ Logo original restaurado');
+      } else {
+        delete STORE_STATE.customImages[targetId];
+        renderCatalog();
+        showToast('↩️ Ilustración original restaurada');
+      }
+      savePersistentState();
+      markUnsavedExportChanges();
+    }
+
+    function resetAllCatalogAndPhotos() {
+      if (!isEditMode) return;
+      STORE_STATE.logoDataUrl = null;
+      STORE_STATE.customImages = {};
+      STORE_STATE.products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      selectedOptions = {};
+      STORE_STATE.products.forEach(p => { selectedOptions[p.id] = 0; });
+      savePersistentState();
+      markUnsavedExportChanges();
+      applyCustomLogo();
+      renderCatalog();
+      showToast('↩️ Catálogo y fotos restaurados al estado inicial');
+    }
+
+    // =========================================================================
+    // EDITAR / AGREGAR / ELIMINAR PRODUCTOS Y OPCIONES
+    // =========================================================================
+    function openEditProductModal(productId) {
+      if (!isEditMode) return;
+      const modal = document.getElementById('edit-product-modal');
+      const titleEl = document.getElementById('edit-product-modal-title');
+      const optionsContainer = document.getElementById('edit-prod-options-list');
+      document.getElementById('edit-prod-error').classList.add('hidden');
+      optionsContainer.innerHTML = '';
+
+      if (productId) {
+        const prod = STORE_STATE.products.find(p => p.id === productId);
+        if (!prod) return;
+        titleEl.textContent = `✏️ Editar: ${prod.name}`;
+        document.getElementById('edit-prod-id').value = prod.id;
+        document.getElementById('edit-prod-name').value = prod.name;
+        document.getElementById('edit-prod-category').value = prod.category;
+        document.getElementById('edit-prod-badge').value = prod.badge || '';
+        document.getElementById('edit-prod-subtitle').value = prod.subtitle || '';
+        prod.options.forEach(opt => addOptionRowInModal(opt));
+      } else {
+        titleEl.textContent = '➕ Agregar Nuevo Producto';
+        document.getElementById('edit-prod-id').value = '';
+        document.getElementById('edit-prod-name').value = '';
+        document.getElementById('edit-prod-category').value = currentCategory !== 'todos' ? currentCategory : 'pollo-fresco';
+        document.getElementById('edit-prod-badge').value = 'NUEVO';
+        document.getElementById('edit-prod-subtitle').value = 'Frescura Pollería Pío Pío';
+        addOptionRowInModal({ label: '1 Kg', price: 5000, isPromo: false });
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openAddProductModal() {
+      openEditProductModal(null);
+    }
+
+    function closeEditProductModal() {
+      const modal = document.getElementById('edit-product-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addOptionRowInModal(opt = { label: '', price: '', isPromo: false }) {
+      const container = document.getElementById('edit-prod-options-list');
+      const row = document.createElement('div');
+      row.className = 'opt-edit-row flex flex-col sm:flex-row items-stretch sm:items-center gap-2 bg-[#FFFDF5] p-2 rounded-xl border border-[#111111]';
+      row.innerHTML = `
+        <input type="text" placeholder="Ej: 1 Kg o Promo 3 Kg" value="${escapeHtmlAttr(opt.label || '')}" class="opt-label flex-grow px-2.5 py-1.5 text-xs font-bold rounded-lg border border-[#111111] bg-white" />
+        <input type="number" min="1" step="1" placeholder="Precio $" value="${opt.price || ''}" class="opt-price w-full sm:w-28 px-2.5 py-1.5 text-xs font-extrabold rounded-lg border border-[#111111] bg-white" />
+        <label class="inline-flex items-center gap-1 text-[11px] font-bold text-[#E51919] cursor-pointer select-none">
+          <input type="checkbox" class="opt-promo rounded" ${opt.isPromo ? 'checked' : ''} />
+          <span>Promo</span>
+        </label>
+        <button type="button" onclick="this.parentElement.remove()" class="px-2 py-1 rounded-lg bg-red-100 text-[#E51919] font-extrabold text-xs border border-red-300 cursor-pointer">✕</button>
+      `;
+      container.appendChild(row);
+    }
+
+    function submitEditProductForm(event) {
+      event.preventDefault();
+      const existingId = document.getElementById('edit-prod-id').value;
+      const name = document.getElementById('edit-prod-name').value.trim();
+      const category = document.getElementById('edit-prod-category').value;
+      const badge = document.getElementById('edit-prod-badge').value.trim() || 'POLLERÍA PÍO PÍO';
+      const subtitle = document.getElementById('edit-prod-subtitle').value.trim() || '';
+
+      const rows = Array.from(document.querySelectorAll('.opt-edit-row'));
+      const parsedOptions = [];
+      rows.forEach((r, idx) => {
+        const lbl = r.querySelector('.opt-label').value.trim();
+        const prc = Number(r.querySelector('.opt-price').value);
+        const isPromo = r.querySelector('.opt-promo').checked;
+        if (lbl && !Number.isNaN(prc) && prc > 0) {
+          parsedOptions.push({
+            id: `${existingId || 'prod'}-opt-${idx}-${Math.random().toString(36).slice(2, 6)}`,
+            label: lbl,
+            price: prc,
+            unit: lbl,
+            isPromo
+          });
+        }
+      });
+
+      if (!name || parsedOptions.length === 0) {
+        document.getElementById('edit-prod-error').classList.remove('hidden');
+        return;
+      }
+
+      if (existingId) {
+        const idx = STORE_STATE.products.findIndex(p => p.id === existingId);
+        if (idx !== -1) {
+          STORE_STATE.products[idx] = {
+            ...STORE_STATE.products[idx],
+            name,
+            category,
+            badge,
+            subtitle,
+            options: parsedOptions
+          };
+          selectedOptions[existingId] = 0;
+        }
+      } else {
+        const newId = `prod-${Date.now()}`;
+        let defaultSvgKey = 'pataMuslo';
+        if (category === 'rebozados') defaultSvgKey = 'patitas';
+        else if (category === 'huevos-pan') defaultSvgKey = 'huevos';
+        else if (category === 'mayorista') defaultSvgKey = 'cajon';
+
+        STORE_STATE.products.unshift({
+          id: newId,
+          category,
+          name,
+          subtitle,
+          badge,
+          svgKey: defaultSvgKey,
+          options: parsedOptions
+        });
+        selectedOptions[newId] = 0;
+      }
+
+      savePersistentState();
+      markUnsavedExportChanges();
+      closeEditProductModal();
+      renderCatalog();
+      showToast('💾 Producto guardado. Descargá el HTML para fijarlo.');
+    }
+
+    function deleteProduct(productId) {
+      if (!isEditMode) return;
+      STORE_STATE.products = STORE_STATE.products.filter(p => p.id !== productId);
+      delete STORE_STATE.customImages[productId];
+      savePersistentState();
+      markUnsavedExportChanges();
+      renderCatalog();
+      showToast('🗑️ Producto eliminado');
+    }
+
+    // =========================================================================
+    // GENERAR HTML COMPLETO CON TODOS LOS CAMBIOS Y FOTOS YA INCRUSTADOS
+    // =========================================================================
+    function buildUpdatedHTMLDocument() {
+      const safeStateJson = JSON.stringify(STORE_STATE).replace(/<\/script>/gi, '<\\/script>');
+      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const anchorMarker = 'const STORE_STATE = {';
+      const startIdx = fullHtml.indexOf(anchorMarker);
+      if (startIdx === -1) return fullHtml;
+
+      const afterAnchor = fullHtml.slice(startIdx);
+      const endMatch = afterAnchor.match(/};\s*\n\s*const STORAGE_KEY_PERSISTENT/);
+      if (!endMatch) return fullHtml;
+
+      const endIdx = startIdx + endMatch.index + 1;
+      return (
+        fullHtml.slice(0, startIdx) +
+        'const STORE_STATE = ' +
+        safeStateJson +
+        fullHtml.slice(endIdx)
+      );
+    }
+
+    function downloadUpdatedHTML() {
+      const updatedCode = buildUpdatedHTMLDocument();
+      const blob = new Blob([updatedCode], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      clearUnsavedExportChanges();
+      showToast('⬇️ Descargado index.html con todos tus cambios grabados');
+    }
+
+    function copyUpdatedHTML() {
+      const updatedCode = buildUpdatedHTMLDocument();
+      const tempInput = document.createElement('textarea');
+      tempInput.value = updatedCode;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, tempInput.value.length);
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(updatedCode);
+        }
+      }
+      document.body.removeChild(tempInput);
+      clearUnsavedExportChanges();
+      showToast('📋 Código HTML actualizado copiado al portapapeles');
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // =========================================================================
+    // RENDERIZADO DEL CATÁLOGO
+    // =========================================================================
+    function formatARS(num) {
+      return '$' + Number(num).toLocaleString('es-AR');
+    }
 
     function setCategory(cat) {
-      activeCat = cat;
+      currentCategory = cat;
       document.querySelectorAll('.cat-tab').forEach(btn => {
-        const isSelected = btn.dataset.cat === cat;
-        btn.className = `cat-tab whitespace-nowrap px-4 py-2.5 rounded-2xl font-cartoon font-bold text-sm border-2 border-[#111111] cursor-pointer transition ${
-          isSelected ? 'bg-[#111111] text-[#FFD100]' : 'bg-white text-[#111111]'
-        }`;
+        if (btn.dataset.cat === cat) {
+          btn.classList.remove('bg-white', 'text-[#111111]');
+          btn.classList.add('bg-[#111111]', 'text-[#FFD100]');
+        } else {
+          btn.classList.remove('bg-[#111111]', 'text-[#FFD100]');
+          btn.classList.add('bg-white', 'text-[#111111]');
+        }
       });
       renderCatalog();
     }
 
-    function renderCatalog() {
-      const q = (document.getElementById('search-input').value || '').toLowerCase().trim();
-      const grid = document.getElementById('products-grid');
-      const filtered = PRODUCTS.filter(p => {
-        const matchesCat = activeCat === 'todos' || p.cat === activeCat;
-        const matchesQuery = !q || p.name.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q) || (p.promoLabel && p.promoLabel.toLowerCase().includes(q));
-        return matchesCat && matchesQuery;
-      });
+    function filterProducts() {
+      const input = document.getElementById('search-input');
+      searchQuery = input.value.trim().toLowerCase();
+      const clearBtn = document.getElementById('clear-search');
+      if (searchQuery.length > 0) {
+        clearBtn.classList.remove('hidden');
+      } else {
+        clearBtn.classList.add('hidden');
+      }
+      renderCatalog();
+    }
 
-      if (!filtered.length) {
-        grid.innerHTML = `<div class="col-span-full bg-white rounded-3xl p-8 text-center comic-card font-bold">No encontramos productos con ese filtro.</div>`;
-        return;
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchQuery = '';
+      document.getElementById('clear-search').classList.add('hidden');
+      setCategory('todos');
+    }
+
+    function selectProductOption(productId, optionIndex) {
+      selectedOptions[productId] = optionIndex;
+      renderCatalog();
+    }
+
+    function renderCatalog() {
+      const allBtn = document.getElementById('tab-count-all');
+      if (allBtn) {
+        allBtn.textContent = `⭐ Todos (${STORE_STATE.products.length})`;
       }
 
-      grid.innerHTML = filtered.map(p => {
-        const badgeBg = p.highlight ? 'bg-[#E51919] text-white' : 'bg-[#FFD100] text-[#111111]';
-        const promoBox = p.promoLabel ? `
-          <div class="mt-2 bg-[#FFFDF5] border-2 border-[#111111] rounded-xl p-2 flex items-center justify-between gap-2">
-            <span class="text-xs font-extrabold text-[#E51919]">🔥 ${p.promoLabel}</span>
-            <button type="button" onclick="addPromoToCart(${p.id})" class="bg-[#E51919] hover:bg-[#c91414] text-white font-extrabold text-[11px] px-2.5 py-1 rounded-lg border-2 border-[#111111] cursor-pointer">
-              + Promo 3kg
+      const container = document.getElementById('products-container');
+      const emptyState = document.getElementById('empty-state');
+      container.innerHTML = '';
+
+      const filtered = STORE_STATE.products.filter(p => {
+        const matchCat = currentCategory === 'todos' || p.category === currentCategory;
+        const textToSearch = `${p.name} ${p.subtitle} ${p.badge} ${p.options.map(o => o.label).join(' ')}`.toLowerCase();
+        const matchQuery = !searchQuery || textToSearch.includes(searchQuery);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      } else {
+        emptyState.classList.add('hidden');
+      }
+
+      const categoriesOrder = ['pollo-fresco', 'rebozados', 'huevos-pan', 'mayorista'];
+
+      categoriesOrder.forEach(catKey => {
+        const catItems = filtered.filter(p => p.category === catKey);
+        if (catItems.length === 0) return;
+
+        const meta = CATEGORY_META[catKey];
+        const sectionEl = document.createElement('section');
+        sectionEl.className = 'space-y-4';
+
+        sectionEl.innerHTML = `
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between border-b-4 border-[#111111] pb-2 gap-1">
+            <div>
+              <h3 class="text-2xl sm:text-3xl font-bold text-[#111111]">${meta.title}</h3>
+              <p class="text-xs sm:text-sm font-bold text-gray-700">${meta.desc}</p>
+            </div>
+            <span class="text-xs font-extrabold bg-[#FFD100] text-[#111111] px-3 py-1 rounded-full border-2 border-[#111111] self-start sm:self-auto">
+              ${catItems.length} ${catItems.length === 1 ? 'producto' : 'productos'}
+            </span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+            ${catItems.map(product => renderProductCard(product)).join('')}
+          </div>
+        `;
+
+        container.appendChild(sectionEl);
+      });
+    }
+
+    function renderProductCard(product) {
+      const activeIdx = selectedOptions[product.id] || 0;
+      const activeOption = product.options[activeIdx] || product.options[0];
+      const customImgSrc = STORE_STATE.customImages[product.id];
+      const svgMarkup = product.svg || SVGS[product.svgKey] || SVGS.pataMuslo;
+
+      return `
+        <article class="bg-white rounded-3xl p-4 flex flex-col justify-between comic-card relative">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${activeOption.isPromo ? 'bg-[#E51919] text-white' : 'bg-[#FFD100] text-[#111111]'}">
+              ${product.badge}
+            </span>
+            ${isEditMode ? `
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="openEditProductModal('${product.id}')" class="bg-[#FFD100] hover:bg-[#f2c600] text-[#111111] font-extrabold text-[11px] px-2 py-0.5 rounded-lg border border-[#111111] cursor-pointer" title="Editar nombre, precios o promos">
+                  ✏️ Editar
+                </button>
+                <button type="button" onclick="deleteProduct('${product.id}')" class="bg-red-100 hover:bg-red-200 text-[#E51919] font-extrabold text-[11px] px-1.5 py-0.5 rounded-lg border border-red-400 cursor-pointer" title="Eliminar producto">
+                  🗑️
+                </button>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="relative bg-[#FFFDF5] rounded-2xl border-2 border-[#111111] overflow-hidden mb-3 flex items-center justify-center ${customImgSrc ? 'h-40 p-0' : 'py-3 px-2'}">
+            ${customImgSrc
+              ? `<img src="${customImgSrc}" alt="${escapeHtmlAttr(product.name)}" class="w-full h-full object-cover" />`
+              : svgMarkup
+            }
+
+            ${isEditMode ? `
+              <div class="absolute inset-0 bg-black/55 backdrop-blur-[1px] flex flex-col items-center justify-center gap-2 p-2">
+                <button
+                  type="button"
+                  onclick="triggerImageUpload('${product.id}')"
+                  class="bg-[#FFD100] hover:bg-[#f2c600] text-[#111111] font-cartoon font-bold text-xs px-3.5 py-2 rounded-xl border-2 border-[#111111] shadow-[2px_2px_0px_#111] cursor-pointer flex items-center gap-1.5"
+                >
+                  <span>📷</span>
+                  <span>${customImgSrc ? 'Cambiar foto' : 'Subir foto'}</span>
+                </button>
+                ${customImgSrc ? `
+                  <button
+                    type="button"
+                    onclick="removeCustomImage('${product.id}')"
+                    class="bg-white hover:bg-gray-100 text-[#E51919] font-bold text-[11px] px-2.5 py-1 rounded-lg border-2 border-[#111111] cursor-pointer"
+                  >
+                    ↩️ Restaurar dibujo
+                  </button>
+                ` : ''}
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="mb-3">
+            <h4 class="font-cartoon text-lg sm:text-xl font-bold text-[#111111] leading-tight">
+              ${product.name}
+            </h4>
+            <p class="text-xs font-semibold text-gray-600 mt-0.5">
+              ${product.subtitle}
+            </p>
+          </div>
+
+          <div class="space-y-1.5 mb-4">
+            ${product.options.map((opt, idx) => {
+              const isSelected = idx === activeIdx;
+              return `
+                <button
+                  type="button"
+                  onclick="selectProductOption('${product.id}', ${idx})"
+                  class="w-full text-left px-3 py-2 rounded-xl border-2 transition flex items-center justify-between gap-2 cursor-pointer ${
+                    isSelected
+                      ? 'bg-[#FFD100]/35 border-[#111111] font-extrabold shadow-[2px_2px_0px_#111]'
+                      : 'bg-gray-50 border-gray-300 hover:border-[#111111] font-semibold text-gray-700'
+                  }"
+                >
+                  <span class="text-xs leading-tight flex items-center gap-1.5">
+                    <span class="w-3.5 h-3.5 rounded-full border-2 border-[#111111] flex items-center justify-center flex-shrink-0 ${isSelected ? 'bg-[#E51919]' : 'bg-white'}">
+                      ${isSelected ? '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>' : ''}
+                    </span>
+                    <span>${opt.label}</span>
+                  </span>
+                  <span class="text-xs sm:text-sm font-extrabold whitespace-nowrap ${opt.isPromo ? 'text-[#E51919]' : 'text-[#111111]'}">
+                    ${formatARS(opt.price)}
+                  </span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="pt-2 border-t-2 border-dashed border-gray-200 flex items-center justify-between gap-2 mt-auto">
+            <div>
+              <div class="text-[11px] font-bold text-gray-500 uppercase">Precio seleccionado</div>
+              <div class="font-cartoon text-2xl font-bold text-[#111111] leading-none">
+                ${formatARS(activeOption.price)}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="addToCart('${product.id}')"
+              class="bg-[#E51919] hover:bg-[#c81313] text-white font-cartoon font-bold text-sm px-4 py-2.5 rounded-2xl comic-btn flex items-center gap-1.5 cursor-pointer"
+            >
+              <span>+ Agregar</span>
             </button>
           </div>
-        ` : '';
-
-        return `
-          <article class="bg-white rounded-3xl p-4 flex flex-col justify-between comic-card ${p.highlight ? 'ring-4 ring-[#E51919]' : ''}">
-            <div>
-              <div class="flex items-center justify-between mb-2">
-                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full border-2 border-[#111111] ${badgeBg}">${p.tag}</span>
-                <span class="text-xs font-bold text-gray-500">${p.unit}</span>
-              </div>
-              <div class="bg-[#FFFDF5] rounded-2xl border-2 border-[#111111] h-28 flex items-center justify-center text-5xl mb-3">${p.emoji}</div>
-              <h3 class="font-bold text-lg text-[#111111] leading-snug">${p.name}</h3>
-              ${promoBox}
-            </div>
-            <div class="flex items-center justify-between mt-4 pt-3 border-t-2 border-dashed border-gray-200">
-              <div>
-                <span class="font-cartoon text-xl font-bold text-[#E51919]">$${p.price.toLocaleString('es-AR')}</span>
-                <span class="text-xs font-bold text-gray-500"> ${p.unit}</span>
-              </div>
-              <button type="button" onclick="addToCart(${p.id})" class="bg-[#FFD100] hover:bg-[#f5c700] text-[#111111] font-extrabold text-xs px-3.5 py-2 rounded-xl comic-btn cursor-pointer">
-                + 1 kg
-              </button>
-            </div>
-          </article>
-        `;
-      }).join('');
+        </article>
+      `;
     }
 
-    function addToCart(id) {
-      const prod = PRODUCTS.find(x => x.id === id);
-      if (!prod) return;
-      const key = `unit-${id}`;
-      const existing = cart.find(x => x.key === key);
-      if (existing) existing.qty += 1;
-      else cart.push({ key, name: `${prod.name} (${prod.unit})`, price: prod.price, qty: 1 });
+    // =========================================================================
+    // CARRITO, ENVÍO ($500 / GRATIS > $10.000), PAGO Y WHATSAPP
+    // =========================================================================
+    function addToCart(productId) {
+      const product = STORE_STATE.products.find(p => p.id === productId);
+      if (!product) return;
+
+      const optIdx = selectedOptions[productId] || 0;
+      const option = product.options[optIdx] || product.options[0];
+
+      const existing = cart.find(item => item.optionId === option.id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          optionId: option.id,
+          productId: product.id,
+          productName: product.name,
+          optionLabel: option.label,
+          price: option.price,
+          qty: 1
+        });
+      }
+
       updateCartUI();
+      showToast(`Agregado: ${product.name}`);
     }
 
-    function addPromoToCart(id) {
-      const prod = PRODUCTS.find(x => x.id === id);
-      if (!prod || !prod.promoPrice) return;
-      const key = `promo-${id}`;
-      const existing = cart.find(x => x.key === key);
-      if (existing) existing.qty += 1;
-      else cart.push({ key, name: `Promo 3kg ${prod.name}`, price: prod.promoPrice, qty: 1 });
+    function updateQty(optionId, delta) {
+      const idx = cart.findIndex(item => item.optionId === optionId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
       updateCartUI();
     }
 
@@ -479,39 +2225,334 @@
       updateCartUI();
     }
 
-    function toggleCart() {
-      const modal = document.getElementById('cart-modal');
-      modal.classList.toggle('hidden');
-      modal.classList.toggle('flex');
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function setDeliveryMode(mode) {
+      deliveryMode = mode;
+      clearCheckoutError();
+
+      const btnRetiro = document.getElementById('btn-mode-retiro');
+      const btnEnvio = document.getElementById('btn-mode-envio');
+      const addressWrapper = document.getElementById('address-wrapper');
+      const nameLabel = document.getElementById('customer-name-label');
+
+      if (mode === 'Retiro en el local') {
+        btnRetiro.className = 'p-2.5 rounded-xl border-2 border-[#111111] bg-[#FFD100] font-extrabold text-xs text-left shadow-[2px_2px_0px_#111] cursor-pointer transition';
+        btnEnvio.className = 'p-2.5 rounded-xl border-2 border-gray-300 bg-gray-50 font-bold text-xs text-left cursor-pointer transition';
+        addressWrapper.classList.add('hidden');
+        nameLabel.textContent = 'Nombre de quien retira *';
+      } else {
+        btnEnvio.className = 'p-2.5 rounded-xl border-2 border-[#111111] bg-[#FFD100] font-extrabold text-xs text-left shadow-[2px_2px_0px_#111] cursor-pointer transition';
+        btnRetiro.className = 'p-2.5 rounded-xl border-2 border-gray-300 bg-gray-50 font-bold text-xs text-left cursor-pointer transition';
+        addressWrapper.classList.remove('hidden');
+        nameLabel.textContent = 'Nombre y Apellido *';
+      }
+
+      updateCartUI();
+    }
+
+    function setPaymentMethod(method) {
+      paymentMethod = method;
+      clearCheckoutError();
+
+      const btnEfectivo = document.getElementById('btn-pay-efectivo');
+      const btnTransferencia = document.getElementById('btn-pay-transferencia');
+      const efectivoDetails = document.getElementById('efectivo-details');
+      const transferenciaDetails = document.getElementById('transferencia-details');
+
+      if (method === 'Efectivo') {
+        btnEfectivo.className = 'p-2.5 rounded-xl border-2 border-[#111111] bg-[#FFD100] font-extrabold text-xs text-left shadow-[2px_2px_0px_#111] cursor-pointer transition';
+        btnTransferencia.className = 'p-2.5 rounded-xl border-2 border-gray-300 bg-gray-50 font-bold text-xs text-left cursor-pointer transition';
+        efectivoDetails.classList.remove('hidden');
+        transferenciaDetails.classList.add('hidden');
+      } else {
+        btnTransferencia.className = 'p-2.5 rounded-xl border-2 border-[#111111] bg-[#FFD100] font-extrabold text-xs text-left shadow-[2px_2px_0px_#111] cursor-pointer transition';
+        btnEfectivo.className = 'p-2.5 rounded-xl border-2 border-gray-300 bg-gray-50 font-bold text-xs text-left cursor-pointer transition';
+        transferenciaDetails.classList.remove('hidden');
+        efectivoDetails.classList.add('hidden');
+      }
+    }
+
+    function copyAlias() {
+      const aliasText = '2124piopio';
+      const tempInput = document.createElement('textarea');
+      tempInput.value = aliasText;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      tempInput.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+      } catch (e) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(aliasText);
+        }
+      }
+      document.body.removeChild(tempInput);
+
+      const labelEl = document.getElementById('copy-alias-label');
+      if (labelEl) {
+        labelEl.textContent = '¡Copiado!';
+        setTimeout(() => { labelEl.textContent = 'Copiar Alias'; }, 2000);
+      }
+      showToast('📋 Alias copiado: 2124piopio');
+    }
+
+    function clearCheckoutError() {
+      document.getElementById('checkout-validation-error').classList.add('hidden');
+    }
+
+    function calculateShipping(subtotal) {
+      if (deliveryMode !== 'Envío a domicilio') return 0;
+      return subtotal > 10000 ? 0 : 500;
     }
 
     function updateCartUI() {
-      const count = cart.reduce((acc, item) => acc + item.qty, 0);
-      const total = cart.reduce((acc, item) => acc + item.price * item.qty, 0);
-      document.getElementById('cart-badge-count').textContent = count;
-      document.getElementById('cart-total').textContent = `$${total.toLocaleString('es-AR')}`;
+      const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      const shippingCost = calculateShipping(subtotal);
+      const finalTotal = subtotal + shippingCost;
 
-      const list = document.getElementById('cart-items');
-      if (!cart.length) {
-        list.innerHTML = `<p class="text-gray-500 font-semibold">Todavía no agregaste productos.</p>`;
+      document.getElementById('cart-badge-count').textContent = totalItems;
+      document.getElementById('floating-cart-count').textContent = totalItems;
+      document.getElementById('floating-cart-total').textContent = formatARS(finalTotal);
+
+      document.getElementById('cart-subtotal-amount').textContent = formatARS(subtotal);
+      document.getElementById('cart-total-amount').textContent = formatARS(finalTotal);
+
+      const shippingAmountEl = document.getElementById('cart-shipping-amount');
+      const btnEnvioPriceLabel = document.getElementById('btn-envio-price-label');
+      const promoBanner = document.getElementById('shipping-promo-banner');
+      const promoText = document.getElementById('shipping-promo-text');
+      const promoBadge = document.getElementById('shipping-promo-badge');
+      const progressBar = document.getElementById('shipping-progress-bar');
+
+      if (subtotal > 10000) {
+        btnEnvioPriceLabel.textContent = '¡ENVÍO GRATIS! ($0)';
+        btnEnvioPriceLabel.className = 'text-[11px] text-green-700 font-black mt-0.5';
       } else {
-        list.innerHTML = cart.map(item => `
-          <div class="flex items-center justify-between bg-[#FFFDF5] p-2.5 rounded-xl border border-[#111111]">
-            <span class="font-bold">${item.qty}x ${item.name}</span>
-            <span class="font-extrabold">$${(item.price * item.qty).toLocaleString('es-AR')}</span>
-          </div>
-        `).join('');
+        btnEnvioPriceLabel.textContent = '$500 (+$10mil GRATIS)';
+        btnEnvioPriceLabel.className = 'text-[11px] text-[#E51919] font-extrabold mt-0.5';
       }
 
-      const lines = cart.map(i => `• ${i.qty}x ${i.name} ($${(i.price * i.qty).toLocaleString('es-AR')})`).join('%0A');
-      const msg = cart.length
-        ? `Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quiero%20pedir:%0A${lines}%0ATotal:%20$${total.toLocaleString('es-AR')}`
-        : `Hola%20Poller%C3%ADa%20P%C3%ADo%20P%C3%ADo!%20Quiero%20hacer%20un%20pedido.`;
-      document.getElementById('whatsapp-order-btn').href = `https://wa.me/5493813330961?text=${msg}`;
+      if (deliveryMode === 'Retiro en el local') {
+        shippingAmountEl.textContent = '$0 (Retiro en local)';
+        shippingAmountEl.className = 'text-green-700 font-extrabold';
+        promoBanner.classList.add('hidden');
+      } else {
+        promoBanner.classList.remove('hidden');
+        if (subtotal > 10000) {
+          shippingAmountEl.textContent = '¡ENVÍO GRATIS! ($0)';
+          shippingAmountEl.className = 'bg-green-100 text-green-800 px-2 py-0.5 rounded-full text-xs font-black border border-green-700';
+          promoText.textContent = '🎉 ¡Felicitaciones! Tenés ENVÍO GRATIS';
+          promoBadge.textContent = 'GRATIS';
+          promoBadge.className = 'bg-[#25D366] text-[#111111] px-2 py-0.5 rounded-full text-[10px] font-black border border-[#111111]';
+          progressBar.style.width = '100%';
+        } else {
+          const remaining = 10001 - subtotal;
+          const pct = Math.min(100, Math.round((subtotal / 10001) * 100));
+          shippingAmountEl.textContent = formatARS(500);
+          shippingAmountEl.className = 'text-[#E51919] font-extrabold';
+          promoText.textContent = `¡Sumá ${formatARS(remaining)} más y tenés ENVÍO GRATIS!`;
+          promoBadge.textContent = '$500';
+          promoBadge.className = 'bg-[#FFD100] text-[#111111] px-2 py-0.5 rounded-full text-[10px] font-extrabold border border-[#111111]';
+          progressBar.style.width = `${pct}%`;
+        }
+      }
+
+      const floatingBtn = document.getElementById('floating-cart-btn');
+      if (totalItems > 0) {
+        floatingBtn.classList.remove('hidden');
+        floatingBtn.classList.add('flex');
+      } else {
+        floatingBtn.classList.add('hidden');
+        floatingBtn.classList.remove('flex');
+      }
+
+      const listEl = document.getElementById('cart-items-list');
+      const checkoutFormSection = document.getElementById('checkout-form-section');
+      const footerEl = document.getElementById('cart-footer');
+
+      if (cart.length === 0) {
+        checkoutFormSection.classList.add('hidden');
+        footerEl.classList.add('opacity-50', 'pointer-events-none');
+        listEl.innerHTML = `
+          <div class="flex flex-col items-center justify-center text-center py-12 px-4">
+            <div class="text-5xl mb-3">🐔🛒</div>
+            <h4 class="font-cartoon text-xl font-bold text-[#111111]">Tu lista está vacía</h4>
+            <p class="text-sm text-gray-600 font-medium mt-1 mb-5">
+              Agregá cortes frescos, rebozados, huevos o cajones desde el catálogo para calcular el total, elegir envío o retiro y pedir por WhatsApp.
+            </p>
+            <button type="button" onclick="toggleCart(false)" class="bg-[#FFD100] text-[#111111] font-cartoon font-bold px-5 py-2.5 rounded-2xl comic-btn cursor-pointer">
+              Ir al Catálogo
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      checkoutFormSection.classList.remove('hidden');
+      footerEl.classList.remove('opacity-50', 'pointer-events-none');
+      listEl.innerHTML = cart.map(item => `
+        <div class="bg-white p-3 rounded-2xl border-2 border-[#111111] shadow-[3px_3px_0px_#111] flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="font-cartoon font-bold text-sm sm:text-base text-[#111111] truncate">${item.productName}</div>
+            <div class="text-[11px] font-semibold text-gray-600">${item.optionLabel}</div>
+            <div class="text-xs sm:text-sm font-extrabold text-[#E51919] mt-0.5">
+              ${formatARS(item.price * item.qty)} <span class="text-[10px] font-normal text-gray-500">(${formatARS(item.price)} c/u)</span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 flex-shrink-0">
+            <button
+              type="button"
+              onclick="updateQty('${item.optionId}', -1)"
+              class="w-7 h-7 rounded-lg bg-gray-100 hover:bg-gray-200 border-2 border-[#111111] font-extrabold text-sm flex items-center justify-center cursor-pointer"
+            >−</button>
+            <span class="w-6 text-center font-extrabold text-xs">${item.qty}</span>
+            <button
+              type="button"
+              onclick="updateQty('${item.optionId}', 1)"
+              class="w-7 h-7 rounded-lg bg-[#FFD100] hover:bg-[#f2c600] border-2 border-[#111111] font-extrabold text-sm flex items-center justify-center cursor-pointer"
+            >+</button>
+          </div>
+        </div>
+      `).join('');
     }
 
-    renderCatalog();
-    updateCartUI();
+    function sendOrderWhatsApp() {
+      if (cart.length === 0) return;
+
+      const customerName = document.getElementById('customer-name').value.trim();
+      const customerAddress = document.getElementById('customer-address').value.trim();
+      const cashChange = document.getElementById('cash-change-input').value.trim();
+      const errorBox = document.getElementById('checkout-validation-error');
+
+      if (!customerName) {
+        errorBox.textContent = '⚠️ Por favor ingresá tu nombre para identificar el pedido.';
+        errorBox.classList.remove('hidden');
+        document.getElementById('customer-name').focus();
+        return;
+      }
+
+      if (deliveryMode === 'Envío a domicilio' && !customerAddress) {
+        errorBox.textContent = '⚠️ Por favor ingresá la dirección exacta para el envío a domicilio.';
+        errorBox.classList.remove('hidden');
+        document.getElementById('customer-address').focus();
+        return;
+      }
+
+      errorBox.classList.add('hidden');
+
+      const subtotal = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+      const shippingCost = calculateShipping(subtotal);
+      const finalTotal = subtotal + shippingCost;
+
+      let message = `🐔 *NUEVO PEDIDO - POLLERÍA PÍO PÍO*\n\n`;
+      message += `👤 *Cliente:* ${customerName}\n`;
+
+      if (deliveryMode === 'Envío a domicilio') {
+        const shippingLabel = shippingCost === 0 ? 'GRATIS (Compra mayor a $10.000)' : formatARS(shippingCost);
+        message += `🚚 *Modalidad:* Envío a domicilio\n`;
+        message += `📍 *Dirección:* ${customerAddress}\n`;
+        message += `🛵 *Costo de envío:* ${shippingLabel}\n`;
+      } else {
+        message += `🏪 *Modalidad:* Retiro en el local ($0)\n`;
+      }
+
+      message += `\n📋 *Detalle del pedido:*\n`;
+      cart.forEach(item => {
+        const itemSub = item.price * item.qty;
+        message += `• ${item.qty}x *${item.productName}* (${item.optionLabel}) — ${formatARS(itemSub)}\n`;
+      });
+
+      message += `\n💵 *Subtotal productos:* ${formatARS(subtotal)}\n`;
+      if (deliveryMode === 'Envío a domicilio') {
+        message += `🛵 *Envío:* ${shippingCost === 0 ? 'GRATIS' : formatARS(shippingCost)}\n`;
+      }
+
+      if (paymentMethod === 'Transferencia') {
+        message += `💳 *Método de pago:* Transferencia (Alias: 2124piopio) - *Envío comprobante a continuación*\n`;
+      } else {
+        const changeInfo = cashChange ? ` (${cashChange})` : '';
+        message += `💳 *Método de pago:* Efectivo${changeInfo}\n`;
+      }
+
+      message += `\n💰 *TOTAL A PAGAR: ${formatARS(finalTotal)}*\n\n`;
+      message += `¡Muchas gracias! Aguardo confirmación.`;
+
+      lastWhatsAppUrl = `https://wa.me/5493813330961?text=${encodeURIComponent(message)}`;
+
+      toggleCart(false);
+      const confirmModal = document.getElementById('order-confirmation-modal');
+      const transferAlert = document.getElementById('confirm-transfer-alert');
+
+      if (paymentMethod === 'Transferencia') {
+        transferAlert.classList.remove('hidden');
+      } else {
+        transferAlert.classList.add('hidden');
+      }
+
+      confirmModal.classList.remove('hidden');
+      confirmModal.classList.add('flex');
+
+      window.open(lastWhatsAppUrl, '_blank', 'noopener');
+    }
+
+    function reopenLastWhatsAppOrder() {
+      if (lastWhatsAppUrl) {
+        window.open(lastWhatsAppUrl, '_blank', 'noopener');
+      }
+    }
+
+    function closeOrderConfirmationModal() {
+      const confirmModal = document.getElementById('order-confirmation-modal');
+      confirmModal.classList.add('hidden');
+      confirmModal.classList.remove('flex');
+    }
+
+    let toastTimeout;
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      document.getElementById('toast-msg').textContent = text;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', '-translate-y-2');
+      }, 2200);
+    }
+
+    function initApp() {
+      loadPersistentState();
+      STORE_STATE.products.forEach(p => {
+        if (selectedOptions[p.id] === undefined) {
+          selectedOptions[p.id] = 0;
+        }
+      });
+      applyCustomLogo();
+      renderCatalog();
+      updateCartUI();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
   </script>
 </body>
 </html>
